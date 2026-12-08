@@ -15,7 +15,8 @@ Testado num Moto G20 com Android 11.
 - Um celular Android ligado no Wi-Fi (pode ser um velho, parado na gaveta).
 - Uma conta do ChatGPT. O uso conta nos limites do seu plano.
 - O app **Termux**, baixado do [F-Droid](https://f-droid.org/packages/com.termux/) ou do
-  [GitHub oficial do Termux](https://github.com/termux/termux-app/releases).
+  [GitHub oficial do Termux](https://github.com/termux/termux-app/releases). **O Termux da Play Store
+  não serve**: ele parou de ser atualizado e não instala mais nada. Se você já tem ele, desinstale antes.
 - Opcional: o app **Termux:Boot** ([F-Droid](https://f-droid.org/packages/com.termux.boot/)), para o
   robô ligar sozinho quando o celular liga. Depois de instalar, abra o Termux:Boot uma vez.
 
@@ -27,18 +28,26 @@ Testado num Moto G20 com Android 11.
    curl -fsSL https://raw.githubusercontent.com/samuelbatista04/levibot/main/termux/instalar.sh | bash
    ```
 
-2. Espere aparecer "Pronto!". A primeira vez leva alguns minutos.
-3. Abra **http://127.0.0.1:8765** no Chrome do celular.
-4. No menu do Chrome, toque em **Adicionar à tela inicial**. O robô vira um app de tela cheia.
+   Se o Termux perguntar alguma coisa durante a instalação, aperte Enter.
+2. Espere aparecer "Pronto!". A primeira vez leva alguns minutos; o Chrome abre o robô sozinho no fim.
+3. No menu do Chrome (os três pontinhos), toque em **Adicionar à tela inicial**. O robô vira um app de
+   tela cheia, com ícone próprio.
 
-Para atualizar, rode a mesma linha de novo.
+**Para atualizar**, cole a mesma linha de novo. Da segunda vez em diante leva poucos segundos, e nada
+do que você configurou se perde.
 
 ## Primeiro uso
 
-1. Na carinha do robô, segure o canto de cima, à direita, por 3 segundos. Abre o painel dos pais.
-2. Em **Cérebro (ChatGPT)**, toque em **Continuar com ChatGPT** e entre com a sua conta.
-3. Escreva quem é a família, o nome do robô e escolha a voz. Toque em **Salvar**.
-4. Permita o microfone e a câmera quando o Chrome perguntar.
+Na primeira vez, o **painel dos pais abre sozinho** com três passos:
+
+1. Toque em **Continuar com ChatGPT** e entre com a sua conta.
+2. Em **Família**, escreva quem mora na casa e quem é a criança (por exemplo, "Ana, filha, 3 anos,
+   adora gatos" numa linha e "João, o papai" na outra). Dá para escolher também o nome do robô e a voz.
+3. Toque em **Salvar**, no fim da página. Quando o Chrome pedir o microfone (e a câmera, se você ligar),
+   toque em **Permitir**.
+
+Sem o ChatGPT os joguinhos funcionam; só a conversa precisa dele. Para abrir o painel de novo, segure o
+canto de cima, à direita, por 3 segundos. Dá para pôr uma senha nele.
 
 ## Falar com ele
 
@@ -48,15 +57,23 @@ sozinho. No painel dá para trocar para "segurar para falar".
 
 ## Joguinhos
 
-O botão de quadradinhos (canto de baixo, à esquerda) mostra ou esconde o palco dos joguinhos. No painel
-você escolhe quais aparecem.
+O botão de quadradinhos (canto de baixo, à esquerda) mostra ou esconde o palco dos joguinhos. Quando eles
+não cabem numa tela só, o menu vira páginas: as setinhas embaixo (ou arrastar o dedo para o lado) trocam
+de página. No painel você escolhe quais aparecem.
 
-Cores, contar frutinhas, que número é esse, bolhas, pop it, balões, ovo surpresa, dar frutinha pro robô,
-fogos, dança da estátua, dança do sapo, futebol, sons dos bichos, sons dos veículos, quebra-cabeça de
-encaixe, piano de cores, piano dos bichos, bateria, robô papagaio, lápis de cor, historinha e hora de
-nanar.
+Gatinhos, cores, contar frutinhas, que número é esse, bolhas, pop it, balões, ovo surpresa, dar frutinha
+pro robô, fogos, dança da estátua, dança do sapo, futebol, sons dos bichos, sons dos veículos,
+quebra-cabeça de encaixe, piano de cores, piano dos bichos, bateria, imitador de vozes, lápis de cor,
+historinha e hora de nanar.
 
-Pela voz também funciona: "vamos jogar futebol", "jogo dos carros", "pop it", "ovo surpresa" e outros.
+- **Gatinhos:** doze fotos de gatos de verdade (filhote, ninhada, siamês, gato preto, ronronando,
+  comendo, dormindo, gato bravo, gatos brigando e outros). Cada foto toca uma gravação real daquele gato,
+  sorteada entre várias, e o robô vira um gatinho.
+- **Imitador de vozes:** a criança fala e o robô repete com voz de gás hélio, esquilo, ET, robô,
+  tartaruga ou eco. Tocar num dos botões repete a última frase naquela voz. A gravação não sai do celular.
+
+Pela voz também funciona: "vamos jogar futebol", "jogo dos carros", "sons dos gatos", "faz voz de ET",
+"pop it", "ovo surpresa" e outros.
 
 **Músicas.** A dança do sapo e o futebol tocam uma batida própria. Para usar uma música sua, ponha o MP3
 em `~/robozinho/sons/musica-sapo.mp3` ou `~/robozinho/sons/musica-futebol.mp3` dentro do Termux.
@@ -88,21 +105,30 @@ Se ninguém brinca, ele chama a criança, convida para um joguinho e, aos 5 minu
 
 ## Se algo der errado
 
-- O registro fica em `~/robozinho/servidor.log`, dentro do Termux.
-- Se o servidor cair, ele volta sozinho em 3 segundos.
-- Se a página não abrir, rode a linha de instalação de novo.
+| O que acontece | O que fazer |
+|---|---|
+| A instalação para em "atualizar a lista de pacotes" | O Termux veio da Play Store. Desinstale e instale o do F-Droid ou do GitHub. |
+| A página não abre ou diz que o servidorzinho não está ligado | Abra o Termux e cole a linha de instalação de novo. |
+| Depois de reiniciar o celular o robô não liga sozinho | Instale o Termux:Boot e abra ele uma vez. |
+| Ele não escuta | Permita o microfone: no Chrome, toque no cadeado da barra de endereço, Permissões. |
+| Não sei onde fica o painel | Segure o canto de cima, à direita, por 3 segundos. |
+
+O registro fica em `~/robozinho/servidor.log`, dentro do Termux. Se o servidor cair, ele volta sozinho
+em 3 segundos.
 
 ## Arquivos
 
 - `index.html`: a carinha inteira (desenhos, toques, sons, voz, joguinhos, conversa e painel).
 - `servidor.py`: login do ChatGPT, conversa e voz eSpeak (só a biblioteca padrão do Python).
-- `sons/`: gravações dos bichos e dos veículos. Autor e licença de cada uma em `sons/SONS-ORIGEM.md`.
+- `sons/`: gravações dos bichos, dos veículos e dos gatinhos. Autor e licença de cada uma em
+  `sons/SONS-ORIGEM.md`.
+- `fotos/`: as fotos dos gatinhos (Pixabay), com autor em `sons/SONS-ORIGEM.md`.
 - `termux/instalar.sh` e `termux/iniciar.sh`: instalação e partida automática no celular.
 - `manifest.webmanifest`, `sw.js` e os ícones: o que faz virar app.
 
 ## Licença
 
-Código sob a licença MIT (arquivo `LICENSE`). Os sons seguem a licença de cada gravação, listada em
-`sons/SONS-ORIGEM.md`.
+Código sob a licença MIT (arquivo `LICENSE`). Os sons seguem a licença de cada gravação e as fotos a
+Pixabay Content License, tudo listado em `sons/SONS-ORIGEM.md`.
 
 Feito por [@samuelbatista.digital](https://www.instagram.com/samuelbatista.digital/).

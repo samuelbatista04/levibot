@@ -32,6 +32,13 @@ body{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-c
 #mic{right:14px}
 #mic.on{opacity:1;background:var(--cor);color:#000;box-shadow:0 0 18px var(--cor);animation:ouvir 1.2s infinite}
 @keyframes ouvir{50%{box-shadow:0 0 3px var(--cor)}}
+#gatos{position:fixed;display:grid;touch-action:none;-webkit-user-select:none;user-select:none}
+#gatos[hidden]{display:none}
+#gatos button{all:unset;position:relative;border-radius:16px;overflow:hidden;box-shadow:0 0 0 3px var(--c);background:#111;-webkit-tap-highlight-color:transparent}
+#gatos img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;-webkit-user-drag:none}
+#gatos button.toca{box-shadow:0 0 0 4px #fff,0 0 22px 8px var(--c)}
+#gatos button.pula{animation:gatoPula .5s ease-out}
+@keyframes gatoPula{0%{transform:scale(1)}25%{transform:scale(.86)}60%{transform:scale(1.07) rotate(-3deg)}100%{transform:scale(1)}}
 #bjogos{left:14px;width:40px;height:40px;padding:9px;opacity:.25}
 #bjogos.on{opacity:.5}
 #painel .jogos{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
@@ -64,6 +71,7 @@ body{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-c
 </head>
 <body>
 <canvas id="tela"></canvas>
+<div id="gatos" hidden></div>
 <div id="dica">toque para acordar</div>
 <div id="legenda"></div>
 <div id="aviso"></div>
@@ -76,6 +84,7 @@ body{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-c
  <div class="caixa">
   <h1>PAINEL DOS PAIS</h1>
   <p class="sub">Para abrir de novo, segure o canto de cima, à direita, por 3 segundos. As configurações ficam só neste aparelho.</p>
+  <div class="conta" id="f-boas-vindas" hidden><b>Bem-vindo! Três passos e o robô está pronto:</b><br>1. Toque em <b>Continuar com ChatGPT</b>, logo abaixo, e entre com a sua conta.<br>2. Em <b>Família</b>, escreva quem mora na casa e quem é a criança.<br>3. Toque em <b>Salvar</b>, no fim da página. Quando o Chrome pedir o microfone, toque em Permitir.<br>Sem o ChatGPT os joguinhos funcionam; só a conversa precisa dele.</div>
   <p class="sub" id="f-aviso-tela" hidden>Este aparelho não deixa a página manter a tela acesa. Nos ajustes do celular, deixe o bloqueio automático no maior tempo possível.</p>
 
   <h2>CÉREBRO (CHATGPT)</h2>
@@ -181,7 +190,7 @@ const PALETA = [null, '#3ef0ff', '#ff4f93', '#4aa8ff', '#ffffff', '#ffe14d', '#f
 const NOME_COR = [[/^vermelh/, 6, 'vermelho'], [/^azu/, 3, 'azul'], [/^amarel/, 5, 'amarelo'], [/^verd/, 7, 'verde'], [/^laranj/, 8, 'laranja'],
   [/^(rox|lil|violet)/, 9, 'roxo'], [/^ros/, 2, 'rosa'], [/^branc/, 4, 'branco'], [/^marr/, 10, 'marrom'], [/^cinz/, 11, 'cinza'], [/^pret/, 12, 'preto']];
 const PADRAO = { nomeRobo:'Bip', cor:'ciano', avatar:'robo', estiloVoz:'celHelio', vozV:5, finura:0.6, ritmo:0.85, volVoz:0.9, volume:0.6,
-  familia:'', principal:'', regras:'', modo:'maoLivre', modoV:1, modelo:'', modV:1, jogV:3, esforco:'medium', palco:true, jogosMenu:null,
+  familia:'', principal:'', regras:'', modo:'maoLivre', modoV:1, modelo:'', modV:1, jogV:4, esforco:'medium', palco:true, jogosMenu:null,
   camera:true, camV:1, necessidades:true, legenda:true, limite:0, dormir:300, dorV:1, pin:'', grade:true, leve:false };
 const ESTILOS = {
   // gás hélio: o truque dos esquilos dos desenhos. Gera a fala devagar e toca quase 2x mais rápido,
@@ -218,6 +227,7 @@ function lerCfg(){
   if ((c.camV || 0) < 1){ c.camera = true; c.camV = 1; }
   if ((c.jogV || 0) < 2){ if (Array.isArray(c.jogosMenu)) for (const n of ['sapo', 'futebol', 'veiculos']) if (!c.jogosMenu.includes(n)) c.jogosMenu.push(n); c.jogV = 2; }
   if ((c.jogV || 0) < 3){ if (Array.isArray(c.jogosMenu)) for (const n of ['popit', 'baloes', 'ovo', 'encaixe', 'pianobicho']) if (!c.jogosMenu.includes(n)) c.jogosMenu.push(n); c.jogV = 3; }
+  if ((c.jogV || 0) < 4){ if (Array.isArray(c.jogosMenu) && !c.jogosMenu.includes('gatos')) c.jogosMenu.unshift('gatos'); c.jogV = 4; }
   if ((c.dorV || 0) < 1){ c.dormir = 300; c.dorV = 1; } // a família pediu: dorme depois de 5 minutos sem ninguém
   if ((c.modV || 0) < 1){ c.modelo = ''; c.esforco = 'medium'; c.modV = 1; } // passa a usar o Terra com raciocínio médio
   if ((c.modoV || 0) < 1){ c.modo = 'maoLivre'; c.modoV = 1; } // toca uma vez e ele fica escutando // a câmera é o que faz os olhos seguirem quem se mexe // a família preferiu a fala rápida, como era antes
@@ -685,11 +695,12 @@ function desenharContagem(t){
 
 // ================= PALCO: figuras e joguinhos de tocar =================
 let jogo = null, jogoPendente = null, figura = null, partP = [], ultimoJogo = '', aoTerminarFala = null, ultimoPalco = 0;
-const NOME_JOGO = { cores:'jogo das cores', contar:'jogo de contar', numeros:'que número é esse', bolhas:'estourar bolhas', popit:'pop it (apertar as bolhinhas)', baloes:'estourar balões', ovo:'ovo surpresa', encaixe:'quebra-cabeça de encaixe', pianobicho:'piano dos bichos', comida:'dar frutinhas',
-  fogos:'soltar fogos', danca:'dança da estátua', sapo:'dança do sapo', futebol:'festa do futebol', veiculos:'barulho dos veículos', bichos:'achar os bichos', piano:'piano de cores', bateria:'tocar bateria', imitar:'robô papagaio (repete o que a criança fala com vozinha engraçada)',
+const NOME_JOGO = { gatos:'sons de gatinhos (fotos de gatos de verdade que miam, ronronam, comem, roncam, chiam bravos e brigam)', cores:'jogo das cores', contar:'jogo de contar', numeros:'que número é esse', bolhas:'estourar bolhas', popit:'pop it (apertar as bolhinhas)', baloes:'estourar balões', ovo:'ovo surpresa', encaixe:'quebra-cabeça de encaixe', pianobicho:'piano dos bichos', comida:'dar frutinhas',
+  fogos:'soltar fogos', danca:'dança da estátua', sapo:'dança do sapo', futebol:'festa do futebol', veiculos:'barulho dos veículos', bichos:'achar os bichos', piano:'piano de cores', bateria:'tocar bateria', imitar:'imitador de vozes (repete o que a criança fala com voz de gás hélio, esquilo, ET, robô, tartaruga ou eco)',
   pintar:'desenhar com lápis de cor', historia:'historinha', nanar:'hora de nanar' };
-const JOGOS = ['cores', 'contar', 'numeros', 'bolhas', 'popit', 'baloes', 'ovo', 'comida', 'fogos', 'danca', 'sapo', 'futebol', 'bichos', 'veiculos', 'encaixe', 'piano', 'pianobicho', 'bateria', 'imitar', 'pintar', 'historia', 'nanar'];
-const CONVITE = { cores:'Vamos brincar de cores?', contar:'Vamos contar?', numeros:'Vamos falar os números?', bolhas:'Vamos estourar bolhas?', popit:'Vamos apertar o pop it?', baloes:'Vamos estourar balões?', ovo:'Vamos abrir o ovo surpresa?', encaixe:'Vamos montar o quebra-cabeça?', pianobicho:'Vamos tocar o piano dos bichos?', comida:'Me dá frutinhas?',
+// a ordem é a do menu: os mais pedidos na primeira página
+const JOGOS = ['gatos', 'sapo', 'futebol', 'bichos', 'popit', 'baloes', 'ovo', 'bolhas', 'pintar', 'piano', 'pianobicho', 'encaixe', 'veiculos', 'bateria', 'cores', 'contar', 'numeros', 'comida', 'fogos', 'danca', 'imitar', 'historia', 'nanar'];
+const CONVITE = { gatos:'Vamos ouvir os gatinhos?', cores:'Vamos brincar de cores?', contar:'Vamos contar?', numeros:'Vamos falar os números?', bolhas:'Vamos estourar bolhas?', popit:'Vamos apertar o pop it?', baloes:'Vamos estourar balões?', ovo:'Vamos abrir o ovo surpresa?', encaixe:'Vamos montar o quebra-cabeça?', pianobicho:'Vamos tocar o piano dos bichos?', comida:'Me dá frutinhas?',
   fogos:'Vamos soltar fogos?', danca:'Vamos dançar?', sapo:'Vamos dançar com o sapinho?', futebol:'Vamos jogar futebol?', veiculos:'Vamos adivinhar os veículos?', bichos:'Vamos achar os bichos?', piano:'Vamos fazer música?', bateria:'Vamos tocar bateria?', imitar:'Fala comigo que eu imito você!', pintar:'Vamos desenhar?' };
 const COR_JOGO = [[6, 'vermelho'], [3, 'azul'], [5, 'amarelo'], [7, 'verde'], [8, 'laranja'], [9, 'roxo'], [2, 'rosa']];
 const ITENS_CONTAR = [['maca', 2, 'maçã', 'maçãs', true], ['estrela', 1.1, 'estrela', 'estrelas', true], ['coracaoP', 1.2, 'coração', 'corações', false]];
@@ -698,6 +709,7 @@ const ICONES = {
   cores:['6666.3333','6666.3333','6666.3333','6666.3333','.........','5555.7777','5555.7777','5555.7777','5555.7777'],
   contar:['...55....','...55....','.........','.55..55..','.55..55..','.........','55.55.55.','55.55.55.','.........'],
   numeros:['.........','.3..333..','33.....3.','.3.....3.','.3....3..','.3...3...','.3..3....','333.3333.','.........'],
+  gatos:['4.......4','4d.....d4','444444444','447444744','444444444','b444d444b','b4444444b','.4444444.','..44444..'], // gato branco (o laranja é o de achar os bichos)
   popit:['.........','.66.88.55','.66.88.55','.........','.77.11.33','.77.11.33','.........','.99.22.dd','.99.22.dd'],
   baloes:['.666.....','64666.33.','66666.433','.666.3333','..6...33.','..4....4.','...4..4..','...4.4...','....4....'],
   ovo:['...222...','..22522..','.2522222.','.4242424.','242424242','222225222','.2522222.','..22222..','...222...'],
@@ -909,7 +921,7 @@ function desenharContagemGrande(t, cx, cy){
 }
 
 // ---------- joguinhos ----------
-const TIPOS_JOGO = [[/pop ?it|popit/, 'popit'], [/pianobich|piano d?[oe]?s? ?bich|teclado d[oe]s? bich/, 'pianobicho'], [/encaix|quebra/, 'encaixe'], [/balao|baloe|bexiga/, 'baloes'], [/\bovo|surpresa/, 'ovo'], [/sapo|cosita/, 'sapo'], [/futebol|futbol|\bgol\b/, 'futebol'], [/veicul|transport|carr/, 'veiculos'], [/hist/, 'historia'], [/nan|ninar|dormir|sono/, 'nanar'], [/fogo|foguet/, 'fogos'], [/danc|estatu/, 'danca'], [/bater|tambor|batuq/, 'bateria'], [/piano|music|tecla/, 'piano'],
+const TIPOS_JOGO = [[/gat|miau|miado|ronron/, 'gatos'], [/pop ?it|popit/, 'popit'], [/pianobich|piano d?[oe]?s? ?bich|teclado d[oe]s? bich/, 'pianobicho'], [/encaix|quebra/, 'encaixe'], [/balao|baloe|bexiga/, 'baloes'], [/\bovo|surpresa/, 'ovo'], [/sapo|cosita/, 'sapo'], [/futebol|futbol|\bgol\b/, 'futebol'], [/veicul|transport|carr/, 'veiculos'], [/hist/, 'historia'], [/nan|ninar|dormir|sono/, 'nanar'], [/fogo|foguet/, 'fogos'], [/danc|estatu/, 'danca'], [/bater|tambor|batuq/, 'bateria'], [/piano|music|tecla/, 'piano'],
   [/imit|papag|repet/, 'imitar'], [/pint|desenh|lapis/, 'pintar'], [/bich|anima|quem faz/, 'bichos'], [/numer/, 'numeros'],
   [/cor/, 'cores'], [/cont/, 'contar'], [/bolh/, 'bolhas'], [/com|frut|lanche/, 'comida']];
 function iniciarJogo(v, agoraJa){
@@ -935,6 +947,7 @@ function iniciarJogo(v, agoraJa){
     case 'contar': rodadaContar(); break;
     case 'numeros': rodadaNumeros(); break;
     case 'bolhas': jogo.fim = agora() + 25000; dizer('[animado] Estoura as bolhas!'); break;
+    case 'gatos': Object.assign(jogo, {fim:agora() + 180000, toques:0, novelo:{x:PW / 2, v:0, giro:0}}); bichoTemp = {nome:'gato', ate:Infinity}; montarGatos(); dizer('[encantado] Eu virei um gatinho! Toca nas fotos pra ouvir os gatinhos!'); break;
     case 'popit': Object.assign(jogo, {fim:agora() + 120000, pops:0, viradas:0}); montarPopit(jogo); dizer('[animado] Pop it! Aperta as bolhinhas!'); break;
     case 'baloes': Object.assign(jogo, {fim:agora() + 45000, surpresas:[]}); dizer('[animado] Estoura os balões! O de estrelinha tem surpresa!'); break;
     case 'ovo': Object.assign(jogo, {fim:agora() + 120000, surpresas:[], abertos:0, ovo:novoOvo()}); dizer('[curioso] Um ovo surpresa! Bate nele pra ver o que tem dentro!'); break;
@@ -949,7 +962,8 @@ function iniciarJogo(v, agoraJa){
     case 'bichos': case 'veiculos': rodadaBichos(); break;
     case 'piano': Object.assign(jogo, {fim:agora() + 50000, notas:[], luz:[]}); dizer('[cantarolando] Toca nas teclas pra fazer música!'); break;
     case 'bateria': Object.assign(jogo, {fim:agora() + 50000, batidas:[], luz:[], baqueta:null}); dizer('[animado] Toca nos tambores e nos pratos! Bate forte!'); break;
-    case 'imitar': { const j = jogo; j.ultimaVoz = agora(); depoisDeFalar('[animado] Fala alguma coisa que eu repito!', () => comecarImitar(j), 4000); break; }
+    case 'imitar': { const j = jogo; Object.assign(j, {ultimaVoz:agora(), voz:null, mapasVoz:VOZES.map(v => pixelarEmoji(v[1], 11))});
+      depoisDeFalar(gradeVozes() ? '[animado] Fala alguma coisa que eu imito com voz engraçada! Toca nos desenhos pra trocar a voz!' : '[animado] Fala alguma coisa que eu imito com voz engraçada!', () => comecarImitar(j), 5000); break; }
     case 'pintar': Object.assign(jogo, {tela:new Uint8Array(PW * PH), lapis:Math.floor(Math.random() * 7), px:null}); dizer('[encantado] Escolhe um lápis aqui embaixo e desenha com o dedo!'); break;
     case 'nanar': comecarNanar(); break;
   }
@@ -959,11 +973,12 @@ function fimJogo(){
   if (j.tipo === 'danca' || j.tipo === 'nanar') pararMusica();
   if (FESTAS[j.tipo]){ pararMusica(); pararFaixa(); if (bichoTemp && bichoTemp.nome === FESTAS[j.tipo].rosto) bichoTemp = null; temp = null; }
   if (j.tipo === 'imitar') pararImitar();
+  if (j.tipo === 'gatos' && bichoTemp && bichoTemp.nome === 'gato' && bichoTemp.ate === Infinity) bichoTemp = null;
   if (j.tipo === 'nanar'){ respirarDesde = -1; corTemp = null; }
   if (j.esperando && estado === 'ouvindo') cancelarOuvir();
   const r = { cores:`acertou ${j.acertos} cores`, contar:`contou ${j.rodada} vezes`, numeros:`acertou ${j.acertos} números`, bolhas:`estourou ${j.n} bolhas`,
     comida:`deu ${j.n} frutinhas`, fogos:`soltou ${j.toques || 0} fogos`, danca:`dançou ${j.rodada} músicas`, sapo:`dançou com o sapinho${j.pegas ? ' e pegou ' + j.pegas + ' mosquinhas' : ''}`, futebol:`fez ${j.gols || 0} gols na festa do futebol`, veiculos:`achou ${j.acertos} veículos`, bichos:`achou ${j.acertos} bichos`,
-    piano:`tocou ${(j.notas || []).length} notas`, popit:`apertou ${j.pops || 0} bolhinhas do pop it`, baloes:`estourou ${j.n} balões`, ovo:`abriu ${j.abertos || 0} ovos surpresa`, encaixe:`montou ${j.montados || 0} quebra-cabeças`, pianobicho:`tocou ${j.toques || 0} vezes no piano dos bichos`, bateria:`deu ${(j.batidas || []).length} batidas`, imitar:`o robô repetiu ${j.n} vezes`, pintar:j.pintou ? 'fez um desenho' : 'não desenhou', nanar:'foi dormir' }[j.tipo] || '';
+    piano:`tocou ${(j.notas || []).length} notas`, popit:`apertou ${j.pops || 0} bolhinhas do pop it`, gatos:`ouviu ${j.toques || 0} sons de gatinhos`, baloes:`estourou ${j.n} balões`, ovo:`abriu ${j.abertos || 0} ovos surpresa`, encaixe:`montou ${j.montados || 0} quebra-cabeças`, pianobicho:`tocou ${j.toques || 0} vezes no piano dos bichos`, bateria:`deu ${(j.batidas || []).length} batidas`, imitar:`o robô repetiu ${j.n} vezes`, pintar:j.pintou ? 'fez um desenho' : 'não desenhou', nanar:'foi dormir' }[j.tipo] || '';
   ultimoJogo = NOME_JOGO[j.tipo] + (r ? ', ' + r : '');
 }
 function rodadaCores(){
@@ -1074,6 +1089,9 @@ function desenharJogo(t, dt, cx, cy){
       const aceso = t < (j.luz[k] || 0), x0 = Math.round(k * larg), x1 = Math.round((k + 1) * larg) - 1;
       retangulo(x0, topo + (aceso ? 2 : 0), x1 - x0, PH - 3 - topo, aceso ? 4 : TECLAS[k][1]);
     }
+  } else if (j.tipo === 'gatos'){
+    if (t > j.fim){ if (j.toques) terminarComFesta('Uhuuul! Que gatinhos lindos!'); else { fimJogo(); dizer('[sono] Os gatinhos foram tirar uma soneca! Depois a gente brinca.'); } return; }
+    desenharGatos(j, t, dt);
   } else if (j.tipo === 'popit'){
     if (t > j.fim && !j.trava){ if (j.pops) terminarComFesta(`Uhuuul! Você apertou ${qtd(j.pops, true, 'bolhinha', 'bolhinhas')}!`); else { fimJogo(); dizer('[curioso] Quer apertar o pop it? É só tocar nas bolhinhas!'); } return; }
     desenharPopit(j, t);
@@ -1100,11 +1118,14 @@ function desenharJogo(t, dt, cx, cy){
   } else if (j.tipo === 'imitar'){
     if (t - (j.ultimaVoz || j.t0) > 45000){ if (j.n) terminarComFesta('Uhuuul! Que vozinha engraçada!'); else { fimJogo(); dizer('[curioso] Ninguém falou comigo! Depois a gente brinca de novo.'); } return; }
     const tocando = !!imit.fonte, nv = tocando ? Math.min(1, medirVoz() * 6) : Math.min(1, imit.nivel * 14), cores = [2, 8, 5, 7, 3, 9];
-    elipse(cx, cy, 4, 4, imit.grav ? 6 : tocando ? 5 : 12);
+    const g = gradeVozes(), yc = g ? Math.round(g.topo / 2) : cy, rmax = g ? Math.max(9, Math.min(22, Math.floor(g.topo / 2) - 1)) : 22, r0 = Math.min(6, Math.round(rmax * .3));
+    const corVoz = j.tocando ? VOZES.find(v => v[0] === j.tocando)[2] : 5;
+    elipse(cx, yc, Math.max(2, r0 - 2), Math.max(2, r0 - 2), imit.grav ? 6 : tocando ? corVoz : 12);
     for (let i = 0; i < 12; i++){
-      const a = i / 12 * 6.283 + tempo * .5, r0 = 6, r1 = r0 + 2 + nv * 14;
-      linha(cx + Math.cos(a) * r0, cy + Math.sin(a) * r0, cx + Math.cos(a) * r1, cy + Math.sin(a) * r1, tocando ? cores[i % 6] : imit.grav ? 6 : 12);
+      const a = i / 12 * 6.283 + tempo * .5, r1 = r0 + 2 + nv * (rmax - r0 - 2);
+      linha(cx + Math.cos(a) * r0, yc + Math.sin(a) * r0, cx + Math.cos(a) * r1, yc + Math.sin(a) * r1, tocando ? cores[i % 6] : imit.grav ? 6 : 12);
     }
+    if (g) desenharVozes(j, g, t);
   } else if (j.tipo === 'pintar'){
     let vassoura = -1; // a vassourada da lixeira: o desenho some de cima para baixo
     if (j.limpando){
@@ -1134,10 +1155,11 @@ function tocarPalco(qx, qy){
     if (trofeu && t < trofeu.ate){ trofeu = null; return; }
     if (quadro && t < quadro.ate){ quadro = null; return; }
     if (estado !== 'acordado' && estado !== 'falando' && estado !== 'ouvindo') return;
-    const g = gradeMenu(), lista = jogosNoMenu();
+    const g = gradeMenu(), lista = g.lista;
+    if (toqueNavMenu(g, qx, qy)) return;
     for (let i = 0; i < lista.length; i++){
       const [x, y] = caixaGrade(i, g);
-      if (Math.abs(qx - x) <= g.h + .5 && Math.abs(qy - y) <= g.h + .5){ SOM.clique(); vibrar(15); convite = null; abrirJogo(lista[i]); return; }
+      if (Math.abs(qx - x) <= g.h + 1.5 && Math.abs(qy - y) <= g.h + 1.5){ SOM.clique(); vibrar(15); convite = null; abrirJogo(lista[i]); return; }
     }
     return;
   }
@@ -1179,6 +1201,7 @@ function tocarPalco(qx, qy){
   } else if (j.tipo === 'fogos'){ j.toques++; lancarFogo(qx, qy); }
   else if (j.tipo === 'piano'){ if (j.trava) return; const k = teclaEm(qx, qy); if (k < 0) return; if (toque) toque.tecla = k; tocarTecla(k); }
   else if (j.tipo === 'pintar') pintarEm(j, qx, qy, true);
+  else if (j.tipo === 'gatos') tocarNovelo(j, qx, qy);
   else if (j.tipo === 'popit') apertarPopit(j, qx, qy);
   else if (j.tipo === 'baloes') estourarBalao(j, qx, qy);
   else if (j.tipo === 'ovo') baterOvo(j, qx, qy);
@@ -1203,7 +1226,7 @@ function tocarPalco(qx, qy){
     if (!j.esperando) return; // tocar no número: ele fala o número e escuta de novo
     j.esperando = false; cancelarOuvir(); const ext = porExtenso(j.num);
     depoisDeFalar(`[feliz] ${maiuscula(ext)}! Fala comigo: ${ext}!`, () => { if (jogo === j){ j.esperando = true; comecarOuvir(true); } }, 4500);
-  } else if (j.tipo === 'imitar'){ SOM.boing(); mostrar(sorteio(['careta', 'vesgo', 'bochechas']), 900); }
+  } else if (j.tipo === 'imitar'){ const k = vozEm(qx, qy); if (k >= 0) escolherVoz(j, k); else { SOM.boing(); mostrar(sorteio(['careta', 'vesgo', 'bochechas']), 900); } }
   else if (j.tipo === 'nanar'){ glide([[0, 1568], [.4, 1760]], {tipo:'sine', vol:.5}); festaP(sorteio([4, 5, 3]), qx, qy, 6); }
   else if (j.tipo === 'danca' && j.fase === 'musica'){ festaP(sorteio([2, 5, 7, 9]), qx, qy, 6); mostrar('gargalhada', 700); }
   else if (FESTAS[j.tipo]) FESTAS[j.tipo].tocar(j, qx, qy);
@@ -1232,15 +1255,31 @@ function resumoPlacar(){ return Object.entries(placar).filter(([t]) => NOME_JOGO
 
 // ---------- menu de joguinhos: grade que se ajusta à quantidade escolhida no painel ----------
 function jogosNoMenu(){ const l = Array.isArray(cfg.jogosMenu) ? JOGOS.filter(j => cfg.jogosMenu.includes(j)) : JOGOS.slice(); return l.length ? l : ['bolhas']; }
-function gradeMenu(){
-  const n = jogosNoMenu().length, cols = n <= 4 ? 2 : n <= 9 ? 3 : n <= 20 ? 4 : 5, lins = Math.ceil(n / cols);
-  const passo = Math.max(cols > 4 ? 9 : 10, Math.min(Math.floor(PW / cols), Math.floor((PH - 8) / lins))), h = Math.floor((passo - 1) / 2);
-  return {n, cols, lins, passo, h, y0:1 + h};
+const PV_MENU = 15; let paginaMenu = 0, trocaMenu = null;
+function gradeMenu(){ // 3 colunas com folga entre os quadradinhos; o que não cabe vai para outra página
+  const todos = jogosNoMenu(), total = todos.length, cols = total <= 4 ? 2 : 3, passo = Math.floor(PW / cols), h = 6, pv = PV_MENU, y0 = 1 + h;
+  const fundo = l => y0 + (l - 1) * pv + h, extra = nav => (nav ? 6 : 0) + (cfg.necessidades ? 6 : 0) + 1;
+  let lins = 1; while (fundo(lins + 1) + extra(false) <= PH) lins++;
+  let paginas = 1;
+  if (total > lins * cols){ lins = 1; while (fundo(lins + 1) + extra(true) <= PH) lins++; paginas = Math.ceil(total / (lins * cols)); }
+  const porPag = lins * cols; if (paginaMenu >= paginas) paginaMenu = 0;
+  const lista = todos.slice(paginaMenu * porPag, (paginaMenu + 1) * porPag), usadas = Math.max(1, Math.ceil(lista.length / cols));
+  return {n:lista.length, lista, cols, lins:usadas, passo, pv, h, y0, paginas, porPag, yNav:fundo(lins) + 4, yBarras:paginas > 1 ? fundo(lins) + 10 : fundo(usadas) + 4};
 }
 function caixaGrade(i, g){
   g = g || gradeMenu();
   const c = i % g.cols, l = Math.floor(i / g.cols), noL = Math.min(g.cols, g.n - l * g.cols);
-  return [Math.round(PW / 2 + (c - (noL - 1) / 2) * g.passo), g.y0 + l * g.passo];
+  return [Math.round(PW / 2 + (c - (noL - 1) / 2) * g.passo), g.y0 + l * g.pv];
+}
+function mudarPaginaMenu(d){
+  const g = gradeMenu(); if (g.paginas < 2 || !d) return;
+  paginaMenu = ((paginaMenu + d) % g.paginas + g.paginas) % g.paginas; trocaMenu = {t:agora(), dir:Math.sign(d)}; SOM.clique(); vibrar(10);
+}
+function toqueNavMenu(g, qx, qy){ // setinhas e bolinhas embaixo do menu
+  if (g.paginas < 2 || Math.abs(qy - g.yNav) > 5) return false;
+  if (qx < 13) mudarPaginaMenu(-1); else if (qx > PW - 14) mudarPaginaMenu(1);
+  else { const p = Math.round((qx - PW / 2) / 5 + (g.paginas - 1) / 2); if (p >= 0 && p < g.paginas) mudarPaginaMenu(p - paginaMenu); }
+  return true;
 }
 function desenharIcone(m, cx, cy, esc){
   const w = m[0].length * esc, h = m.length * esc, x0 = Math.round(cx - w / 2 + .5), y0 = Math.round(cy - h / 2 + .5);
@@ -1251,16 +1290,22 @@ function desenharIcone(m, cx, cy, esc){
   }
 }
 function desenharMenu(){
-  const g = gradeMenu(), lista = jogosNoMenu(), esc = Math.max(1, Math.floor((2 * g.h - 1) / 9)), t = agora();
+  const g = gradeMenu(), lista = g.lista, esc = Math.max(1, Math.floor((2 * g.h - 1) / 9)), t = agora();
+  const desl = trocaMenu && t - trocaMenu.t < 220 ? Math.round((1 - (t - trocaMenu.t) / 220) * 12 * trocaMenu.dir) : 0; // a página nova entra deslizando
   lista.forEach((tipo, i) => {
-    const [x, y] = caixaGrade(i, g), conv = convite && convite.tipo === tipo && t < convite.ate;
+    const [x0, y] = caixaGrade(i, g), x = x0 + desl, conv = convite && convite.tipo === tipo && t < convite.ate;
     const cb = conv ? (Math.floor(tempo * 6) % 2 ? 5 : 4) : 12;
     for (let k = -g.h; k <= g.h; k++){ px(x + k, y - g.h, cb); px(x + k, y + g.h, cb); px(x - g.h, y + k, cb); px(x + g.h, y + k, cb); }
     const dy = conv ? -Math.round(Math.abs(Math.sin(tempo * 7)) * 1.5) : Math.round(Math.sin(tempo * 2 + i * 1.9) * .5);
     desenharIcone(ICONES[tipo], x, y + dy, esc);
   });
+  if (g.paginas > 1){ // setinhas e bolinhas das páginas
+    const y = g.yNav;
+    for (let k = 0; k < 4; k++){ linha(3 + k, y - k, 3 + k, y + k, 1); linha(PW - 4 - k, y - k, PW - 4 - k, y + k, 1); }
+    for (let p = 0; p < g.paginas; p++){ const x = Math.round(PW / 2 + (p - (g.paginas - 1) / 2) * 5); retangulo(x - 1, y - 1, 2, 2, p === paginaMenu ? 4 : 12); }
+  }
   if (cfg.necessidades){ // barrinhas: barriga, limpeza, energia
-    const yb = Math.min(PH - 2, g.y0 + (g.lins - 1) * g.passo + g.h + 4);
+    const yb = Math.min(PH - 2, g.yBarras);
     [[BMP.maca, 6, 100 - nec.fome], [BMP.bolhaG, 3, 100 - nec.sujeira], [BMP.z, 9, 100 - nec.sono]].forEach(([b, c, v], k) => {
       const x0 = 3 + k * 15, cheio = Math.round(Math.max(0, Math.min(100, v)) / 100 * 8), cb = v > 50 ? 7 : v > 25 ? 5 : 6;
       carimbo(b, x0 + 2, yb, c);
@@ -1274,12 +1319,13 @@ function convidar(perto){
   if (!PH || jogo) return;
   const lista = jogosNoMenu().filter(m => m !== 'nanar' && m !== 'historia'); if (!lista.length) return;
   const tipo = sorteio(lista); convite = {tipo, ate:agora() + 10000}; ultimoConvite = agora();
+  { const g = gradeMenu(), i = jogosNoMenu().indexOf(tipo); if (i >= 0 && g.paginas > 1) paginaMenu = Math.floor(i / g.porPag); }
   expressar('animado', 1500); SOM.chirp();
   if (perto && agora() - ultimaFalaLocal > 30000) dizer(`[animado] ${CONVITE[tipo] || 'Vamos brincar?'} Toca aqui embaixo!`);
 }
 
 // ---------- ninguém brincando: chama de volta, depois sai do jogo e fica reclamando ----------
-const OCIO_JOGO = ['cores', 'contar', 'bichos', 'veiculos', 'piano', 'bateria', 'pintar', 'bolhas', 'comida', 'fogos', 'popit', 'baloes', 'ovo', 'encaixe', 'pianobicho'];
+const OCIO_JOGO = ['cores', 'contar', 'bichos', 'veiculos', 'piano', 'bateria', 'pintar', 'bolhas', 'comida', 'fogos', 'popit', 'baloes', 'ovo', 'encaixe', 'pianobicho', 'gatos'];
 function vigiarOcioJogo(t){
   const j = jogo; if (!j || !OCIO_JOGO.includes(j.tipo)) return;
   if (estado !== 'acordado' || j.trava || j.fase === 'fim' || !j.ativo){ j.ativo = t; return; }
@@ -1291,7 +1337,7 @@ function vigiarOcioJogo(t){
 function chamarDeVolta(j){
   const q = cfg.principal ? ', ' + cfg.principal : '', b = j.alvo && (j.tipo === 'bichos' || j.tipo === 'veiculos') ? j.alvo[0] : '';
   const lembrete = { cores:j.alvo ? `Toca no ${j.alvo[1]}!` : '', contar:j.item ? `Toca em cada ${j.item[2]}!` : '', bichos:b ? `Cadê ${artigoBicho(b)} ${nomeSom(b)}?` : '', veiculos:b ? `Cadê ${artigoBicho(b)} ${nomeSom(b)}?` : '',
-    piano:'Toca nas teclas!', bateria:'Toca nos tambores!', pintar:'Passa o dedo pra pintar!', bolhas:'Estoura as bolhas!', popit:'Aperta as bolhinhas!', baloes:'Estoura os balões!', ovo:'Bate no ovo pra abrir!', encaixe:'Arrasta o bichinho pro lugar dele!', pianobicho:'Toca nos bichinhos!', comida:'Me dá frutinha!', fogos:'Toca no céu!' }[j.tipo] || '';
+    piano:'Toca nas teclas!', bateria:'Toca nos tambores!', pintar:'Passa o dedo pra pintar!', bolhas:'Estoura as bolhas!', popit:'Aperta as bolhinhas!', gatos:'Toca num gatinho!', baloes:'Estoura os balões!', ovo:'Bate no ovo pra abrir!', encaixe:'Arrasta o bichinho pro lugar dele!', pianobicho:'Toca nos bichinhos!', comida:'Me dá frutinha!', fogos:'Toca no céu!' }[j.tipo] || '';
   SOM.duvida();
   dizer(`[curioso] ${sorteio(['Ei', 'Psiu', 'Oiê'])}${q}! ${sorteio(['Vamos continuar?', 'Cadê você?', 'Volta aqui!'])} ${lembrete}`);
 }
@@ -1928,6 +1974,83 @@ function desenharPianoBichos(j, t){
   }
 }
 
+// ---------- gatinhos: botões com foto de verdade; cada foto toca a gravação daquele gato ----------
+const GATINHOS = [ // foto fotos/gato-<id>.jpg, sons sons/gatinho-<som>.mp3, cara do robô-gato, nome (só para leitura; o robô não fala junto com o gatinho), cor da moldura
+  ['filhote', ['filhote', 'filhote2', 'filhote3', 'filhote4', 'filhote5'], 'encantado', 'Filhotinho!', '#ff9f1c'],
+  ['ninhada', ['ninhada', 'ninhada2'], 'rindo', 'Um montão de filhotinhos!', '#ffd23f'],
+  ['branco', ['branco', 'branco2', 'branco3'], 'feliz', 'Gato branquinho!', '#ffffff'],
+  ['siames', ['siames', 'siames2'], 'surpreso', 'Gato siamês!', '#e0a96d'],
+  ['preto', ['preto', 'preto2', 'preto3'], 'piscadinha', 'Gato pretinho!', '#b388ff'],
+  ['cinza', ['cinza', 'cinza2', 'cinza3'], 'fome', 'O gato cinza quer comida!', '#4cc9f0'],
+  ['ronron', ['ronron', 'ronron2', 'ronron3'], 'apaixonado', 'Ronronando!', '#ff5d8f'],
+  ['comendo', ['comendo', 'comendo2'], 'satisfeito', 'Nham nham, comendo ração!', '#06d6a0'],
+  ['dormindo', ['dormindo', 'dormindo2'], 'sono', 'Dormindo e roncando!', '#8c9eff'],
+  ['bravo', ['bravo', 'bravo2'], 'bravinho', 'Gato bravo!', '#ff3b30'],
+  ['brigando', ['brigando', 'brigando2', 'brigando3'], 'surpreso', 'Gatos brigando!', '#ff9a2e'],
+  ['conversando', ['conversando', 'conversando2', 'conversando3'], 'curioso', 'Gato conversando!', '#59ff8f']];
+const SONS_GATINHOS = GATINHOS.flatMap(g => g[1]);
+let gatosEl = null, botoesGatos = [], gatosPos = '';
+function ronronar(){ const r = 'gatinho-' + sorteio(['ronron', 'ronron2', 'ronron3']); if (amostras[r]) somCurto(r, 3); else SOM.ronrom(); }
+function montarGatos(){
+  if (gatosEl) return;
+  gatosEl = $('gatos');
+  botoesGatos = GATINHOS.map(([id, , , , cor], k) => {
+    const b = document.createElement('button'), im = new Image();
+    b.style.setProperty('--c', cor); b.setAttribute('aria-label', 'gato ' + id);
+    im.src = `/fotos/gato-${id}.jpg`; im.alt = ''; im.draggable = false; b.appendChild(im);
+    b.addEventListener('pointerdown', e => {
+      e.preventDefault(); e.stopPropagation();
+      if (actx && actx.state === 'suspended') actx.resume();
+      if (jogo && jogo.tipo === 'gatos'){ marcar(); contato(); tocarGatinho(jogo, k); }
+    });
+    b.addEventListener('contextmenu', e => e.preventDefault());
+    gatosEl.appendChild(b); return b;
+  });
+}
+function atualizarGatos(){ // as fotos ficam por cima do palco só durante o joguinho dos gatinhos
+  const ver = !!(jogo && jogo.tipo === 'gatos' && PH && !painelAberto && estado !== 'dormindo' && estado !== 'desligado');
+  if (!gatosEl){ if (!ver) return; montarGatos(); }
+  if (gatosEl.hidden === ver) gatosEl.hidden = !ver;
+  if (!ver) return;
+  const c = cel / dpr, w = PW * c, folga = Math.round(c * 1.6), lins = Math.ceil(GATINHOS.length / 3);
+  const lado = Math.floor(Math.min((w - 2 * folga) / 3 - 2, ((PH - 11) * c - (lins - 1) * folga) / lins)); // 11 linhas do palco ficam para o novelo
+  const larg = lado * 3 + folga * 2, alto = lado * lins + folga * (lins - 1), x = Math.round(oxP / dpr + (w - larg) / 2), y = Math.round(oyP / dpr + c), pos = `${x}|${y}|${lado}|${folga}`;
+  if (pos !== gatosPos){ gatosPos = pos; Object.assign(gatosEl.style, {left:x + 'px', top:y + 'px', width:larg + 'px', gridTemplateColumns:`repeat(3, ${lado}px)`, gridAutoRows:lado + 'px', gap:folga + 'px'}); }
+  jogo.yLivre = Math.ceil((c + alto) / c) + 1; // primeira linha do palco livre embaixo das fotos
+}
+function tocarGatinho(j, k){
+  const [id, sons, cara] = GATINHOS[k], t = agora(), ult = (j.ultimoSom = j.ultimoSom || [])[k], som = sorteio(sons.length > 1 ? sons.filter(x => x !== ult) : sons), nome = 'gatinho-' + som, buf = amostras[nome];
+  j.ultimoSom[k] = som; // cada toque na mesma foto traz uma gravação diferente da anterior
+  if (estado === 'falando'){ pararFala(); estado = 'acordado'; } // tocou no gatinho: o robô se cala e só o gatinho faz som
+  const longo = id === 'ronron' || id === 'dormindo' || id === 'comendo', dur = buf ? Math.min(longo ? 5.2 : id === 'brigando' || id === 'conversando' ? 3.2 : 2.6, buf.duration) : .8;
+  if (buf) somCurto(nome, dur); else somDoBicho('gato');
+  j.toques++; j.ativo = t; vibrar(12); mostrar(cara, Math.max(1200, dur * 1000 + 300));
+  const b = botoesGatos[k];
+  if (b){ b.classList.remove('pula'); void b.offsetWidth; b.classList.add('pula', 'toca'); clearTimeout(b._t); b._t = setTimeout(() => b.classList.remove('toca'), dur * 1000); }
+  const x = ((k % 3) + .5) * PW / 3, y = Math.min(PH - 4, (j.yLivre || PH) + 4), fig = id === 'ronron' ? 'coracaoP' : id === 'dormindo' ? 'z' : id === 'comendo' ? 'pata' : id === 'bravo' || id === 'brigando' ? 'estrela' : 'nota';
+  for (let i = 0; i < 3; i++) partP.push({b:fig, x:x + (Math.random() - .5) * 8, y, vx:(Math.random() - .5) * 6, vy:-14 - Math.random() * 8, vida:1.2, cor:[2, 5, 9, 1, 8][(k + i) % 5]});
+}
+function tocarNovelo(j, qx, qy){ // embaixo das fotos tem um novelo de lã: tocou, ele rola e um filhote mia
+  const n = j.novelo, chao = PH - 3;
+  if (PH - (j.yLivre || PH) < 8 || Math.abs(qx - n.x) > 7 || Math.abs(qy - (chao - 2)) > 7) return;
+  if (estado === 'falando'){ pararFala(); estado = 'acordado'; }
+  n.v = (qx < n.x ? 1 : -1) * 38; j.toques++; vibrar(10);
+  const nome = 'gatinho-' + sorteio(['filhote', 'filhote2']);
+  if (amostras[nome]) somCurto(nome, 1.5); else somDoBicho('gato');
+  mostrar('rindo', 900);
+}
+function desenharGatos(j, t, dt){
+  if (PH - (j.yLivre || PH) < 8) return;
+  const n = j.novelo, chao = PH - 3;
+  for (let x = 0; x < PW; x += 2) px(x, chao + 2, 12);
+  n.v *= Math.pow(.4, dt); n.x += n.v * dt;
+  if (n.x < 5){ n.x = 5; n.v = Math.abs(n.v) * .7; } if (n.x > PW - 5){ n.x = PW - 5; n.v = -Math.abs(n.v) * .7; }
+  n.giro += n.v * dt / 3.6;
+  elipse(n.x, chao - 2, 3.6, 3.6, 2);
+  for (let a = 0; a < 3; a++){ const g = n.giro + a * 1.05; linha(n.x + Math.cos(g) * 3, chao - 2 + Math.sin(g) * 3, n.x - Math.cos(g) * 3, chao - 2 - Math.sin(g) * 3, 13); }
+  const lado = n.v > 0 ? -1 : 1; for (let k = 4; k < 8; k++) px(n.x + lado * k, chao + 1 - (k === 4 ? 1 : 0), 2); // fio solto
+}
+
 // ---------- desenhar com lápis de cor: escolhe o lápis embaixo e desenha com o dedo ----------
 const LAPIS = [[6, 'vermelho'], [8, 'laranja'], [5, 'amarelo'], [7, 'verde'], [3, 'azul'], [9, 'roxo'], [2, 'rosa'], [4, 'branco']];
 // depois dos lápis vêm a borracha (apaga onde o dedo passa) e a lixeira (dois toques apagam tudo)
@@ -2035,24 +2158,102 @@ function processarImitar(d, taxa){
     if (imit.silencio > .6 || dur > 6){ const g = imit.grav; imit.grav = null; if (dur - imit.silencio > .25) repetirVoz(j, g, taxa); }
   }
 }
+// as vozes engraçadas: tudo calculado aqui no celular em cima da gravação, nada sai daqui
+const VOZES = [ // id, desenho do botão, cor do aro, o que o robô fala quando escolhem
+  ['helio', '🎈', 6, 'Voz de gás hélio!'],
+  ['esquilo', '🐿️', 8, 'Voz de esquilo!'],
+  ['et', '👽', 7, 'Voz de ET!'],
+  ['robo', '🤖', 1, 'Voz de robô!'],
+  ['tartaruga', '🐢', 5, 'Voz de tartaruga, bem devagarinho!'],
+  ['eco', '⛰️', 9, 'Eco! Eco! Eco!']];
+const CARA_VOZ = { helio:'bochechas', esquilo:'rindo', et:'vesgo', robo:'careta', tartaruga:'sono', eco:'surpreso' };
+function deslocarTom(x, taxa, fator, grao){ // muda o tom sem mudar a velocidade: grãos curtos que se sobrepõem, cada um lido mais rápido ou mais devagar
+  const N = Math.round(taxa * grao) & ~1, H = N / 2, n = x.length, y = new Float32Array(n);
+  for (let o = -H; o < n; o += H){
+    const f = fator(Math.max(0, o) / taxa), ini = o + H - H * f; // o grão continua centrado no mesmo pedaço da fala
+    for (let k = 0; k < N; k++){
+      const s = o + k, p = ini + k * f; if (s < 0 || s >= n || p < 0) continue;
+      const i = p | 0; if (i + 1 >= n) continue;
+      y[s] += (x[i] + (x[i + 1] - x[i]) * (p - i)) * (.5 - .5 * Math.cos(6.2832 * k / N));
+    }
+  }
+  return y;
+}
+function ecoar(x, taxa, atraso, volta, cauda){ const d = Math.max(1, Math.round(atraso * taxa)), y = new Float32Array(x.length + Math.round(cauda * taxa));
+  for (let i = 0; i < y.length; i++) y[i] = (i < x.length ? x[i] : 0) + (i >= d ? y[i - d] * volta : 0); return y; }
+function anelar(x, taxa, hz, mix){ const y = new Float32Array(x.length), w = 6.2832 * hz / taxa; for (let i = 0; i < x.length; i++) y[i] = x[i] * (1 - mix + mix * Math.sin(w * i)); return y; }
+function tirarGrave(x, taxa, hz){ const a = 1 / (1 + 6.2832 * hz / taxa), y = new Float32Array(x.length); let ax = 0, ay = 0;
+  for (let i = 0; i < x.length; i++){ ay = a * (ay + x[i] - ax); ax = x[i]; y[i] = ay; } return y; }
+function vozEngracada(x, taxa, voz){ // devolve o som transformado e a velocidade de tocar
+  switch (voz){
+    case 'helio': return {y:tirarGrave(deslocarTom(x, taxa, () => 1.75, .04), taxa, 280), vel:1}; // fininha, na velocidade normal
+    case 'esquilo': return {y:x, vel:1.6 + Math.random() * .15}; // aguda e rapidinha
+    case 'et': return {y:ecoar(deslocarTom(x, taxa, t => 1.3 + .3 * Math.sin(t * 34), .04), taxa, .11, .35, .45), vel:1}; // tom que balança, com eco curto
+    case 'robo': return {y:ecoar(anelar(deslocarTom(x, taxa, () => .92, .05), taxa, 95, .9), taxa, .006, .5, .05), vel:1}; // metálica
+    case 'tartaruga': return {y:x, vel:.62}; // grossa e bem devagar
+    case 'eco': return {y:ecoar(deslocarTom(x, taxa, () => 1.12, .05), taxa, .32, .55, 2.2), vel:1};
+  }
+  return {y:x, vel:1.6};
+}
 function repetirVoz(j, blocos, taxa){
-  const n = blocos.reduce((a, b) => a + b.length, 0), buf = actx.createBuffer(1, n, taxa), ch = buf.getChannelData(0);
-  let o = 0, pico = 0; for (const b of blocos){ ch.set(b, o); o += b.length; }
-  for (let i = 0; i < n; i++) pico = Math.max(pico, Math.abs(ch[i]));
+  const n = blocos.reduce((a, b) => a + b.length, 0), x = new Float32Array(n);
+  let o = 0; for (const b of blocos){ x.set(b, o); o += b.length; }
+  j.gravacao = x; j.taxaGrav = taxa; j.n++;
+  tocarImitacao(j, j.voz || VOZES[(j.n - 1) % VOZES.length][0]); // sem escolher, cada frase sai com uma voz diferente
+}
+function tocarImitacao(j, voz){
+  if (!j.gravacao || !actx) return;
+  if (imit.fonte){ const f = imit.fonte; imit.fonte = null; f.onended = null; try { f.stop(); } catch(_){} if (fonteAtual === f) fonteAtual = null; }
+  const {y, vel} = vozEngracada(j.gravacao, j.taxaGrav, voz), buf = actx.createBuffer(1, y.length, j.taxaGrav);
+  buf.getChannelData(0).set(y);
+  let pico = 0; for (let i = 0; i < y.length; i++) pico = Math.max(pico, Math.abs(y[i]));
   const src = actx.createBufferSource(), g = actx.createGain();
-  src.buffer = buf; src.playbackRate.value = 1.6 + Math.random() * .15;
+  src.buffer = buf; src.playbackRate.value = vel;
   g.gain.value = Math.min(6, .9 / Math.max(.02, pico)) * (cfg.volVoz ?? .9);
   src.connect(g).connect(analisadorVoz());
-  imit.fonte = src; fonteAtual = src; j.n++; j.ultimaVoz = agora(); contato(); marcar();
-  expressar(sorteio(['rindo', 'animado', 'feliz']), n / taxa / 1.6 * 1000 + 300);
+  imit.fonte = src; fonteAtual = src; j.tocando = voz; j.ultimaVoz = agora(); contato(); marcar();
+  expressar(CARA_VOZ[voz] || 'rindo', y.length / j.taxaGrav / vel * 1000 + 300);
   src.onended = () => {
     if (imit.fonte === src) imit.fonte = null; if (fonteAtual === src) fonteAtual = null;
     imit.tocandoAte = agora() + 350;
     if (jogo !== j) return;
-    confete(10, PW / 2, PH ? GH + 1 + Math.round(PH * .44) : 15);
-    if (j.n % 4 === 0){ SOM.risada(); mostrar('gargalhada', 1400); }
+    j.tocando = null;
+    confete(10, PW / 2, PH ? GH + 1 + Math.round(PH * .2) : 15);
+    if (j.n && j.n % 4 === 0 && !j.riu){ j.riu = true; SOM.risada(); mostrar('gargalhada', 1400); }
   };
+  if (j.n % 4) j.riu = false;
   src.start();
+}
+function gradeVozes(){ // dois andares de três botões embaixo do palco
+  if (!PH || PH < 44) return null;
+  const passo = Math.min(16, Math.floor(PW / 3)), h = 6, y2 = PH - 2 - h, y1 = y2 - 15;
+  return {passo, h, ys:[y1, y2], topo:y1 - h - 1};
+}
+function posVoz(k, g){ return [Math.round(PW / 2 + ((k % 3) - 1) * g.passo), g.ys[Math.floor(k / 3)]]; }
+function vozEm(qx, qy){
+  const g = gradeVozes(); if (!g) return -1;
+  for (let k = 0; k < VOZES.length; k++){ const [x, y] = posVoz(k, g); if (Math.abs(qx - x) <= g.h + 1.5 && Math.abs(qy - y) <= g.h + 1.5) return k; }
+  return -1;
+}
+function escolherVoz(j, k){
+  const [id, , , fala] = VOZES[k], t = agora();
+  j.voz = id; j.pulo = {k, t}; j.ultimaVoz = t; SOM.clique(); vibrar(12); marcar(); contato();
+  if (j.gravacao){ tocarImitacao(j, id); return; } // repete a última frase com a voz nova
+  if (estado === 'acordado' && t - (j.falouVoz || 0) > 6000){
+    j.falouVoz = t;
+    depoisDeFalar(`[${CARA_VOZ[id]}] ${fala} Fala comigo!`, () => { imit.tocandoAte = agora() + 500; imit.pre = []; }, 4000); // não grava a própria fala do robô
+  }
+}
+function desenharVozes(j, g, t){
+  const ativa = j.tocando || j.voz;
+  VOZES.forEach(([id, em, cor], k) => {
+    const [x, y0] = posVoz(k, g), f = j.pulo && j.pulo.k === k ? (t - j.pulo.t) / 300 : 1, y = y0 - (f < 1 ? Math.round(Math.sin(f * Math.PI) * 2) : 0);
+    const liga = id === ativa, c = liga ? cor : 12, h = g.h;
+    for (let d = -h + 1; d < h; d++){ px(x + d, y - h, c); px(x + d, y + h, c); px(x - h, y + d, c); px(x + h, y + d, c); }
+    if (liga && j.tocando === id) for (let d = -h + 2; d < h - 1; d++){ px(x + d, y - h + 1, c); px(x + d, y + h - 1, c); px(x - h + 1, y + d, c); px(x + h - 1, y + d, c); }
+    const m = j.mapasVoz && j.mapasVoz[k];
+    if (m) desenharMapa(m, x, y, 11); else textoPixel(id[0].toUpperCase(), x, y, cor);
+  });
 }
 
 // ---------- historinha: o ChatGPT inventa uma na hora; sem internet, ele conta uma das dele ----------
@@ -2372,6 +2573,8 @@ const GRAVADOS = ['gato', 'cachorro', 'vaca', 'pato', 'galinha', 'porco', 'leao'
 const amostras = {}; let amostrasPedidas = false, somBichoAte = 0;
 function carregarAmostras(){
   if (amostrasPedidas || !actx) return; amostrasPedidas = true;
+  for (const g of SONS_GATINHOS) fetch(`/sons/gatinho-${g}.mp3`).then(r => r.ok ? r.arrayBuffer() : Promise.reject(r.status))
+    .then(a => actx.decodeAudioData(a)).then(buf => { amostras['gatinho-' + g] = buf; }).catch(() => {});
   for (const b of GRAVADOS) fetch(`/sons/${b}.mp3`).then(r => r.ok ? r.arrayBuffer() : Promise.reject(r.status))
     .then(a => actx.decodeAudioData(a)).then(buf => { amostras[b] = buf; }).catch(() => {});
 }
@@ -2788,7 +2991,7 @@ Bichos: [animal:gato] coloca orelhas, bigode, focinho ou bico por alguns segundo
 Veículos: [veiculo:trem] mostra o veículo no palco e toca o barulho gravado de verdade. Veículos: policia, ambulancia, bombeiro, aviao, helicoptero, navio, trem, carro, moto, foguete, bicicleta. Também não escreva o barulho (nada de "piuí", "fom fom", "uiu uiu", "vrum").
 Visual: [avatar:gato] vira gatinho e fica assim; [avatar:comilao] vira o comilão de fliperama, que come pontinhos; [avatar:robo] volta ao normal.
 ${PH ? `Palco (embaixo da carinha): números, letras, formas, cores e contagens aparecem grandes lá. [figura:🐱] mostra no palco o desenho de qualquer coisa: escreva UM emoji dentro da marcação (🐶 🍌 🚗 ⚽ 🦖 🌈 🚀 🐟 🌙). Use bastante: mostre o que você está falando.
-Joguinhos do palco (o joguinho fala sozinho, então só convide e ponha a marcação no fim da resposta): [jogo:cores] tocar na cor que você pedir; [jogo:contar] tocar nas frutinhas contando até dez; [jogo:numeros] aparece um número grande e a criança fala qual é (treina a fala); [jogo:bolhas] estourar bolhas; [jogo:popit] pop it (apertar as bolhinhas de silicone); [jogo:baloes] estourar balões (o de estrela tem um bichinho dentro); [jogo:ovo] ovo surpresa (bate no ovo até abrir e sai um bichinho ou veículo); [jogo:encaixe] quebra-cabeça de encaixe (arrastar bichos e veículos até a sombra deles); [jogo:pianobicho] piano dos bichos (cada tecla é um bicho que canta); [jogo:comida] dar frutinhas para você comer; [jogo:fogos] tocar no céu e soltar fogos; [jogo:danca] dança da estátua (mexe o corpo de verdade); [jogo:bichos] achar o bicho pelo som; [jogo:piano] piano de cores; [jogo:bateria] tocar bateria (tambores e pratos); [jogo:sapo] dança do sapo (você vira um sapinho verde e dança com uma música animada, bom quando pedem música do sapo ou para dançar); [jogo:futebol] festa do futebol (música de futebol, a criança toca na bola e faz gol); [jogo:veiculos] ouve o barulho e acha o veículo certo entre dois; [jogo:imitar] você repete o que a criança fala com vozinha engraçada (ótimo para ela falar mais); [jogo:pintar] desenhar com lápis de cor; [jogo:nanar] hora de dormir com música de ninar; [jogo:fim] termina o joguinho. Joguinhos que mais jogaram: ${resumoPlacar() || 'nenhum ainda'}.${jogo ? ' Agora está rolando: ' + NOME_JOGO[jogo.tipo] + '.' : ''}${ultimoJogo ? ' Último joguinho: ' + ultimoJogo + '.' : ''}
+Joguinhos do palco (o joguinho fala sozinho, então só convide e ponha a marcação no fim da resposta): [jogo:cores] tocar na cor que você pedir; [jogo:contar] tocar nas frutinhas contando até dez; [jogo:numeros] aparece um número grande e a criança fala qual é (treina a fala); [jogo:gatos] sons de gatinhos (fotos de verdade de filhote, ninhada, siamês, gato preto, gato ronronando, comendo, dormindo, gato bravo, gatos brigando e gato conversando; cada foto toca o som daquele gato e o robô vira um gatinho); [jogo:bolhas] estourar bolhas; [jogo:popit] pop it (apertar as bolhinhas de silicone); [jogo:baloes] estourar balões (o de estrela tem um bichinho dentro); [jogo:ovo] ovo surpresa (bate no ovo até abrir e sai um bichinho ou veículo); [jogo:encaixe] quebra-cabeça de encaixe (arrastar bichos e veículos até a sombra deles); [jogo:pianobicho] piano dos bichos (cada tecla é um bicho que canta); [jogo:comida] dar frutinhas para você comer; [jogo:fogos] tocar no céu e soltar fogos; [jogo:danca] dança da estátua (mexe o corpo de verdade); [jogo:bichos] achar o bicho pelo som; [jogo:piano] piano de cores; [jogo:bateria] tocar bateria (tambores e pratos); [jogo:sapo] dança do sapo (você vira um sapinho verde e dança com uma música animada, bom quando pedem música do sapo ou para dançar); [jogo:futebol] festa do futebol (música de futebol, a criança toca na bola e faz gol); [jogo:veiculos] ouve o barulho e acha o veículo certo entre dois; [jogo:imitar] imitador de vozes: repete o que a criança fala com voz de gás hélio, esquilo, ET, robô, tartaruga ou eco, e ela troca a voz tocando nos desenhos (ótimo para ela falar mais); [jogo:pintar] desenhar com lápis de cor; [jogo:nanar] hora de dormir com música de ninar; [jogo:fim] termina o joguinho. Joguinhos que mais jogaram: ${resumoPlacar() || 'nenhum ainda'}.${jogo ? ' Agora está rolando: ' + NOME_JOGO[jogo.tipo] + '.' : ''}${ultimoJogo ? ' Último joguinho: ' + ultimoJogo + '.' : ''}
 ` : ''}Brincadeiras: [festa] (solta confete, fanfarra e palmas; use toda vez que a criança acertar, conseguir ou fizer algo legal) [careta] [espirro] [dancar] [cantar] [respirar] (exercício de calma, puxa o ar e solta o ar) [esconder] e depois [achou] (cadê-achou) [comer] (come algo de mentirinha) [banho] [dormir] (você dorme depois de falar; use só quando alguém der boa noite ou pedir para você dormir) [olhar] (pede para ver pela câmera; só se ela estiver ligada).
 Exemplo: "[animal:gato] [piscadinha] Eu sou um gatinho robô. E você, sabe miar?"
 Escreva só palavras de verdade, do jeito que se fala: sem sílabas separadas por hífen, sem letras esticadas ("Gaaato"), sem reticências, sem emoji fora da marcação [figura:].
@@ -2852,6 +3055,7 @@ function comandoLocal(texto){
     if (/futebol|futbol|fazer gol|chutar (a )?bola/.test(s)){ iniciarJogo('futebol', true); return true; }
     if (/jogo dos (carro|veiculo)|adivinha(r)? (o |os )?(veiculo|carro)|barulho dos (veiculo|carro)/.test(s)){ iniciarJogo('veiculos', true); return true; }
     if (/danc|estatua/.test(s)){ iniciarJogo('danca', true); return true; }
+    if (/sons? d[oe]s? gat|gatinhos? miando|ouvir (os )?gat|jogo d[oe]s? gat|brincar de gat|fotos? d[oe]s? gat/.test(s)){ iniciarJogo('gatos', true); return true; }
     if (/pop ?it|popit/.test(s)){ iniciarJogo('popit', true); return true; }
     if (/\bbaloes\b|balaozinho|bexiga|estoura\w* (o |os )?balao/.test(s)){ iniciarJogo('baloes', true); return true; }
     if (/ovo surpresa|ovinho surpresa|abrir (o )?ovo/.test(s)){ iniciarJogo('ovo', true); return true; }
@@ -2859,7 +3063,11 @@ function comandoLocal(texto){
     if (/piano d[oe]s? bicho|teclado d[oe]s? bicho|coral d[oe]s? bicho/.test(s)){ iniciarJogo('pianobicho', true); return true; }
     if (/bateria|tambor|batuque/.test(s)){ iniciarJogo('bateria', true); return true; }
     if (/piano|musica/.test(s)){ iniciarJogo('piano', true); return true; }
-    if (/me imita|imita eu|imita o que|papagaio|repete o que/.test(s)){ iniciarJogo('imitar', true); return true; }
+    if (/me imita|imita eu|imita o que|papagaio|repete o que|imitador|voz engracada|voz de (gas|helio|esquilo|e ?te?\b|robo|tartaruga|eco\b|alien|extraterrestre)/.test(s)){
+      const v = /helio|gas/.test(s) ? 'helio' : /esquilo/.test(s) ? 'esquilo' : /voz de e ?te?\b|alien|extraterrestre/.test(s) ? 'et' : /voz de robo/.test(s) ? 'robo' : /tartaruga/.test(s) ? 'tartaruga' : /voz de eco\b/.test(s) ? 'eco' : null;
+      if (jogo && jogo.tipo === 'imitar'){ if (v) jogo.voz = v; } else { iniciarJogo('imitar', true); if (v && jogo && jogo.tipo === 'imitar') jogo.voz = v; }
+      return true;
+    }
     if (/pinta|desenh|lapis/.test(s)){ iniciarJogo('pintar', true); return true; }
     if (/jogo dos bicho|achar (os )?bicho|quem faz/.test(s)){ iniciarJogo('bichos', true); return true; }
     if (/numero/.test(s)){ iniciarJogo('numeros', true); return true; }
@@ -3223,6 +3431,7 @@ function dedoMove(id, x, y){
   toque.dist += Math.hypot(dx, y - toque.y); toque.x = x; toque.y = y;
   if (toque.canto && toque.dist > 30) fecharCanto();
   if (toque.ouvindo || toque.canto || toque.acordou || toque.parou) return;
+  if (toque.palco && !jogo) return; // no menu, o arraste troca de página quando o dedo sobe
   if (toque.jogo){
     const pp = jogo && paraPalco(x, y); if (!pp) return;
     if (jogo.tipo === 'bolhas' || jogo.tipo === 'baloes') tocarPalco(pp[0], pp[1]);
@@ -3241,13 +3450,14 @@ function dedoMove(id, x, y){
   } else if (!toque.carinho && toque.rev === 0 && toque.dist > 140){
     toque.carinho = true; clearTimeout(toque.timer);
     expressar('apaixonado', 2600); vibrar([15, 30, 15]);
-    if (cfg.avatar === 'gato' || bichoAtual() === 'gato'){ SOM.ronrom(); falaLocal('ronrom'); } else SOM.carinho();
+    if (cfg.avatar === 'gato' || bichoAtual() === 'gato'){ ronronar(); falaLocal('ronrom'); } else SOM.carinho();
   }
 }
 function dedoSobe(id){
   if (!toque || id !== toque.id) return;
   const t = toque; toque = null; clearTimeout(t.timer);
   if (t.canto || t.cantoFeito){ fecharCanto(); return; }
+  if (t.palco && !jogo && !t.acordou && Math.abs(t.x - t.x0) > 45 && Math.abs(t.x - t.x0) > Math.abs(t.y - t.y0) * 1.5){ mudarPaginaMenu(t.x < t.x0 ? 1 : -1); return; }
   if (t.jogo && jogo && jogo.tipo === 'encaixe') soltarPeca(jogo);
   if (t.acordou || t.jogo || t.parou) return;
   if (t.ouvindo){ if (cfg.modo !== 'maoLivre') pararOuvir(); return; }
@@ -3404,7 +3614,7 @@ function lerPainel(){
   bloqueado = limiteEstourado();
   if (cfg.camera && estado !== 'dormindo' && estado !== 'desligado') ligarCamera(); else if (!cfg.camera) desligarCamera();
 }
-function fecharPainel(){ painelAberto = false; $('painel').hidden = true; marcar(); }
+function fecharPainel(){ painelAberto = false; $('painel').hidden = true; $('f-boas-vindas').hidden = true; marcar(); }
 function acordarSeDormindo(){ if (estado === 'desligado' || estado === 'dormindo'){ ultimaSaudacao = agora(); acordar(); } }
 $('b-salvar').onclick = () => { lerPainel(); fecharPainel(); aviso('Salvo!', 1500); SOM.chirp(); };
 $('b-fechar').onclick = fecharPainel;
@@ -3488,7 +3698,7 @@ function quadroAnimacao(t){
   if (t - ultimoDesenho < 30) return; // ~30 quadros por segundo, poupa bateria
   const dt = Math.min(.1, (t - ultimoT) / 1000); ultimoT = t; ultimoDesenho = t; tempo += dt;
   vigiarLentidao(dt);
-  passo(dt); desenhar();
+  passo(dt); desenhar(); atualizarGatos();
 }
 
 // ================= INÍCIO =================
@@ -3517,9 +3727,13 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
       registro:'O ChatGPT não terminou o cadastro do robô. Tente de novo.' }[resultado] || 'Não consegui entrar no ChatGPT. Tente de novo.';
     aviso(msg, 6000);
     if (resultado === 'ok') escolherModelo();
+    if (resultado === 'ok' && !cfg.familia){ $('f-boas-vindas').hidden = false; abrirPainel(); } // voltou do login: falta só a família
   } else if (srv.logado){ if (!cfg.modelo) escolherModelo(); else carregarModelos().catch(() => {}); }
+  else if (srv.ok && !cfg.familia && !localStorage.getItem('robozinho.boasVindas')){ // primeira vez neste aparelho: abre o painel com os três passos
+    localStorage.setItem('robozinho.boasVindas', '1'); $('f-boas-vindas').hidden = false; abrirPainel();
+  }
 })();
-window.__robo = { tique(n){ for (let i = 0; i < n; i++){ tempo += .033; passo(.033); desenhar(); } }, apertarPopit, estourarBalao, baterOvo, pegarPeca, arrastarPeca, soltarPeca, tocarTeclaBicho, gradeMenu, temDesenho, BORRACHA, LIXEIRA, armarVoltar, camQuieta, get camQuietaAte(){ return camQuietaAte; }, MUS_SAPO, get faixaCache(){ return faixaCache; }, get ultimaInteracao(){ return ultimaInteracao; }, faseBatida, get latVoz(){ return latVoz; }, somDoBicho, get amostras(){ return amostras; }, limparFala, partirOnomatopeias, pecaEm, posPeca, contarHistoria, ligarEscuta, desligarEscuta, get escutaLigada(){ return escutaLigada; }, jogosNoMenu, gradeMenu, caixaGrade, numeroNaFrase, respostaNumero, lembrar, get caderno(){ return caderno; }, get placar(){ return placar; }, get imit(){ return imit; }, get musica(){ return musica; }, get convite(){ return convite; }, comemorar, confete, terminarComFesta, SOM, get actx(){ return actx; }, set actx(v){ actx = v; }, get confetes(){ return confetes; }, iniciarJogo, fimJogo, mostrarFigura, tocarPalco, acaoOciosa, movimento, acenaram, get jogo(){ return jogo; }, get PH(){ return PH; }, get evento(){ return evento; }, set evento(v){ evento = v; }, expressar, acao, dizer, perguntar, ouvirTexto, comandoLocal, montarInstrucoes, cortarFrases, EXP, nec,
+window.__robo = { escolherVoz, vozEm, tocarImitacao, vozEngracada, gradeVozes, tocarGatinho, mudarPaginaMenu, get paginaMenu(){ return paginaMenu; }, tique(n){ for (let i = 0; i < n; i++){ tempo += .033; passo(.033); desenhar(); } }, apertarPopit, estourarBalao, baterOvo, pegarPeca, arrastarPeca, soltarPeca, tocarTeclaBicho, gradeMenu, temDesenho, BORRACHA, LIXEIRA, armarVoltar, camQuieta, get camQuietaAte(){ return camQuietaAte; }, MUS_SAPO, get faixaCache(){ return faixaCache; }, get ultimaInteracao(){ return ultimaInteracao; }, faseBatida, get latVoz(){ return latVoz; }, somDoBicho, get amostras(){ return amostras; }, limparFala, partirOnomatopeias, pecaEm, posPeca, contarHistoria, ligarEscuta, desligarEscuta, get escutaLigada(){ return escutaLigada; }, jogosNoMenu, gradeMenu, caixaGrade, numeroNaFrase, respostaNumero, lembrar, get caderno(){ return caderno; }, get placar(){ return placar; }, get imit(){ return imit; }, get musica(){ return musica; }, get convite(){ return convite; }, comemorar, confete, terminarComFesta, SOM, get actx(){ return actx; }, set actx(v){ actx = v; }, get confetes(){ return confetes; }, iniciarJogo, fimJogo, mostrarFigura, tocarPalco, acaoOciosa, movimento, acenaram, get jogo(){ return jogo; }, get PH(){ return PH; }, get evento(){ return evento; }, set evento(v){ evento = v; }, expressar, acao, dizer, perguntar, ouvirTexto, comandoLocal, montarInstrucoes, cortarFrases, EXP, nec,
   get estado(){ return estado; }, get srv(){ return srv; }, get cfg(){ return cfg; }, get historico(){ return historico; }, get falandoCom(){ return quemFala(); } };
 })();
 </script>

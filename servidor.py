@@ -60,6 +60,13 @@ for _b in ('gato', 'cachorro', 'vaca', 'pato', 'galinha', 'porco', 'leao', 'sapo
 for _m in ('musica-sapo', 'musica-futebol'):
     ARQUIVOS['/sons/%s.mp3' % _m] = ('sons/%s.mp3' % _m, 'audio/mpeg')
     ARQUIVOS['/sons/%s.json' % _m] = ('sons/%s.json' % _m, 'application/json')
+# joguinho dos gatinhos: fotos de gatos de verdade (botões) e as gravações de cada um (créditos em sons/SONS-ORIGEM.md)
+for _g in ('filhote', 'ninhada', 'branco', 'siames', 'preto', 'cinza', 'ronron', 'comendo', 'dormindo', 'bravo', 'brigando', 'conversando'):
+    ARQUIVOS['/fotos/gato-%s.jpg' % _g] = ('fotos/gato-%s.jpg' % _g, 'image/jpeg')
+for _g in ('filhote', 'filhote2', 'filhote3', 'filhote4', 'filhote5', 'ninhada', 'ninhada2', 'branco', 'branco2', 'branco3', 'siames', 'siames2', 'preto', 'preto2', 'preto3',
+           'cinza', 'cinza2', 'cinza3', 'ronron', 'ronron2', 'ronron3', 'comendo', 'comendo2', 'dormindo', 'dormindo2',
+           'bravo', 'bravo2', 'brigando', 'brigando2', 'brigando3', 'conversando', 'conversando2', 'conversando3'):
+    ARQUIVOS['/sons/gatinho-%s.mp3' % _g] = ('sons/gatinho-%s.mp3' % _g, 'audio/mpeg')
 CSP = ("default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; "
        "img-src 'self' data: blob:; media-src 'self' blob: mediastream:; connect-src 'self'; "
        "frame-ancestors 'none'; base-uri 'none'; form-action 'self'")
