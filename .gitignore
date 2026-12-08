@@ -1,0 +1,8 @@
+# Músicas suas (não vêm com o robô)
+sons/musica-*.mp3
+sons/musica-*.json
+# Registro e dados do celular
+servidor.log
+servidor.log.1
+__pycache__/
+.DS_Store
