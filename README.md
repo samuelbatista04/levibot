@@ -113,8 +113,12 @@ Se ninguém brinca, ele chama a criança, convida para um joguinho e, aos 5 minu
 | Ele não escuta | Permita o microfone: no Chrome, toque no cadeado da barra de endereço, Permissões. |
 | Não sei onde fica o painel | Segure o canto de cima, à direita, por 3 segundos. |
 
-O registro fica em `~/robozinho/servidor.log`, dentro do Termux. Se o servidor cair, ele volta sozinho
-em 3 segundos.
+O registro fica em `~/robozinho/servidor.log`, dentro do Termux, com a hora em que o servidor liga e
+para. Se o servidor cair, ele volta sozinho em 3 segundos.
+
+**Sem internet** só param a conversa com o ChatGPT e o reconhecimento de fala (que é do Google). Os
+joguinhos, as fotos, os sons e as músicas continuam: o Chrome guarda uma cópia deles na primeira vez que
+o robô acorda, e funcionam até se o Termux fechar. Se algo não carregar, a página tenta de novo sozinha.
 
 ## Arquivos
 

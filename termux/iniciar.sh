@@ -5,6 +5,8 @@ termux-wake-lock
 cd "$HOME/robozinho" || exit 1
 mv -f servidor.log servidor.log.1 2>/dev/null
 while true; do
+  echo "== $(date '+%d/%m/%Y %H:%M:%S') ligando o servidor" >> servidor.log
   python "$HOME/robozinho/servidor.py" >> servidor.log 2>&1
+  echo "== $(date '+%d/%m/%Y %H:%M:%S') o servidor parou (código $?)" >> servidor.log
   sleep 3
 done

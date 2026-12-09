@@ -947,7 +947,7 @@ function iniciarJogo(v, agoraJa){
     case 'contar': rodadaContar(); break;
     case 'numeros': rodadaNumeros(); break;
     case 'bolhas': jogo.fim = agora() + 25000; dizer('[animado] Estoura as bolhas!'); break;
-    case 'gatos': Object.assign(jogo, {fim:agora() + 180000, toques:0, novelo:{x:PW / 2, v:0, giro:0}}); bichoTemp = {nome:'gato', ate:Infinity}; montarGatos(); dizer('[encantado] Eu virei um gatinho! Toca nas fotos pra ouvir os gatinhos!'); break;
+    case 'gatos': Object.assign(jogo, {fim:agora() + 180000, toques:0, novelo:{x:PW / 2, v:0, giro:0}}); bichoTemp = {nome:'gato', ate:Infinity}; montarGatos(); carregarAmostras(); dizer('[encantado] Eu virei um gatinho! Toca nas fotos pra ouvir os gatinhos!'); break;
     case 'popit': Object.assign(jogo, {fim:agora() + 120000, pops:0, viradas:0}); montarPopit(jogo); dizer('[animado] Pop it! Aperta as bolhinhas!'); break;
     case 'baloes': Object.assign(jogo, {fim:agora() + 45000, surpresas:[]}); dizer('[animado] Estoura os balões! O de estrelinha tem surpresa!'); break;
     case 'ovo': Object.assign(jogo, {fim:agora() + 120000, surpresas:[], abertos:0, ovo:novoOvo()}); dizer('[curioso] Um ovo surpresa! Bate nele pra ver o que tem dentro!'); break;
@@ -1467,7 +1467,11 @@ function carregarFaixa(nome){ // a música da família (sons/<nome>.mp3) e as ba
   if (!actx) return Promise.resolve();
   if (faixaCache.nome !== nome){ // uma música decodificada por vez: cada uma ocupa dezenas de MB
     const c = faixaCache = {nome, buf:null, grade:null, prom:null};
-    c.prom = fetch(`/sons/${nome}.mp3`).then(r => r.ok ? r.arrayBuffer() : Promise.reject(r.status)).then(a => actx.decodeAudioData(a)).then(b => { c.buf = b; }).catch(() => {});
+    c.prom = fetch(`/sons/${nome}.mp3`).then(r => r.ok ? r.arrayBuffer() : Promise.reject(r.status)).then(a => actx.decodeAudioData(a)).then(b => { c.buf = b; })
+      .catch(e => { // sem o arquivo (404) fica a batida própria; outra falha tenta de novo na próxima festa
+        if (e === 404) return; anotarFalha('música ' + nome + ': ' + motivo(e));
+        if (faixaCache === c) faixaCache = {nome:null, buf:null, grade:null, prom:null};
+      });
     c.grade = fetch(`/sons/${nome}.json`).then(r => r.ok ? r.json() : null).then(g => g && (Array.isArray(g.batidas) || (g.bpm > 50 && g.bpm < 220)) ? g : null).catch(() => null);
   }
   return faixaCache.prom;
@@ -1989,7 +1993,7 @@ const GATINHOS = [ // foto fotos/gato-<id>.jpg, sons sons/gatinho-<som>.mp3, car
   ['brigando', ['brigando', 'brigando2', 'brigando3'], 'surpreso', 'Gatos brigando!', '#ff9a2e'],
   ['conversando', ['conversando', 'conversando2', 'conversando3'], 'curioso', 'Gato conversando!', '#59ff8f']];
 const SONS_GATINHOS = GATINHOS.flatMap(g => g[1]);
-let gatosEl = null, botoesGatos = [], gatosPos = '';
+let gatosEl = null, botoesGatos = [], gatosPos = '', fotoAnotada = 0;
 function ronronar(){ const r = 'gatinho-' + sorteio(['ronron', 'ronron2', 'ronron3']); if (amostras[r]) somCurto(r, 3); else SOM.ronrom(); }
 function montarGatos(){
   if (gatosEl) return;
@@ -1998,6 +2002,8 @@ function montarGatos(){
     const b = document.createElement('button'), im = new Image();
     b.style.setProperty('--c', cor); b.setAttribute('aria-label', 'gato ' + id);
     im.src = `/fotos/gato-${id}.jpg`; im.alt = ''; im.draggable = false; b.appendChild(im);
+    let tentou = 0; // se a foto não veio, tenta de novo sozinha (3 s, 6 s... até a cada 30 s)
+    im.onerror = () => { if (Date.now() - fotoAnotada > 60000){ fotoAnotada = Date.now(); anotarFalha('foto ' + id + ' (e talvez outras)'); } setTimeout(() => { im.src = `/fotos/gato-${id}.jpg?t=${++tentou}`; }, Math.min(30000, 3000 * (tentou + 1))); };
     b.addEventListener('pointerdown', e => {
       e.preventDefault(); e.stopPropagation();
       if (actx && actx.state === 'suspended') actx.resume();
@@ -2023,7 +2029,7 @@ function tocarGatinho(j, k){
   j.ultimoSom[k] = som; // cada toque na mesma foto traz uma gravação diferente da anterior
   if (estado === 'falando'){ pararFala(); estado = 'acordado'; } // tocou no gatinho: o robô se cala e só o gatinho faz som
   const longo = id === 'ronron' || id === 'dormindo' || id === 'comendo', dur = buf ? Math.min(longo ? 5.2 : id === 'brigando' || id === 'conversando' ? 3.2 : 2.6, buf.duration) : .8;
-  if (buf) somCurto(nome, dur); else somDoBicho('gato');
+  if (buf) somCurto(nome, dur); else { carregarAmostras(); somDoBicho('gato'); }
   j.toques++; j.ativo = t; vibrar(12); mostrar(cara, Math.max(1200, dur * 1000 + 300));
   const b = botoesGatos[k];
   if (b){ b.classList.remove('pula'); void b.offsetWidth; b.classList.add('pula', 'toca'); clearTimeout(b._t); b._t = setTimeout(() => b.classList.remove('toca'), dur * 1000); }
@@ -2570,16 +2576,35 @@ const SOM_BICHO = { gato:'miau', cachorro:'latido', vaca:'muu', pato:'quack', pa
 // sons de bichos gravados de verdade (Wikimedia Commons; origem e licença em sons/SONS-ORIGEM.md)
 const GRAVADOS = ['gato', 'cachorro', 'vaca', 'pato', 'galinha', 'porco', 'leao', 'sapo', 'ovelha', 'passarinho', 'abelha', 'coruja', 'elefante',
   'policia', 'ambulancia', 'bombeiro', 'aviao', 'helicoptero', 'navio', 'trem', 'carro', 'moto', 'foguete', 'bicicleta'];
-const amostras = {}; let amostrasPedidas = false, somBichoAte = 0;
-function carregarAmostras(){
-  if (amostrasPedidas || !actx) return; amostrasPedidas = true;
-  for (const g of SONS_GATINHOS) fetch(`/sons/gatinho-${g}.mp3`).then(r => r.ok ? r.arrayBuffer() : Promise.reject(r.status))
-    .then(a => actx.decodeAudioData(a)).then(buf => { amostras['gatinho-' + g] = buf; }).catch(() => {});
-  for (const b of GRAVADOS) fetch(`/sons/${b}.mp3`).then(r => r.ok ? r.arrayBuffer() : Promise.reject(r.status))
-    .then(a => actx.decodeAudioData(a)).then(buf => { amostras[b] = buf; }).catch(() => {});
+const amostras = {}, pedindoAmostra = {}; let amostrasTentou = 0, guardados = false, somBichoAte = 0;
+// O que o servidorzinho não entregou fica anotado (as últimas 30), para achar a causa depois pelo cabo.
+const FALHAS = []; const motivo = e => String(e && e.message || e).slice(0, 80);
+function anotarFalha(oQue){
+  FALHAS.push(new Date().toLocaleString('pt-BR') + ' ' + oQue); if (FALHAS.length > 30) FALHAS.shift();
+  try { localStorage.setItem('robozinho.falhas', JSON.stringify(FALHAS)); } catch(_){}
 }
-function somDoBicho(b){ // toca a gravação; enquanto ela não carregou, o som sintetizado
-  const buf = amostras[b];
+function carregarAmostras(){ // pede só o que ainda falta; se o servidorzinho não respondeu, tenta de novo depois (no máximo a cada 15 s)
+  if (!actx || Date.now() - amostrasTentou < 15000) return;
+  const faltam = [...SONS_GATINHOS.map(g => 'gatinho-' + g), ...GRAVADOS].filter(n => !amostras[n] && !pedindoAmostra[n]);
+  if (!faltam.length && guardados) return;
+  amostrasTentou = Date.now();
+  if (!guardados){ // fotos e músicas: pedir uma vez já deixa a cópia guardada no aparelho (sw.js) para quando o servidorzinho faltar
+    guardados = true;
+    const urls = [...GATINHOS.map(([id]) => `/fotos/gato-${id}.jpg`), ...Object.values(FESTAS).flatMap(F => [`/sons/${F.musica}.mp3`, `/sons/${F.musica}.json`])];
+    Promise.all(urls.map(u => fetch(u))).catch(e => { guardados = false; anotarFalha('fotos e músicas: ' + motivo(e)); });
+  }
+  if (!faltam.length) return;
+  Promise.allSettled(faltam.map(n => {
+    pedindoAmostra[n] = true;
+    return fetch(`/sons/${n}.mp3`).then(r => r.ok ? r.arrayBuffer() : Promise.reject('erro ' + r.status))
+      .then(a => actx.decodeAudioData(a)).then(buf => { amostras[n] = buf; }).finally(() => { delete pedindoAmostra[n]; });
+  })).then(rs => {
+    const ruins = rs.filter(r => r.status === 'rejected');
+    if (ruins.length) anotarFalha(`${ruins.length} de ${rs.length} sons não vieram (${motivo(ruins[0].reason)})`);
+  });
+}
+function somDoBicho(b){ // toca a gravação; enquanto ela não carregou, o som sintetizado (e pede de novo o que faltou)
+  const buf = amostras[b]; if (!buf) carregarAmostras();
   if (buf && actx && cfg.volume > 0){
     const src = actx.createBufferSource(), g = actx.createGain(); src.buffer = buf; g.gain.value = Math.min(1, cfg.volume * .75);
     src.connect(g).connect(actx.destination); src.start(); somBichoAte = agora() + buf.duration * 1000; return buf.duration;
@@ -3733,7 +3758,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
     localStorage.setItem('robozinho.boasVindas', '1'); $('f-boas-vindas').hidden = false; abrirPainel();
   }
 })();
-window.__robo = { escolherVoz, vozEm, tocarImitacao, vozEngracada, gradeVozes, tocarGatinho, mudarPaginaMenu, get paginaMenu(){ return paginaMenu; }, tique(n){ for (let i = 0; i < n; i++){ tempo += .033; passo(.033); desenhar(); } }, apertarPopit, estourarBalao, baterOvo, pegarPeca, arrastarPeca, soltarPeca, tocarTeclaBicho, gradeMenu, temDesenho, BORRACHA, LIXEIRA, armarVoltar, camQuieta, get camQuietaAte(){ return camQuietaAte; }, MUS_SAPO, get faixaCache(){ return faixaCache; }, get ultimaInteracao(){ return ultimaInteracao; }, faseBatida, get latVoz(){ return latVoz; }, somDoBicho, get amostras(){ return amostras; }, limparFala, partirOnomatopeias, pecaEm, posPeca, contarHistoria, ligarEscuta, desligarEscuta, get escutaLigada(){ return escutaLigada; }, jogosNoMenu, gradeMenu, caixaGrade, numeroNaFrase, respostaNumero, lembrar, get caderno(){ return caderno; }, get placar(){ return placar; }, get imit(){ return imit; }, get musica(){ return musica; }, get convite(){ return convite; }, comemorar, confete, terminarComFesta, SOM, get actx(){ return actx; }, set actx(v){ actx = v; }, get confetes(){ return confetes; }, iniciarJogo, fimJogo, mostrarFigura, tocarPalco, acaoOciosa, movimento, acenaram, get jogo(){ return jogo; }, get PH(){ return PH; }, get evento(){ return evento; }, set evento(v){ evento = v; }, expressar, acao, dizer, perguntar, ouvirTexto, comandoLocal, montarInstrucoes, cortarFrases, EXP, nec,
+window.__robo = { get falhas(){ return FALHAS; }, carregarAmostras, escolherVoz, vozEm, tocarImitacao, vozEngracada, gradeVozes, tocarGatinho, mudarPaginaMenu, get paginaMenu(){ return paginaMenu; }, tique(n){ for (let i = 0; i < n; i++){ tempo += .033; passo(.033); desenhar(); } }, apertarPopit, estourarBalao, baterOvo, pegarPeca, arrastarPeca, soltarPeca, tocarTeclaBicho, gradeMenu, temDesenho, BORRACHA, LIXEIRA, armarVoltar, camQuieta, get camQuietaAte(){ return camQuietaAte; }, MUS_SAPO, get faixaCache(){ return faixaCache; }, get ultimaInteracao(){ return ultimaInteracao; }, faseBatida, get latVoz(){ return latVoz; }, somDoBicho, get amostras(){ return amostras; }, limparFala, partirOnomatopeias, pecaEm, posPeca, contarHistoria, ligarEscuta, desligarEscuta, get escutaLigada(){ return escutaLigada; }, jogosNoMenu, gradeMenu, caixaGrade, numeroNaFrase, respostaNumero, lembrar, get caderno(){ return caderno; }, get placar(){ return placar; }, get imit(){ return imit; }, get musica(){ return musica; }, get convite(){ return convite; }, comemorar, confete, terminarComFesta, SOM, get actx(){ return actx; }, set actx(v){ actx = v; }, get confetes(){ return confetes; }, iniciarJogo, fimJogo, mostrarFigura, tocarPalco, acaoOciosa, movimento, acenaram, get jogo(){ return jogo; }, get PH(){ return PH; }, get evento(){ return evento; }, set evento(v){ evento = v; }, expressar, acao, dizer, perguntar, ouvirTexto, comandoLocal, montarInstrucoes, cortarFrases, EXP, nec,
   get estado(){ return estado; }, get srv(){ return srv; }, get cfg(){ return cfg; }, get historico(){ return historico; }, get falandoCom(){ return quemFala(); } };
 })();
 </script>
