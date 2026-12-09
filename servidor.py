@@ -15,6 +15,7 @@ import hmac
 import http.server
 import json
 import os
+import re
 import secrets
 import shutil
 import subprocess
@@ -50,6 +51,7 @@ ARQUIVOS = {
     '/icon-192.png': ('icon-192.png', 'image/png'),
     '/icon-512.png': ('icon-512.png', 'image/png'),
     '/apple-touch-icon.png': ('apple-touch-icon.png', 'image/png'),
+    '/fonte-pixel.ttf': ('fonte-pixel.ttf', 'font/ttf'),
 }
 # sons de bichos e veículos gravados (pasta sons/, origem e licença em sons/SONS-ORIGEM.md)
 for _b in ('gato', 'cachorro', 'vaca', 'pato', 'galinha', 'porco', 'leao', 'sapo', 'ovelha', 'passarinho', 'abelha', 'coruja', 'elefante',
@@ -432,6 +434,258 @@ def sintetizar(texto, variante, velocidade, tom, pausa=0):
             return f.read()
 
 
+# ---------------------------------------------------------------- vozes livres: grátis, abertas, geradas no próprio aparelho
+# Faber (Piper) é a voz do dia a dia: gera uma frase em menos de 1 s no Moto G20. Santa, Alex e Dora (Kokoro) soam
+# melhor mas levam uns 4 s por frase no G20, então só entram onde o pacote kokoro-onnx estiver instalado; se a Kokoro
+# faltar ou falhar, a Faber assume. A Faber roda com o motor próprio daqui de baixo: precisa só de onnxruntime, numpy,
+# da biblioteca do eSpeak NG e, na pasta dela, do modelo e dos dados de pronúncia do português que vieram com ela
+# (espeak-ng-data). A voz do Google só entra se nenhuma das duas estiver instalada. Cada frase gerada fica guardada em
+# cache-voz: da segunda vez ela sai na hora, sem gerar de novo.
+PASTA_KOKORO = os.path.expanduser(os.environ.get('ROBOZINHO_KOKORO', os.path.join(PASTA_DADOS, 'voz-kokoro')))
+PASTA_PIPER = os.path.expanduser(os.environ.get('ROBOZINHO_PIPER', os.path.join(PASTA_DADOS, 'voz-piper')))
+VOZ_PIPER = 'pt_BR-faber-medium'
+_piper = {'motor': None, 'erro': None}
+PASTA_CACHE_VOZ = os.path.join(PASTA_DADOS, 'cache-voz')
+VOZES_KOKORO = ('pm_santa', 'pm_alex', 'pf_dora')
+VOZES_LIVRES = VOZES_KOKORO + ('faber',)
+_kokoro = {'motor': None, 'erro': None, 'gravadas': 0}
+_trava_carga, _trava_fala = threading.Lock(), threading.Lock()
+
+
+def _arquivos_kokoro():
+    return (os.path.join(PASTA_KOKORO, 'kokoro-v1.0.int8.onnx'), os.path.join(PASTA_KOKORO, 'voices-v1.0.bin'))
+
+
+def _tem_pacote(nome):
+    import importlib.util
+    try:
+        return importlib.util.find_spec(nome) is not None
+    except (ImportError, ValueError):
+        return False
+
+
+def kokoro_disponivel():
+    return _kokoro['erro'] is None and all(os.path.isfile(a) for a in _arquivos_kokoro()) and _tem_pacote('kokoro_onnx')
+
+
+def _lib_espeak():
+    """Caminho da biblioteca do eSpeak NG: a do Termux, a do sistema ou a que veio num pacote do Python."""
+    import ctypes.util
+    candidatos = [os.environ.get('ROBOZINHO_ESPEAK_LIB', '')]
+    if os.environ.get('PREFIX'):
+        candidatos.append(os.path.join(os.environ['PREFIX'], 'lib', 'libespeak-ng.so'))
+    candidatos.append(ctypes.util.find_library('espeak-ng') or '')
+    for c in candidatos:
+        if c and (os.path.isfile(c) or os.sep not in c):
+            return c
+    return ''
+
+
+def piper_disponivel():
+    base = os.path.join(PASTA_PIPER, VOZ_PIPER)
+    return (_piper['erro'] is None and os.path.isfile(base + '.onnx') and os.path.isfile(base + '.onnx.json')
+            and os.path.isfile(os.path.join(PASTA_PIPER, 'espeak-ng-data', 'phontab'))
+            and _tem_pacote('onnxruntime') and _tem_pacote('numpy') and bool(_lib_espeak()))
+
+
+class _Faber:
+    """Piper sem o pacote piper-tts: fonemas do eSpeak NG (pela biblioteca, com os dados da voz) e o modelo no onnxruntime.
+    Reproduz o que o piper-tts faz: uma frase por vez, ^ _ fonema _ fonema _ ... $, áudio normalizado no pico."""
+    _PONT = re.compile(r'([.!?;:,…]+)')
+
+    def __init__(self):
+        import ctypes
+        import numpy as np
+        import onnxruntime as ort
+        base = os.path.join(PASTA_PIPER, VOZ_PIPER)
+        with open(base + '.onnx.json', encoding='utf-8') as f:
+            cfg = json.load(f)
+        self.mapa = cfg['phoneme_id_map']
+        self.taxa = cfg['audio']['sample_rate']
+        inf = cfg.get('inference', {})
+        self.ruido, self.ruido_w = inf.get('noise_scale', .667), inf.get('noise_w', .8)
+        self.grupos = sorted({tuple(g) for g in cfg.get('vowel_clusters', []) or []}, key=len, reverse=True)
+        lib = ctypes.cdll.LoadLibrary(_lib_espeak())
+        lib.espeak_Initialize.argtypes = [ctypes.c_int, ctypes.c_int, ctypes.c_char_p, ctypes.c_int]
+        if lib.espeak_Initialize(0x02, 0, os.path.join(PASTA_PIPER, 'espeak-ng-data').encode(), 0) <= 0:
+            raise RuntimeError('o eSpeak NG não iniciou com os dados da voz')
+        lib.espeak_SetVoiceByName.argtypes = [ctypes.c_char_p]
+        if lib.espeak_SetVoiceByName(cfg.get('espeak', {}).get('voice', 'pt-br').encode()) != 0:
+            raise RuntimeError('o eSpeak NG não achou a voz pt-br')
+        self.f = lib.espeak_TextToPhonemes
+        self.f.restype = ctypes.c_char_p
+        self.f.argtypes = [ctypes.POINTER(ctypes.c_void_p), ctypes.c_int, ctypes.c_int]
+        self.ct, self.np = ctypes, np
+        op = ort.SessionOptions()
+        op.intra_op_num_threads = max(1, min(6, os.cpu_count() or 4))
+        self.sessao = ort.InferenceSession(base + '.onnx', op, providers=['CPUExecutionProvider'])
+
+    def _pedaco(self, texto):
+        ct = self.ct
+        buf = ct.create_string_buffer(texto.encode('utf-8'))
+        p = ct.c_void_p(ct.addressof(buf))
+        saida = []
+        while p.value is not None:
+            r = self.f(ct.byref(p), 1, 0x02)  # texto em UTF-8, fonemas em IPA
+            if r:
+                saida.append(r.decode('utf-8').strip())
+        return re.sub(r'\([^)]+\)', '', ' '.join(o for o in saida if o))  # tira as marcas de troca de idioma, (en)
+
+    def frases(self, texto):
+        res, atual = [], ''
+        for parte in self._PONT.split(texto):
+            if not parte.strip():
+                continue
+            if self._PONT.fullmatch(parte):
+                m = '.' if parte[0] == '…' else parte[0]
+                atual = atual.rstrip() + m + (' ' if m in ',:;' else '')
+                if m in '.!?':
+                    res.append(atual)
+                    atual = ''
+            else:
+                atual += self._pedaco(parte.strip())
+        if atual.strip():
+            res.append(atual)
+        return res
+
+    def _ids(self, fonemas):
+        import unicodedata
+        lista = list(unicodedata.normalize('NFD', fonemas))
+        if self.grupos:
+            juntos, i = [], 0
+            while i < len(lista):
+                for g in self.grupos:
+                    if tuple(lista[i:i + len(g)]) == g:
+                        juntos.append(''.join(g))
+                        i += len(g)
+                        break
+                else:
+                    juntos.append(lista[i])
+                    i += 1
+            lista = juntos
+        ids = list(self.mapa['^']) + list(self.mapa['_'])
+        for f in lista:
+            if f in self.mapa:
+                ids += list(self.mapa[f]) + list(self.mapa['_'])
+        return ids + list(self.mapa['$'])
+
+    def gerar(self, texto, escala):
+        np = self.np
+        partes = []
+        for frase in self.frases(texto):
+            ids = self._ids(frase)
+            a = self.sessao.run(None, {'input': np.array([ids], dtype=np.int64),
+                                       'input_lengths': np.array([len(ids)], dtype=np.int64),
+                                       'scales': np.array([self.ruido, escala, self.ruido_w], dtype=np.float32)})[0].ravel()
+            pico = float(np.max(np.abs(a))) if a.size else 0.0
+            if pico > 1e-8:
+                partes.append(a / pico)
+        return (np.concatenate(partes) if partes else None), self.taxa
+
+
+def carregar_piper():
+    with _trava_carga:
+        if _piper['motor'] is None and _piper['erro'] is None and piper_disponivel():
+            try:
+                _piper['motor'] = _Faber()
+            except Exception as e:
+                _piper['erro'] = str(e)
+                print('  voz Faber indisponível: %s' % e)
+        return _piper['motor']
+
+
+def carregar_kokoro():
+    with _trava_carga:
+        if _kokoro['motor'] is None and _kokoro['erro'] is None and kokoro_disponivel():
+            try:
+                from kokoro_onnx import Kokoro
+                _kokoro['motor'] = Kokoro(*_arquivos_kokoro())
+            except Exception as e:  # pacote quebrado ou modelo incompatível: segue com a Faber
+                _kokoro['erro'] = str(e)
+                print('  voz Kokoro indisponível: %s' % e)
+        return _kokoro['motor']
+
+
+def _podar_cache_voz(maximo=4000, manter=3000):
+    try:
+        arqs = [os.path.join(PASTA_CACHE_VOZ, n) for n in os.listdir(PASTA_CACHE_VOZ) if n.endswith('.wav')]
+        if len(arqs) > maximo:
+            arqs.sort(key=os.path.getmtime)
+            for a in arqs[:len(arqs) - manter]:
+                os.remove(a)
+    except OSError:
+        pass
+
+
+def _wav(amostras, taxa):
+    import io
+    import wave
+    import numpy as np
+    pcm = (np.clip(amostras, -1, 1) * 32767).astype('<i2').tobytes()
+    buf = io.BytesIO()
+    with wave.open(buf, 'wb') as w:
+        w.setnchannels(1)
+        w.setsampwidth(2)
+        w.setframerate(int(taxa))
+        w.writeframes(pcm)
+    return buf.getvalue()
+
+
+def _gerar_kokoro(texto, voz, ppm):
+    k = carregar_kokoro()
+    if not k:
+        return None
+    with _trava_fala:  # uma frase por vez: o modelo já usa todos os núcleos
+        amostras, taxa = k.create(texto, voice=voz, speed=max(.5, min(2.0, ppm / 184)), lang='pt-br')  # 184 ppm na velocidade 1
+    return _wav(amostras, taxa)
+
+
+def _gerar_piper(texto, ppm):
+    v = carregar_piper()
+    if not v:
+        return None
+    with _trava_fala:  # uma frase por vez: o modelo já usa os núcleos
+        amostras, taxa = v.gerar(texto, max(.5, min(2.0, 125 / ppm)))  # 125 ppm na escala 1
+    return _wav(amostras, taxa) if amostras is not None else None
+
+
+def falar_livre(texto, voz, ppm):
+    """ppm: palavras por minuto antes do efeito de personagem (a página toca mais rápido, o que sobe o tom)."""
+    texto = ' '.join(texto.split())[:700]
+    if not texto or voz not in VOZES_LIVRES:
+        return None, ''
+    ppm = round(max(60.0, min(300.0, ppm)))
+    for motor in (('piper',) if voz == 'faber' else ('kokoro', 'piper')):
+        chave = hashlib.sha256(('%s|%s|%s|%s' % (motor, voz if motor == 'kokoro' else VOZ_PIPER, ppm, texto)).encode('utf-8')).hexdigest()[:32]
+        arq = os.path.join(PASTA_CACHE_VOZ, chave + '.wav')
+        if os.path.isfile(arq):
+            try:
+                os.utime(arq, None)
+                with open(arq, 'rb') as f:
+                    return f.read(), motor
+            except OSError:
+                pass
+        try:
+            dados = _gerar_kokoro(texto, voz, ppm) if motor == 'kokoro' else _gerar_piper(texto, ppm)
+        except Exception as e:  # falhou nesta frase: tenta a próxima voz
+            print('  erro na voz %s: %s' % (motor, e))
+            dados = None
+        if not dados:
+            continue
+        try:
+            os.makedirs(PASTA_CACHE_VOZ, mode=0o700, exist_ok=True)
+            with open(arq + '.tmp', 'wb') as f:
+                f.write(dados)
+            os.replace(arq + '.tmp', arq)
+            _kokoro['gravadas'] += 1
+            if _kokoro['gravadas'] % 50 == 1:
+                _podar_cache_voz()
+        except OSError:
+            pass
+        return dados, motor
+    return None, ''
+
+
 # ---------------------------------------------------------------- conversa com o ChatGPT
 def montar_entrada(entrada):
     itens = []
@@ -564,7 +818,8 @@ class Robo(http.server.BaseHTTPRequestHandler):
             c = ler_cred() or {}
             tipo, _ = motor_voz()
             self._json(200, {'servidor': True, 'logado': bool(c.get('access_token')), 'email': c.get('email', ''),
-                             'plano': ESCOPO_PLANO in c.get('scopes', []), 'voz': tipo or ''})
+                             'plano': ESCOPO_PLANO in c.get('scopes', []), 'voz': tipo or '',
+                             'kokoro': kokoro_disponivel(), 'piper': piper_disponivel()})
         elif rota == '/api/modelos':
             if not self._api_ok():
                 return
@@ -589,6 +844,17 @@ class Robo(http.server.BaseHTTPRequestHandler):
             self._json(200, {'ok': True})
         elif rota == '/api/falar':
             d = self._corpo(20_000) or {}
+            if d.get('motor') == 'livre':
+                try:
+                    wav, motor = falar_livre(str(d.get('texto') or ''), str(d.get('voz') or ''), float(d.get('ppm') or 150))
+                except (TypeError, ValueError):
+                    wav, motor = None, ''
+                if not wav:
+                    self._json(501, {'erro': 'sem_voz'})
+                    return
+                self._cabecalhos(200, 'audio/wav', len(wav), {'X-Voz': motor})
+                self.wfile.write(wav)
+                return
             try:
                 vel = max(80, min(260, int(d.get('velocidade', 150))))
                 tom = max(0, min(99, int(d.get('tom', 60))))
@@ -727,6 +993,10 @@ def main():
     print('\n  Robozinho ligado!  Abra no navegador:  %s\n' % ORIGEM)
     print('  Voz de robô: %s' % (binario if tipo == 'espeak' else ('say do Mac (só teste)' if tipo else
                                   'não achei o eSpeak; instale com  pkg install espeak')))
+    for nome, ok, carregar in (('Kokoro', kokoro_disponivel(), carregar_kokoro), ('Faber', piper_disponivel(), carregar_piper)):
+        if ok:  # carrega o modelo já, para a primeira fala não esperar
+            threading.Thread(target=carregar, daemon=True).start()
+        print('  Voz %s: %s' % (nome, 'pronta' if ok else 'não instalada'))
     c = ler_cred()
     print('  ChatGPT: %s' % ('conectado (%s)' % c.get('email', '') if c else 'ainda não conectado'))
     print('  Para desligar: Ctrl+C\n')

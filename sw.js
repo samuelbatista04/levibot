@@ -2,8 +2,8 @@
 // servidorzinho do Termux parar ou demorar. A carinha tenta sempre a versão nova primeiro; fotos, sons e
 // músicas saem da cópia guardada na hora e são renovados em segundo plano.
 // Login (/auth) e conversa (/api) nunca passam pelo cache.
-const CACHE = 'robozinho-v6', MIDIA = 'robozinho-midia-v1';
-const ARQUIVOS = ['/', '/index.html', '/manifest.webmanifest', '/icon-192.png', '/icon-512.png', '/apple-touch-icon.png'];
+const CACHE = 'robozinho-v8', MIDIA = 'robozinho-midia-v1';
+const ARQUIVOS = ['/', '/index.html', '/manifest.webmanifest', '/icon-192.png', '/icon-512.png', '/apple-touch-icon.png', '/fonte-pixel.ttf'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => Promise.all(ARQUIVOS.map(a => c.add(a).catch(() => {})))));
   self.skipWaiting();

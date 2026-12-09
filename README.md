@@ -85,12 +85,43 @@ em `~/robozinho/sons/musica-sapo.mp3` ou `~/robozinho/sons/musica-futebol.mp3` d
 | Tocar na boca | Come |
 | Esfregar a tela para lá e para cá | Toma banho |
 | Passar o dedo devagar | Carinho |
-| Três toques rápidos | Gargalhada |
+| Vários toques rápidos | Cócegas: ele ri, se contorce e pede para parar |
 | Tocar num olho | "Ai!" |
 | Tocar com ele dormindo | Acorda |
 | Segurar o canto de cima, à direita | Painel dos pais |
 
 Se ninguém brinca, ele chama a criança, convida para um joguinho e, aos 5 minutos, tira um cochilo.
+
+## Trapalhadas
+
+Sozinho, de vez em quando, ele apronta uma, e a criança pode entrar na brincadeira tocando na tela:
+
+- **Soluço:** dá pulinhos a cada "hic", prende o fôlego e estufa as bochechas, e escapa mesmo assim. Um
+  toque é o susto que faz passar.
+- **Espirro:** uma peninha cai devagar até o nariz, ele fica vesgo, "a... a..." e espirra tão forte que a
+  carinha voa para o canto e volta envergonhada. Tocar com a pena no nariz faz espirrar na hora.
+- **Cochilo pescando:** a cabeça cai devagar, levanta num tranco, até despencar; ele acorda assustado e
+  disfarça. Um toque acorda.
+- **Bola de chiclete:** a bola cresce até estourar na cara e deixar tudo grudado. Um toque estoura antes.
+- **Mosca atrevida:** pousa no olho, ele sopra, ela volta no outro olho. Um toque perto dela espanta.
+
+## Visual e voz
+
+No painel dá para escolher o desenho da carinha: tela lisa (o padrão, com movimento suave a 60 quadros),
+retrô 8-bit (escuro ou claro) e 16 bits.
+
+A voz pode ser a do Google do celular ou uma voz gerada no próprio celular, sem internet e sem pagar. A
+mais leve é a **Faber** (Piper, português do Brasil): num Moto G20 ela gera cada frase em menos de 1
+segundo. Para ligar, ponha dentro do Termux, em `~/.robozinho/voz-piper/`:
+
+- `pt_BR-faber-medium.onnx` e `pt_BR-faber-medium.onnx.json`, do projeto
+  [rhasspy/piper-voices](https://huggingface.co/rhasspy/piper-voices) (pasta `pt/pt_BR/faber/medium`);
+- a pasta `espeak-ng-data` com os dados de pronúncia. A cópia que vem no Termux também funciona:
+  `cp -r $PREFIX/share/espeak-ng-data ~/.robozinho/voz-piper/` (os dados que vêm com o pacote piper-tts
+  pronunciam um pouco melhor).
+
+Depois, cole a linha de instalação de novo e escolha a voz no painel. Sem esses arquivos, ele fala com a
+voz do Google.
 
 ## Privacidade
 
@@ -123,11 +154,12 @@ o robô acorda, e funcionam até se o Termux fechar. Se algo não carregar, a p�
 ## Arquivos
 
 - `index.html`: a carinha inteira (desenhos, toques, sons, voz, joguinhos, conversa e painel).
-- `servidor.py`: login do ChatGPT, conversa e voz eSpeak (só a biblioteca padrão do Python).
+- `servidor.py`: login do ChatGPT, conversa e voz (eSpeak e, com os arquivos no celular, a Faber).
 - `sons/`: gravações dos bichos, dos veículos e dos gatinhos. Autor e licença de cada uma em
   `sons/SONS-ORIGEM.md`.
 - `fotos/`: as fotos dos gatinhos (Pixabay), com autor em `sons/SONS-ORIGEM.md`.
 - `termux/instalar.sh` e `termux/iniciar.sh`: instalação e partida automática no celular.
+- `fonte-pixel.ttf`: a letra pixelada do visual retrô, desenhada para o robô.
 - `manifest.webmanifest`, `sw.js` e os ícones: o que faz virar app.
 
 ## Licença

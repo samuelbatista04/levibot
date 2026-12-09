@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#10142a">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -67,6 +67,44 @@ body{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-c
 #painel button[hidden]{display:none}
 #painel details{margin-top:18px;border-top:1px solid #222;padding-top:10px}
 #painel summary{font-size:12px;color:var(--cor);cursor:pointer;letter-spacing:.05em}
+/* estilo retrô 8-bit: pixel nítido, contorno preto, botões de videogame e letra pixelada (fonte-pixel.ttf, 1 pixel da letra = 2 px com 16px) */
+@font-face{font-family:"Pixel Robo";src:url(/fonte-pixel.ttf) format("truetype");font-display:block}
+body.retro{background:#10142a;font-family:"Pixel Robo",ui-monospace,monospace}
+body.retro #dica,body.retro #legenda{font-size:16px;line-height:22px;letter-spacing:.06em}
+body.retro #aviso{font-family:"Pixel Robo",monospace;font-size:16px;line-height:22px;color:#000;background:#fcfcf0;border:3px solid #000;border-radius:0;box-shadow:4px 4px 0 #000}
+body.retro #painel{background:rgba(16,20,42,.97)}
+body.retro #painel h1,body.retro #painel h2,body.retro #painel label,body.retro #painel summary,body.retro #painel button{font-family:"Pixel Robo",monospace;letter-spacing:.04em}
+body.retro #painel p.sub,body.retro #painel small,body.retro #painel .conta,body.retro #painel input,body.retro #painel select,body.retro #painel textarea{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace} /* texto miúdo e o que se digita: letra normal, para ler fácil */
+body.retro #painel h1{font-size:24px;color:#f8d038;text-shadow:3px 3px 0 #000}
+body.retro #painel h2{font-size:16px;color:#38c0f0;border-top:4px solid #2a3258;text-shadow:2px 2px 0 #000}
+body.retro #painel label,body.retro #painel summary{font-size:16px;color:#fff}
+body.retro #painel .jogos label{font-size:16px}
+body.retro #painel input,body.retro #painel select,body.retro #painel textarea{background:#0a0e22;border:3px solid #000;box-shadow:inset 3px 3px 0 #2a3258}
+body.retro #painel .conta{border:3px solid #000;background:#1c2448}
+body.retro #painel button{font-size:16px;border:3px solid #000;color:#fff;background:#3878f0;box-shadow:inset -3px -3px 0 #1c3c90,inset 3px 3px 0 #90b8ff}
+body.retro #painel button.prim{color:#000;background:#58d058;box-shadow:inset -3px -3px 0 #20702a,inset 3px 3px 0 #b0f8a8}
+body.retro{background:#10142a}
+body.retro-claro{background:#e8dcc0}
+body.retro #tela{image-rendering:pixelated}
+body.retro #dica{color:#fff;opacity:1;text-shadow:2px 2px 0 #000;animation:piscaRetro 1.2s steps(1) infinite}
+@keyframes piscaRetro{50%{opacity:0}}
+body.retro #legenda.on{opacity:1;color:#fff;text-shadow:2px 2px 0 #000}
+body.retro-claro #dica,body.retro-claro #legenda.on{color:#2a2438;text-shadow:2px 2px 0 #fff}
+body.retro .bt{border-radius:0;border:3px solid #000;opacity:1;color:#fff;background:#e03c30;box-shadow:inset -4px -4px 0 #8c2018,inset 4px 4px 0 #ff9a80}
+body.retro #bjogos{opacity:1;background:#3878f0;box-shadow:inset -4px -4px 0 #1c3c90,inset 4px 4px 0 #90b8ff}
+body.retro #bjogos.on{background:#f8d038;color:#000;box-shadow:inset -4px -4px 0 #a07810,inset 4px 4px 0 #fff0a0}
+body.retro #mic.on{background:#48c048;box-shadow:inset -4px -4px 0 #20702a,inset 4px 4px 0 #a8f0a0;animation:none}
+body.retro #gatos button{border-radius:0;box-shadow:0 0 0 3px #000,0 0 0 7px var(--c),0 0 0 10px #000}
+body.retro #gatos button.toca{box-shadow:0 0 0 3px #000,0 0 0 7px #fff,0 0 0 10px #000}
+body.b16{background:linear-gradient(#08061a,#28124a)}
+body.b16 .bt{border-radius:50%;border:3px solid #08041a;background:radial-gradient(circle at 35% 30%,#ffc0c0 0,#f04050 40%,#a01830 100%);box-shadow:0 4px 0 #08041a}
+body.b16 #bjogos{background:radial-gradient(circle at 35% 30%,#d8d0ff 0,#7058e8 40%,#38229a 100%);box-shadow:0 4px 0 #08041a}
+body.b16 #bjogos.on{color:#000;background:radial-gradient(circle at 35% 30%,#fff8c8 0,#f8c830 42%,#b07810 100%)}
+body.b16 #mic.on{background:radial-gradient(circle at 35% 30%,#d8ffd0 0,#40c050 42%,#1c7a2a 100%)}
+body.b16 #dica,body.b16 #legenda.on{color:#fff;text-shadow:2px 0 0 #2a1060,-2px 0 0 #2a1060,0 2px 0 #2a1060,0 -2px 0 #2a1060,2px 2px 0 #2a1060,-2px 2px 0 #2a1060,2px -2px 0 #2a1060,-2px -2px 0 #2a1060,3px 4px 0 #08041a}
+body.b16 #dica{color:#ffe878}
+body.b16 #gatos button{border-radius:10px;box-shadow:0 0 0 3px #08041a,0 0 0 7px #d8d8f0,0 0 0 10px #08041a}
+body.b16 #gatos button.toca{box-shadow:0 0 0 3px #08041a,0 0 0 7px #ffe878,0 0 0 10px #08041a}
 </style>
 </head>
 <body>
@@ -110,9 +148,13 @@ body{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-c
    <div><label for="f-avatar">Visual</label>
     <select id="f-avatar"><option value="robo">Robô</option><option value="gato">Gatinho</option><option value="comilao">Comilão de fliperama</option></select></div>
    <div><label for="f-estilo">Voz</label>
-    <select id="f-estilo"><option value="celHelio">Fininha e clara (voz do Google)</option><option value="celular">Voz do Google normal</option><option value="helio">Esquilo robótico (eSpeak)</option><option value="helioRobo">Esquilo metálico (eSpeak)</option><option value="fofo">Robozinho fofo (eSpeak)</option><option value="fininho">Robô fininho (eSpeak)</option><option value="metalico">Robô metálico (eSpeak)</option></select></div>
+    <select id="f-estilo"><option value="kFaber">Faber: masculina, rápida (a padrão)</option><option value="kSanta">Santa: masculina, animada</option><option value="kAlex">Alex: masculina</option><option value="kDora">Dora: feminina</option></select></div>
   </div>
   <small>A criança também pode pedir falando: "vira gatinho!", "vira comilão!", "volta a ser robô!".</small>
+  <label for="f-desenho">Desenho da tela</label>
+  <select id="f-desenho"><option value="retro">Retrô 8-bit, como videogame antigo</option><option value="retroClaro">Retrô 8-bit, com fundo claro</option><option value="16bits">16 bits, como os videogames dos anos 90</option><option value="lisa">Tela lisa, como robô de verdade</option><option value="neon">Neon, o desenho de antes</option></select>
+  <label for="f-fps">Movimento</label>
+  <select id="f-fps"><option value="60">Suave, até 60 quadros por segundo</option><option value="30">Econômico, 30 quadros por segundo (gasta menos bateria)</option></select>
   <label for="f-finura">Voz mais grossa ◂ ▸ mais fina</label>
   <input id="f-finura" type="range" min="0" max="1" step="0.05">
   <label for="f-ritmo">Fala mais devagar ◂ ▸ mais rápida</label>
@@ -134,6 +176,7 @@ body{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-c
   <h2>CONVERSA E BRINCADEIRAS</h2>
   <label for="f-modo">Como conversar</label>
   <select id="f-modo">
+   <option value="apertar">Microfone só quando apertar: toca no microfone, fala uma vez, ele responde e o microfone desliga (gasta menos)</option>
    <option value="maoLivre">Mãos livres: toca uma vez no microfone (ou segura a carinha) e ele conversa até alguém tocar na carinha</option>
    <option value="segurar">Segurar a tela para falar</option>
    <option value="conversa">Segurar para falar e, quando ele perguntar algo, ele escuta a resposta sozinho</option>
@@ -189,9 +232,9 @@ const CORES = { ciano:'#3ef0ff', verde:'#59ff8f', amarelo:'#ffd94a', rosa:'#ff74
 const PALETA = [null, '#3ef0ff', '#ff4f93', '#4aa8ff', '#ffffff', '#ffe14d', '#ff3b30', '#4cff6a', '#ff9a2e', '#b36bff', '#b87a3d', '#a9b4bf', '#5a5f66', '#ffa8c4'];
 const NOME_COR = [[/^vermelh/, 6, 'vermelho'], [/^azu/, 3, 'azul'], [/^amarel/, 5, 'amarelo'], [/^verd/, 7, 'verde'], [/^laranj/, 8, 'laranja'],
   [/^(rox|lil|violet)/, 9, 'roxo'], [/^ros/, 2, 'rosa'], [/^branc/, 4, 'branco'], [/^marr/, 10, 'marrom'], [/^cinz/, 11, 'cinza'], [/^pret/, 12, 'preto']];
-const PADRAO = { nomeRobo:'Bip', cor:'ciano', avatar:'robo', estiloVoz:'celHelio', vozV:5, finura:0.6, ritmo:0.85, volVoz:0.9, volume:0.6,
-  familia:'', principal:'', regras:'', modo:'maoLivre', modoV:1, modelo:'', modV:1, jogV:4, esforco:'medium', palco:true, jogosMenu:null,
-  camera:true, camV:1, necessidades:true, legenda:true, limite:0, dormir:300, dorV:1, pin:'', grade:true, leve:false };
+const PADRAO = { nomeRobo:'Bip', cor:'ciano', avatar:'robo', estiloVoz:'kFaber', vozV:7, finura:0.6, ritmo:0.85, volVoz:0.9, volume:0.6,
+  familia:'', principal:'', regras:'', modo:'apertar', modoV:2, modelo:'', modV:1, jogV:4, esforco:'medium', palco:true, jogosMenu:null,
+  camera:true, camV:1, necessidades:true, legenda:true, limite:0, dormir:300, dorV:1, pin:'', grade:true, leve:false, estilo:'lisa', fps:60 };
 const ESTILOS = {
   // gás hélio: o truque dos esquilos dos desenhos. Gera a fala devagar e toca quase 2x mais rápido,
   // então a voz inteira sobe (tom e timbre, ~500 Hz) e o ritmo volta ao normal (tempo = palavras/min finais)
@@ -202,6 +245,11 @@ const ESTILOS = {
   fininho: { variante:'fininho',  vel:150, tom:80, anel:0,   mix:0,   rate:1.12 },
   metalico:{ variante:'metalico', vel:150, tom:75, anel:220, mix:.25, rate:1.1 },
   // voz do Google do próprio celular: natural, clara e funciona sem internet se a voz estiver baixada
+  // Kokoro: voz aberta e grátis gerada no aparelho (se faltar, o servidor usa o Piper); tocada mais rápido, sobe o tom (efeito de personagem)
+  kFaber:  { motor:'kokoro', voz:'faber',    rate:1.42 }, // Piper: rápida no Moto G20 (0,9 s por frase)
+  kSanta:  { motor:'kokoro', voz:'pm_santa', rate:1.42 }, // Kokoro: soa melhor, mas leva uns 4 s por frase no G20
+  kAlex:   { motor:'kokoro', voz:'pm_alex',  rate:1.42 },
+  kDora:   { motor:'kokoro', voz:'pf_dora',  rate:1.22 },
   celHelio:{ celular:true, pitch:1.9, rate:1.15 },
   celular: { celular:true, pitch:1.2, rate:1 },
 };
@@ -224,13 +272,17 @@ function lerCfg(){
   // v4: as vozes do eSpeak aceleradas ficaram difíceis de entender; padrão passa a ser a voz do Google bem aguda
   if ((c.vozV || 0) < 4){ c.estiloVoz = 'celHelio'; c.finura = .6; }
   if ((c.vozV || 0) < 5){ c.ritmo = .85; c.vozV = 5; }
+  if ((c.vozV || 0) < 6){ c.estiloVoz = 'kSanta'; c.finura = .6; c.vozV = 6; } // 09/12/2026: a família escolheu a voz Santa (Kokoro) no lugar da voz do Google
+  if ((c.vozV || 0) < 7){ c.estiloVoz = 'kFaber'; c.vozV = 7; } // 09/12/2026: no Moto G20 a Santa demora 4 s por frase; a família escolheu a Faber
   if ((c.camV || 0) < 1){ c.camera = true; c.camV = 1; }
   if ((c.jogV || 0) < 2){ if (Array.isArray(c.jogosMenu)) for (const n of ['sapo', 'futebol', 'veiculos']) if (!c.jogosMenu.includes(n)) c.jogosMenu.push(n); c.jogV = 2; }
   if ((c.jogV || 0) < 3){ if (Array.isArray(c.jogosMenu)) for (const n of ['popit', 'baloes', 'ovo', 'encaixe', 'pianobicho']) if (!c.jogosMenu.includes(n)) c.jogosMenu.push(n); c.jogV = 3; }
   if ((c.jogV || 0) < 4){ if (Array.isArray(c.jogosMenu) && !c.jogosMenu.includes('gatos')) c.jogosMenu.unshift('gatos'); c.jogV = 4; }
   if ((c.dorV || 0) < 1){ c.dormir = 300; c.dorV = 1; } // a família pediu: dorme depois de 5 minutos sem ninguém
   if ((c.modV || 0) < 1){ c.modelo = ''; c.esforco = 'medium'; c.modV = 1; } // passa a usar o Terra com raciocínio médio
-  if ((c.modoV || 0) < 1){ c.modo = 'maoLivre'; c.modoV = 1; } // toca uma vez e ele fica escutando // a câmera é o que faz os olhos seguirem quem se mexe // a família preferiu a fala rápida, como era antes
+  if ((c.visV || 0) < 1){ c.estilo = 'lisa'; c.visV = 1; } // a família escolheu a tela lisa (09/12/2026); depois disso vale o que for trocado no painel
+  if ((c.modoV || 0) < 1){ c.modo = 'maoLivre'; c.modoV = 1; }
+  if ((c.modoV || 0) < 2){ c.modo = 'apertar'; c.modoV = 2; } // a família pediu (09/12/2026): microfone só quando apertar, para não responder a tudo e gastar a voz paga // toca uma vez e ele fica escutando // a câmera é o que faz os olhos seguirem quem se mexe // a família preferiu a fala rápida, como era antes
   return Object.assign({}, PADRAO, c);
 }
 function gravarCfg(){ localStorage.setItem('robozinho.cfg', JSON.stringify(cfg)); }
@@ -311,6 +363,16 @@ const EXP = {
   bocejo:{olho:{fechado:1},boca:{w:6,curve:0,open:5}},
   dormindo:{olho:{fechado:1.5},boca:{w:4,curve:.5},part:'zzz'},
   ouvindo:{olho:{w:11,h:13},boca:{w:4,curve:.5}},
+  hic:{olho:{w:9,h:13},boca:{w:4,curve:0,open:2.2}},
+  incomodado:{olho:{h:10,slant:-1.5},boca:{w:6,curve:-.5,wave:.35}},
+  olhando:{olho:{w:11,h:13},boca:{w:4,curve:.5,open:.8}},
+  vesguinho:{olho:{w:9,h:11},vesgo:true,boca:{w:6,curve:-.3,wave:.4}},
+  aah:{olho:{h:6,slant:-1},boca:{w:6,curve:0,open:3.5}},
+  cochilando:{olho:{fechado:1.2},boca:{w:4,curve:.3,open:.7}},
+  ofegante:{olho:{h:9,happy:.7},boca:{w:7,curve:1.5,open:2.2},rubor:true},
+  mascando:{olho:{h:10,happy:.5},boca:{w:6,curve:1},mastigar:true},
+  soprando:{olho:{w:11,h:12},boca:{w:3,curve:0,open:2.2}},
+  grudado:{olho:{h:9,slant:-1},boca:{w:6,curve:-.5,wave:.5}},
   aiL:{olho:{h:11,slant:2},L:{fechado:-1.5},boca:{w:6,curve:-1,wave:.6}},
   aiR:{olho:{h:11,slant:2},R:{fechado:-1.5},boca:{w:6,curve:-1,wave:.6}},
 };
@@ -353,7 +415,12 @@ const EMOCOES = [
 // ================= TELA =================
 const tela = $('tela'), ctx = tela.getContext('2d');
 let W = 0, H = 0, cel = 0, ox0 = 0, oy0 = 0, dpr = 1, grade = null;
-const buf = new Uint8Array(GW * GH);
+const buf = new Uint8Array(GW * GH), volBuf = new Uint8Array(GW * GH); // volBuf: 1 onde o pixel é de olho ou boca (ganha volume no 16 bits)
+let marcaVol = false, cara3d = true, media3d = 0, quadros3d = 0; const desvioCara = [0, 0];
+// retrô: olhos e boca são desenhados numa grade fina (o dobro de pontos, 96 x 60), o resto continua na grade de 48 x 30
+const FW = GW * 2, FH = GH * 2, bufF = new Uint8Array(FW * FH), sobreBuf = new Uint8Array(GW * GH); // sobreBuf: desenhado depois da boca (fica por cima)
+let fino = false, liso = false, faseSobre = false; const formasLisas = [], formasPalco = [];
+const listaLisa = () => !liso ? null : BUF === buf ? formasLisas : BUF === bufP ? formasPalco : null; const amasso = [1, 1]; // liso: olhos e boca viram formas da tela lisa; // amasso: [largura, altura] da carinha ao bater no chão // listaLisa: na tela lisa, carinha e palco viram formas
 // palco: no celular em pé, o espaço embaixo da carinha mostra figuras e joguinhos
 const PW = GW;
 let PH = 0, oxP = 0, oyP = 0, bufP = new Uint8Array(PW);
@@ -361,19 +428,24 @@ let BUF = buf, BW = GW, BH = GH; // onde px() desenha agora (carinha ou palco)
 
 function corPrincipal(){ return CORES[cfg.cor] || CORES.ciano; }
 function medir(){
-  dpr = cfg.leve ? 1 : Math.min(3, window.devicePixelRatio || 1);
+  dpr = cfg.leve && !retro() ? 1 : Math.min(3, window.devicePixelRatio || 1); // o modo leve alivia o brilho do neon; no retrô a imagem já é pequena e ampliada, então fica na resolução cheia
   W = Math.round(innerWidth * dpr); H = Math.round(innerHeight * dpr);
   tela.width = W; tela.height = H;
   PH = 0;
+  const rt = retro(), margem = rt ? 6 : 2, par = c => rt ? Math.max(2, c - c % 2) : c;
   if (cfg.palco !== false && H > W * 1.15){ // em pé: carinha em cima, palco embaixo
-    cel = Math.max(2, Math.floor(W / (GW + 2)));
-    ox0 = Math.floor((W - cel * GW) / 2); oy0 = Math.max(cel, Math.round(H * .03));
-    oxP = ox0; oyP = oy0 + (GH + 1) * cel;
-    const linhas = Math.floor((H - oyP - Math.round(62 * dpr)) / cel);
+    const linhasCom = c => Math.floor((H - Math.max(rt ? 3 * c : c, Math.round(H * .03)) - (GH + (rt ? 5 : 1)) * c - Math.round(62 * dpr)) / c) - (rt ? 3 : 0);
+    cel = par(Math.max(2, Math.floor(W / (GW + margem))));
+    // tela em pé mas pouco comprida (tablet, janela do computador): a carinha encolhe até o palco ter pelo menos
+    // 64 linhas, como no celular (no Moto G20 ele já tem 74 a 80, então lá nada muda); senão o menu fica espremido
+    while (cel > 2 && linhasCom(cel) < 64) cel = par(cel - (rt ? 2 : 1));
+    ox0 = Math.floor((W - cel * GW) / 2); oy0 = Math.max(rt ? 3 * cel : cel, Math.round(H * .03));
+    oxP = ox0; oyP = oy0 + (GH + (rt ? 5 : 1)) * cel;
+    const linhas = linhasCom(cel);
     if (linhas >= 24) PH = Math.min(80, linhas);
   }
   if (!PH){
-    cel = Math.max(2, Math.floor(Math.min(W / (GW + 2), H / (GH + 4))));
+    cel = par(Math.max(2, Math.floor(Math.min(W / (GW + margem), H / (GH + (rt ? 8 : 4))))));
     ox0 = Math.floor((W - cel * GW) / 2); oy0 = Math.floor((H - cel * GH) / 2);
   }
   bufP = new Uint8Array(PW * Math.max(1, PH));
@@ -385,9 +457,11 @@ function aplicarCor(){
   const c = corPrincipal();
   PALETA[1] = c;
   document.documentElement.style.setProperty('--cor', c);
-  tela.style.filter = cfg.leve ? 'none' : `drop-shadow(0 0 ${Math.max(3, Math.round(cel / dpr * 0.9))}px ${c}99)`;
+  document.body.classList.toggle('retro', retro()); document.body.classList.toggle('retro-claro', cfg.estilo === 'retroClaro'); document.body.classList.toggle('b16', dezesseis());
+  tela.style.filter = cfg.leve || retro() ? 'none' : `drop-shadow(0 0 ${Math.max(3, Math.round(cel / dpr * 0.9))}px ${c}99)`;
   grade = document.createElement('canvas'); grade.width = W; grade.height = H;
   const g = grade.getContext('2d');
+  if (retro()){ fundoRetro(g); return; }
   g.fillStyle = '#000'; g.fillRect(0, 0, W, H);
   if (cfg.grade){
     g.fillStyle = c; g.globalAlpha = 0.07;
@@ -397,17 +471,31 @@ function aplicarCor(){
     for (let y = 0; y < PH; y++) for (let x = 0; x < PW; x++) g.fillRect(oxP + x * cel + m, oyP + y * cel + m, s, s);
   }
 }
-function px(x, y, c){ x = Math.floor(x); y = Math.floor(y); if (x >= 0 && y >= 0 && x < BW && y < BH) BUF[y * BW + x] = c; }
+const noPalcoLiso = () => liso && BUF === bufP; // joguinhos: na tela lisa, desenho de verdade em vez de pontinho a pontinho
+let carimbando = 0; const contaPx = [0, 0]; // no palco da tela lisa: ponto avulso vira forma; desenho de carimbo continua em pixel
+function px(x, y, c){
+  if (liso && BUF === bufP){ if (carimbando){ contaPx[1]++; } else { contaPx[0]++; x = Math.floor(x); y = Math.floor(y); if (x >= 0 && y >= 0 && x < BW && y < BH) formasPalco.push({t:'px', x, y, c}); return; } }
+  x = Math.floor(x); y = Math.floor(y); if (x >= 0 && y >= 0 && x < BW && y < BH){ const i = y * BW + x; BUF[i] = c; if (BUF === buf){ volBuf[i] = marcaVol ? 1 : 0; sobreBuf[i] = faseSobre ? 1 : 0; } } }
+function pxf(x, y, c){ if (x >= 0 && y >= 0 && x < FW && y < FH) bufF[y * FW + x] = c; } // ponto da grade fina
+let NOME_BMP = null;
+const BMP_LISOS = new Set(['estrela', 'coracao', 'coracaoP', 'brilho', 'espiral', 'xis', 'mosca', 'maca', 'ponto', 'z', 'nota', 'gota', 'interrog', 'exclam', 'ha', 'vapor', 'migalha', 'bolha', 'bolhaG', 'miniCoracao', 'pata']);
 function carimbo(bmp, cx, cy, c, espelho, esc){
   esc = esc || 1;
+  const L = listaLisa();
+  if (L){ // tela lisa: letras, números e desenhos conhecidos saem lisos
+    if (!NOME_BMP) NOME_BMP = new Map([...Object.entries(BMP), ...Object.entries(FONTE).map(([k, v]) => ['txt:' + k, v])].map(([k, v]) => [v, k]));
+    const nome = NOME_BMP.get(bmp) || '';
+    if (nome.startsWith('txt:') || BMP_LISOS.has(nome)){ L.push({t:'prim', k:'bmp', nome, x:cx, y:cy, w:bmp[0].length * esc, h:bmp.length * esc, espelho, c, p:L === formasPalco}); return; }
+  }
   const h = bmp.length, w = bmp[0].length, W2 = Math.round(w * esc), H2 = Math.round(h * esc);
   const x0 = Math.round(cx - W2 / 2), y0 = Math.round(cy - H2 / 2);
   for (let j = 0; j < H2; j++) for (let i = 0; i < W2; i++){
     const si = Math.min(w - 1, Math.floor(i / esc)), sj = Math.min(h - 1, Math.floor(j / esc));
-    if (bmp[sj][espelho ? w - 1 - si : si] === 'X') px(x0 + i, y0 + j, c);
+    if (bmp[sj][espelho ? w - 1 - si : si] === 'X'){ carimbando++; px(x0 + i, y0 + j, c); carimbando--; }
   }
 }
 function triangulo(ax, ay, bx, by, cx, cy, c){
+  const L = listaLisa(); if (L){ L.push({t:'prim', k:'t', a:[ax, ay, bx, by, cx, cy], c, p:L === formasPalco}); return; }
   const s = (x, y, x1, y1, x2, y2) => (x - x2) * (y1 - y2) - (x1 - x2) * (y - y2);
   for (let y = Math.floor(Math.min(ay, by, cy)); y <= Math.ceil(Math.max(ay, by, cy)); y++)
     for (let x = Math.floor(Math.min(ax, bx, cx)); x <= Math.ceil(Math.max(ax, bx, cx)); x++){
@@ -416,6 +504,7 @@ function triangulo(ax, ay, bx, by, cx, cy, c){
     }
 }
 function elipse(cx, cy, rx, ry, c, aro){
+  const L = listaLisa(); if (L){ L.push({t:'prim', k:'e', a:[cx, cy, rx, ry, aro || 0], c, p:L === formasPalco}); return; }
   for (let y = Math.floor(cy - ry); y <= Math.ceil(cy + ry); y++) for (let x = Math.floor(cx - rx); x <= Math.ceil(cx + rx); x++){
     const u = (x + .5 - cx) / rx, v = (y + .5 - cy) / ry;
     if (u * u + v * v > 1) continue;
@@ -423,9 +512,10 @@ function elipse(cx, cy, rx, ry, c, aro){
     px(x, y, c);
   }
 }
-function retangulo(x0, y0, w, h, c){ for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) px(x0 + x, y0 + y, c); }
-function linha(x0, y0, x1, y1, c){ const n = Math.ceil(Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0)) * 2) + 1; for (let i = 0; i <= n; i++){ const t = i / n; px(x0 + (x1 - x0) * t, y0 + (y1 - y0) * t, c); } }
+function retangulo(x0, y0, w, h, c){ const L = listaLisa(); if (L){ L.push({t:'prim', k:'r', a:[x0, y0, w, h], c, p:L === formasPalco}); return; } for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) px(x0 + x, y0 + y, c); }
+function linha(x0, y0, x1, y1, c){ const L = listaLisa(); if (L){ L.push({t:'prim', k:'l', a:[x0, y0, x1, y1], c, p:L === formasPalco}); return; } const n = Math.ceil(Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0)) * 2) + 1; for (let i = 0; i <= n; i++){ const t = i / n; px(x0 + (x1 - x0) * t, y0 + (y1 - y0) * t, c); } }
 function pintar(){
+  if (retro()) return pintarRetro();
   ctx.drawImage(grade, 0, 0);
   const gap = Math.max(1, Math.round(cel * 0.14)), s = cel - gap, m = Math.floor(gap / 2);
   let atual = -1;
@@ -440,6 +530,704 @@ function pintar(){
     ctx.fillRect(oxP + (i % PW) * cel + m, oyP + ((i / PW) | 0) * cel + m, s, s);
   }
   if (confetes.length) pintarConfete(m, s);
+}
+
+// ================= ESTILO RETRÔ 8-BIT =================
+// O motor continua desenhando nos mesmos "pixels grandes". No retrô, cada um vira 2x2 pelo Scale2x (que arredonda
+// as diagonais sem borrar) e cada forma ganha contorno preto, brilho em cima e sombra embaixo, como os bonecos
+// de videogame antigo. A imagem pequena é ampliada sem suavizar, então o pixel fica nítido em qualquer tela.
+const RETRO = {
+  principal: { ciano:'#38c0f0', verde:'#58d058', amarelo:'#f8d038', rosa:'#ff70b0', laranja:'#f88c28', branco:'#f0f0e8' },
+  cores: [null, null, '#f8508c', '#3878f0', '#fcfcf0', '#f8d038', '#e03c30', '#48c048', '#f88c28', '#9858e0', '#a8683c', '#b8bcc8', '#5c6070', '#fca8c0'],
+  temas: {
+    escuro: { fundo:'#10142a', tela:[38, 52, 96], xadrez:[42, 57, 104], moldura:['#a8b4d4', '#6a7698', '#363e5c'] },
+    claro:  { fundo:'#e8dcc0', tela:[248, 242, 226], xadrez:[240, 232, 212], moldura:['#ff8a70', '#d8483c', '#8c2830'] },
+  },
+};
+function retro(){ return cfg.estilo === 'retro' || cfg.estilo === 'retroClaro' || cfg.estilo === '16bits' || cfg.estilo === 'lisa'; }
+function lisa(){ return cfg.estilo === 'lisa'; } // tela lisa: a carinha em formas lisas na resolução do celular; o resto do app segue o retrô
+function temaRetro(){ return RETRO.temas[cfg.estilo === 'retroClaro' ? 'claro' : 'escuro']; }
+const brilhosOlho = []; let tonsRetro = null, telasRetro = {};
+function rgb(h){ return [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)]; }
+function misturar(a, b, t){ return a.map((v, i) => Math.round(v + (b[i] - v) * t)); }
+function prepararTons(){ // para cada cor: [normal, brilho, sombra]
+  const lista = RETRO.cores.slice(); lista[1] = RETRO.principal[cfg.cor] || corPrincipal();
+  tonsRetro = lista.map(h => { if (!h) return null; const c = rgb(h); return [c, misturar(c, [255, 255, 255], .45), misturar(c, [0, 0, 0], .4)]; });
+}
+function sobreporFino(b, marca){ // olhos e boca da grade fina entram por cima da imagem ampliada (menos onde algo foi desenhado depois deles)
+  for (let i = 0; i < FW * FH; i++){ const c = bufF[i]; if (!c) continue; const fy = (i / FW) | 0, fx = i - fy * FW; if (!sobreBuf[(fy >> 1) * GW + (fx >> 1)]) b[i] = c | marca; }
+}
+function escala2x(src, w, h, dst){ // Scale2x (EPX)
+  const w2 = w * 2;
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++){
+    const i = y * w + x, P = src[i], A = y ? src[i - w] : P, B = x < w - 1 ? src[i + 1] : P, C = x ? src[i - 1] : P, D = y < h - 1 ? src[i + w] : P;
+    const o = 2 * y * w2 + 2 * x;
+    dst[o] = C === A && C !== D && A !== B ? A : P;
+    dst[o + 1] = A === B && A !== C && B !== D ? B : P;
+    dst[o + w2] = D === C && D !== B && C !== A ? C : P;
+    dst[o + w2 + 1] = B === D && B !== A && D !== C ? D : P;
+  }
+}
+function telaRetro(nome, w, h){ // canvas pequeno, do tamanho da imagem em pixels de verdade (2x a grade)
+  let t = telasRetro[nome];
+  if (!t || t.w !== w || t.h !== h){
+    const cv = document.createElement('canvas'); cv.width = w; cv.height = h; const g = cv.getContext('2d');
+    t = telasRetro[nome] = {cv, g, w, h, img:g.createImageData(w, h), b2:new Uint8Array(w * h), furos:new Uint8Array(w * h / 4)};
+  }
+  return t;
+}
+function sprite(src, w, h, nome, olhos){
+  const W2 = w * 2, H2 = h * 2, t = telaRetro(nome, W2, H2), b = t.b2, d = t.img.data, tema = temaRetro(), furos = t.furos;
+  for (let y = 0, i = 0; y < h; y++) for (let x = 0; x < w; x++, i++){ // casa vazia entre duas da mesma cor (gramado, xadrez): vira sombra, não contorno
+    const e = x ? src[i - 1] : 0, dd = x < w - 1 ? src[i + 1] : 0, c = y ? src[i - w] : 0, bx = y < h - 1 ? src[i + w] : 0;
+    furos[i] = src[i] ? 0 : e && e === dd ? e : c && c === bx ? c : 0;
+  }
+  escala2x(src, w, h, b);
+  if (nome === 'cara' && fino) sobreporFino(b, 0);
+  const brilho = (bx, by, lw, lh) => { // quadradinho branco, só se couber inteiro dentro do olho
+    for (let j = 0; j < lh; j++) for (let i = 0; i < lw; i++){ const x = bx + i, y = by + j; if (x < 0 || y < 0 || x >= W2 || y >= H2 || !b[y * W2 + x]) return; }
+    for (let j = 0; j < lh; j++) for (let i = 0; i < lw; i++) b[(by + j) * W2 + bx + i] = 255;
+  };
+  for (const [x, y, w, h] of olhos){ // brilho no alto, à esquerda, de cada olho aberto (e um pontinho embaixo, nos grandes)
+    const X = Math.round(x * 2), Y = Math.round(y * 2), g = h * 2 >= 12 && w * 2 >= 12;
+    brilho(X + (g ? 4 : 2), Y + (g ? 4 : 2), g ? 4 : 2, g ? 4 : 2);
+    if (g) brilho(X + Math.round(w * 2) - 6, Y + Math.round(h * 2) - 7, 2, 2);
+  }
+  for (let y = 0, o = 0; y < H2; y++) for (let x = 0; x < W2; x++, o += 4){
+    const i = y * W2 + x, c = b[i];
+    let cor;
+    if (c === 255) cor = [255, 255, 255];
+    else if (c){
+      const tons = tonsRetro[c] || tonsRetro[1], cima = y ? b[i - W2] : 0, baixo = y < H2 - 1 ? b[i + W2] : 0, baixo2 = y < H2 - 2 ? b[i + 2 * W2] : 0;
+      cor = !baixo ? tons[2] : (!cima && baixo2 ? tons[1] : tons[0]);
+    } else {
+      const f = furos[(y >> 1) * w + (x >> 1)];
+      if (f) cor = (tonsRetro[f] || tonsRetro[1])[2];
+      else { const viz = (y && b[i - W2]) || (y < H2 - 1 && b[i + W2]) || (x && b[i - 1]) || (x < W2 - 1 && b[i + 1]);
+        cor = viz ? [12, 12, 20] : nome === 'cara' || (liso && nome === 'palco') ? null : ((x >> 3) + (y >> 3)) % 2 ? tema.xadrez : tema.tela; } // borda de forma: contorno preto
+    }
+    if (!cor){ d[o + 3] = 0; continue; } // carinha: fundo transparente (o fundo fica parado embaixo)
+    d[o] = cor[0]; d[o + 1] = cor[1]; d[o + 2] = cor[2]; d[o + 3] = 255;
+  }
+  t.g.putImageData(t.img, 0, 0);
+  return t.cv;
+}
+function pintarRetro(){
+  const d16 = dezesseis();
+  if (!tonsRetro) prepararTons();
+  if (d16 && !tons16) prepararTons16();
+  ctx.drawImage(grade, 0, 0);
+  ctx.imageSmoothingEnabled = false;
+  const sp = d16 ? sprite16 : sprite, LC = GW * cel, AC = GH * cel;
+  if (liso){ ctx.fillStyle = '#020309'; ctx.fillRect(ox0, oy0, LC, AC); } else ctx.drawImage(fundoCara(d16), ox0, oy0, LC, AC);
+  if (d16) for (const [x, y, f] of ESTRELAS_CARA){ ctx.fillStyle = `rgba(220,215,255,${(.35 + .4 * Math.sin(tempo * 1.4 + f)).toFixed(2)})`; ctx.fillRect(ox0 + x * cel, oy0 + y * cel, cel / 2, cel / 2); }
+  ctx.save(); ctx.beginPath(); ctx.rect(ox0, oy0, LC, AC); ctx.clip();
+  const cx0 = ox0 + Math.round(desvioCara[0] * cel), cy0 = oy0 + Math.round(desvioCara[1] * cel); // a carinha inteira desliza, ponto a ponto da tela
+  if (liso) pintarCaraLisa(cx0, cy0, LC, AC);
+  else if (cfg.estilo !== 'retroClaro') halos(cx0, cy0, d16);
+  if (d16 && cara3d){ // carinha 3D: se o celular não der conta (mais de 12 ms por quadro), volta sozinha ao 16 bits nítido
+    const t0 = performance.now(), img = sprite3d(buf, GW, GH, brilhosOlho);
+    media3d = media3d * .9 + (performance.now() - t0) * .1;
+    if (++quadros3d > 60 && media3d > 12){ cara3d = false; anotarFalha(`carinha 3D lenta (${media3d.toFixed(1)} ms por quadro): voltou ao 16 bits nítido`); }
+    ctx.imageSmoothingEnabled = cel % 4 !== 0; // pixel de 4x que não cai em pontos inteiros da tela: suaviza em vez de deixar colunas desiguais
+    ctx.drawImage(img, cx0, cy0, LC, AC);
+    ctx.imageSmoothingEnabled = false;
+  } else ctx.drawImage(sp(buf, GW, GH, 'cara', brilhosOlho), cx0, cy0, LC, AC);
+  if (liso){ // tela lisa: reflexo liso, em faixas diagonais
+    const u = cel / 2, H2 = GH * 2;
+    for (const [x, l, a] of [[34, 6, .06], [44, 2, .05], [GW * 2 + 26, 3, .035]]){
+      ctx.fillStyle = `rgba(255,255,255,${a})`; ctx.beginPath();
+      ctx.moveTo(ox0 + x * u, oy0); ctx.lineTo(ox0 + (x + l) * u, oy0); ctx.lineTo(ox0 + (x + l - H2) * u, oy0 + H2 * u); ctx.lineTo(ox0 + (x - H2) * u, oy0 + H2 * u); ctx.fill();
+    }
+  } else ctx.drawImage(vidro(), ox0, oy0, LC, AC); // o reflexo fica parado: é do vidro, não da carinha
+  ctx.restore();
+  brilhosOlho.length = 0;
+  if (PH && liso) pintarPalcoLiso();
+  if (PH) ctx.drawImage(sp(bufP, PW, PH, 'palco', []), oxP, oyP, PW * cel, PH * cel);
+  if (confetes.length){ const gap = 0, s = cel; pintarConfete(gap, s); }
+}
+// ================= TELA LISA =================
+// Olhos e boca desenhados como formas na resolução do próprio celular (bordas suaves, degradê, luz em volta),
+// com pálpebras que recortam o olho. Quem dá vida é o motor de expressões (molas, piscada, olhar) e a camada "vida".
+function pintarPalcoLiso(){
+  const LW = Math.ceil(PW * cel), LH = Math.ceil(PH * cel);
+  let t = telasRetro.palcoLiso;
+  if (!t || t.cv.width !== LW || t.cv.height !== LH){ const cv = document.createElement('canvas'); cv.width = LW; cv.height = LH; t = telasRetro.palcoLiso = {cv, g:cv.getContext('2d')}; }
+  const g = t.g; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, LW, LH);
+  const tela = temaRetro().tela, fundo = g.createLinearGradient(0, 0, 0, LH); // fundo liso, sem xadrez
+  fundo.addColorStop(0, `rgb(${tela.map(v => Math.round(v * 1.08)).join(',')})`); fundo.addColorStop(1, `rgb(${tela.map(v => Math.round(v * .72)).join(',')})`);
+  g.fillStyle = fundo; g.fillRect(0, 0, LW, LH);
+  const L = formasPalco, s = cel;
+  for (let i = 0; i < L.length; i++){
+    const f = L[i];
+    if (f.t !== 'px'){ formaLisa(g, f, s); continue; }
+    let j = i; g.beginPath(); // pontos avulsos seguidos da mesma cor saem num desenho só (rápido no celular)
+    const R = s * .62; // e redondos: o detalhe que sobrou em ponto (olhinho, brilho, faísca) vira bolinha lisa, não quadradinho
+    while (j < L.length && L[j].t === 'px' && L[j].c === f.c){ const X = (L[j].x + .5) * s, Y = (L[j].y + .5) * s; g.moveTo(X + R, Y); g.arc(X, Y, R, 0, 6.2832); j++; }
+    if (f.c){ g.fillStyle = PALETA[f.c] || PALETA[1]; g.fill(); } else { g.save(); g.globalCompositeOperation = 'destination-out'; g.fill(); g.restore(); }
+    i = j - 1;
+  }
+  ctx.drawImage(t.cv, oxP, oyP);
+}
+// Cenários grandes dos joguinhos na tela lisa (água, gramado, ovo, pop-it, barbante, moldura): desenhados de
+// verdade, porque em pontinho eles viravam um mosaico de quadradinhos.
+function cenaLisa(g, f, s){
+  const cor = i => rgb(PALETA[i] || PALETA[1]), css = (c, a) => `rgba(${c[0]},${c[1]},${c[2]},${a == null ? 1 : a})`;
+  g.save(); g.lineJoin = g.lineCap = 'round';
+  if (f.k === 'agua'){ // lagoa do sapo: água com a borda ondulando e ondinhas andando
+    const base = cor(f.c || 3), H = PH * s, gr = g.createLinearGradient(0, f.y * s, 0, H);
+    gr.addColorStop(0, css(misturar(base, [255, 255, 255], .22))); gr.addColorStop(1, css(misturar(base, [0, 0, 40], .35)));
+    g.fillStyle = gr; g.beginPath(); g.moveTo(0, H);
+    for (let x = 0; x <= PW; x += .5) g.lineTo(x * s, (f.y + Math.sin(x * .55 + tempo * 2.6) * .35) * s);
+    g.lineTo(PW * s, H); g.closePath(); g.fill();
+    g.strokeStyle = 'rgba(255,255,255,.5)'; g.lineWidth = .3 * s;
+    for (let r = 0, yy = f.y + 2.6; yy < PH - .8; r++, yy += 2.8){
+      const desl = (tempo * 2.4 + r * 3.7) % 9; g.beginPath();
+      for (let x = desl - 9; x < PW + 9; x += 9){ g.moveTo((x - 1.4) * s, yy * s); g.quadraticCurveTo(x * s, (yy - .7) * s, (x + 1.4) * s, yy * s); }
+      g.stroke();
+    }
+  } else if (f.k === 'campo'){ // futebol: gramado listrado, linhas brancas e o gol com rede
+    const t0 = f.topo, verde = cor(7), escuro = misturar(verde, [0, 30, 0], .22);
+    for (let y = t0, k = 0; y < PH; y += 8, k++){ g.fillStyle = css(k % 2 ? escuro : verde); g.fillRect(0, y * s, PW * s, Math.min(8, PH - y) * s + 1); }
+    g.strokeStyle = 'rgba(255,255,255,.92)'; g.lineWidth = .42 * s; g.beginPath();
+    g.moveTo(1.5 * s, PH * s); g.lineTo(1.5 * s, (t0 + .5) * s); g.lineTo((PW - 1.5) * s, (t0 + .5) * s); g.lineTo((PW - 1.5) * s, PH * s);
+    g.moveTo(10.5 * s, (t0 + .5) * s); g.lineTo(10.5 * s, (t0 + 13.5) * s); g.lineTo((PW - 9.5) * s, (t0 + 13.5) * s); g.lineTo((PW - 9.5) * s, (t0 + .5) * s);
+    g.stroke();
+    const gx = 15.5 * s, gy = (t0 + 1.5) * s, gw = 18 * s, gh = 5.5 * s;
+    g.fillStyle = 'rgba(10,20,30,.45)'; g.fillRect(gx, gy, gw, gh);
+    g.save(); g.beginPath(); g.rect(gx, gy, gw, gh); g.clip();
+    g.strokeStyle = 'rgba(255,255,255,.45)'; g.lineWidth = .14 * s; g.beginPath();
+    for (let d = -gh; d < gw + gh; d += .9 * s){ g.moveTo(gx + d, gy); g.lineTo(gx + d + gh, gy + gh); g.moveTo(gx + d + gh, gy); g.lineTo(gx + d, gy + gh); }
+    g.stroke(); g.restore();
+    g.strokeStyle = '#fff'; g.lineWidth = .6 * s; g.beginPath(); g.moveTo(gx, gy + gh); g.lineTo(gx, gy); g.lineTo(gx + gw, gy); g.lineTo(gx + gw, gy + gh); g.stroke();
+  } else if (f.k === 'ovo'){ // ovo de bolinhas, com brilho, rachadura e as duas metades quando abre
+    const {x, y, rx, ry} = f, cima = ry / 1.1, baixo = ry / .96, base = cor(f.c);
+    const zig = xx => [0, -1, 0, 1][(((Math.round(xx - x) % 4) + 4) % 4)] - 1;
+    const casca = () => { g.beginPath(); for (let a = 0; a <= 48; a++){ const u = a / 48 * 6.2832, sn = Math.sin(u), X = (x + Math.cos(u) * rx) * s, Y = (y + sn * (sn < 0 ? cima : baixo)) * s; if (a) g.lineTo(X, Y); else g.moveTo(X, Y); } g.closePath(); };
+    const quebra = (de, ate) => { for (let xx = Math.ceil(ate); xx >= Math.floor(de); xx--) g.lineTo((xx + .5) * s, (y + zig(xx) + 1) * s); };
+    g.translate(0, (f.dy || 0) * s);
+    if (f.parte !== 'toda'){ // metade de cima ou de baixo: corta na linha da rachadura
+      const yy = f.parte === 'cima' ? y - ry - 3 : y + ry + 3;
+      g.beginPath(); g.moveTo((x - rx - 2) * s, yy * s); g.lineTo((x + rx + 2) * s, yy * s); quebra(x - rx - 2, x + rx + 2); g.closePath(); g.clip();
+    }
+    g.save(); casca(); g.clip();
+    const gr = g.createRadialGradient((x - rx * .35) * s, (y - ry * .45) * s, 0, x * s, y * s, ry * 1.25 * s);
+    gr.addColorStop(0, css(misturar(base, [255, 255, 255], .5))); gr.addColorStop(.6, css(base)); gr.addColorStop(1, css(misturar(base, [0, 0, 0], .3)));
+    g.fillStyle = gr; g.fillRect((x - rx - 1) * s, (y - ry - 2) * s, (2 * rx + 2) * s, (2 * ry + 4) * s);
+    g.fillStyle = css(cor(f.pinta)); g.beginPath();
+    for (let dyy = -16; dyy <= 16; dyy++){
+      if ((dyy + 40) % 4) continue;
+      for (let dx = -12; dx <= 12; dx++) if (!((dx + 40 + ((dyy + 40) % 8 ? 2 : 0)) % 4)){ const X = (x + dx + .5) * s, Y = (y + dyy + .5) * s; g.moveTo(X + .8 * s, Y); g.arc(X, Y, .8 * s, 0, 6.2832); }
+    }
+    g.fill();
+    if (f.parte !== 'toda'){ g.strokeStyle = 'rgba(70,40,10,.55)'; g.lineWidth = .4 * s; g.beginPath(); g.moveTo((x + rx + 2) * s, (y + zig(x + rx + 2) + 1) * s); quebra(x - rx - 2, x + rx + 2); g.stroke(); }
+    g.restore();
+    g.strokeStyle = css(misturar(base, [0, 0, 0], .4), .5); g.lineWidth = .3 * s; casca(); g.stroke();
+    if (f.parte !== 'baixo'){ g.fillStyle = 'rgba(255,255,255,.8)'; g.beginPath(); g.ellipse((x - 4.4) * s, (y - 6.6) * s, .85 * s, 1.5 * s, .5, 0, 6.2832); g.fill(); }
+    if (f.racha){ // rachadura crescendo a cada batidinha
+      g.strokeStyle = 'rgba(60,35,10,.85)'; g.lineWidth = .45 * s; g.beginPath(); let primeiro = true;
+      for (let xx = Math.floor(x - f.racha); xx <= Math.ceil(x + f.racha); xx++){ if (Math.abs(xx - x) >= rx - 1) continue; const X = (xx + .5) * s, Y = (y + zig(xx) + .5) * s; if (primeiro){ g.moveTo(X, Y); primeiro = false; } else g.lineTo(X, Y); }
+      g.stroke();
+    }
+  } else if (f.k === 'popit'){ // tabuleiro do pop-it: uma peça só, cantos redondos, faixas de cor e um brilho de silicone
+    g.beginPath(); retArred(g, f.x * s, f.y * s, f.w * s, f.h * s, Math.min(2.6, f.w * .2) * s); g.clip();
+    f.faixas.forEach((c, l) => { g.fillStyle = css(cor(c)); g.fillRect(f.x * s, (f.y0 + l * 9 - 4) * s, f.w * s, 9 * s + 1); });
+    const br = g.createLinearGradient(0, f.y * s, 0, (f.y + f.h) * s); br.addColorStop(0, 'rgba(255,255,255,.18)'); br.addColorStop(1, 'rgba(0,0,0,.12)');
+    g.fillStyle = br; g.fillRect(f.x * s, f.y * s, f.w * s, f.h * s);
+  } else if (f.k === 'fio'){ // barbante do balão: fino e ondulado
+    g.strokeStyle = css(cor(f.c)); g.lineWidth = (f.w || .3) * s; g.beginPath();
+    for (let i = 0; i < f.pts.length; i += 2){ if (i) g.lineTo(f.pts[i] * s, f.pts[i + 1] * s); else g.moveTo(f.pts[i] * s, f.pts[i + 1] * s); }
+    g.stroke();
+  } else if (f.k === 'moldura'){ // quadradinho de escolha em volta da figura (imitar vozes, cores)
+    g.strokeStyle = css(cor(f.c), f.c === 12 ? .55 : 1); g.lineWidth = (f.grossa ? .9 : .45) * s;
+    g.beginPath(); retArred(g, (f.x - f.h) * s, (f.y - f.h) * s, 2 * f.h * s, 2 * f.h * s, 2.2 * s); g.stroke();
+  }
+  g.restore();
+}
+// Emoji pronto em imagem, guardado por tamanho: desenhar texto de emoji a cada quadro pesa no celular, a imagem não.
+// sombra: só o contorno pintado de uma cor (o buraco do encaixe, a silhueta do "quem é?").
+const cacheEmojiLiso = new Map();
+function emojiLiso(em, tam, sombra){
+  const k = em + '|' + tam + '|' + (sombra || 0); let cv = cacheEmojiLiso.get(k);
+  if (cv) return cv;
+  if (cacheEmojiLiso.size > 400) cacheEmojiLiso.clear();
+  cv = document.createElement('canvas'); cv.width = cv.height = tam;
+  const g = cv.getContext('2d'); g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.font = `${Math.round(tam * .84)}px "Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji",sans-serif`;
+  g.fillText(em, tam / 2, tam / 2 + tam * .05);
+  if (sombra){ g.globalCompositeOperation = 'source-in'; g.fillStyle = PALETA[sombra] || PALETA[12]; g.fillRect(0, 0, tam, tam); }
+  cacheEmojiLiso.set(k, cv); return cv;
+}
+function retArred(g, x, y, w, h, r){ r = Math.max(0, Math.min(r, w / 2, h / 2)); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
+function pintarCaraLisa(x0, y0, LW, LH){
+  let t = telasRetro.lisa;
+  if (!t || t.w !== LW || t.h !== LH){
+    const nova = (w, h) => { const c = document.createElement('canvas'); c.width = Math.max(1, Math.ceil(w)); c.height = Math.max(1, Math.ceil(h)); return c; };
+    const cv = nova(LW, LH), p1 = nova(LW / 4, LH / 4), p2 = nova(LW / 4, LH / 4);
+    t = telasRetro.lisa = {cv, g:cv.getContext('2d'), p1, g1:p1.getContext('2d'), p2, g2:p2.getContext('2d'), w:LW, h:LH};
+  }
+  const g = t.g, s = cel;
+  g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, LW, LH);
+  g.translate(24 * s, 16 * s); g.rotate(vida.inclina); g.translate(-24 * s, -16 * s); // cabeça inclinada
+  for (const f of formasLisas) formaLisa(g, f, s);
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  // luz em volta: a imagem dos olhos, 4 vezes menor e desfocada de verdade, volta ampliada; como já está desfocada,
+  // a ampliação não mostra blocos (reduzir muito e ampliar sem desfocar deixava a luz em pedaços)
+  if (typeof t.g1.filter === 'string'){
+    const q = cel / 4;
+    for (const [gg, cv, r] of [[t.g1, t.p1, Math.max(1.5, q * .45)], [t.g2, t.p2, Math.max(3, q * 1.3)]]){
+      gg.filter = 'none'; gg.clearRect(0, 0, cv.width, cv.height);
+      gg.filter = `blur(${r.toFixed(1)}px)`; gg.imageSmoothingEnabled = true; gg.imageSmoothingQuality = 'high';
+      gg.drawImage(t.cv, 0, 0, cv.width, cv.height); gg.filter = 'none';
+    }
+    ctx.save(); ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high'; ctx.globalCompositeOperation = 'lighter';
+    ctx.globalAlpha = .5; ctx.drawImage(t.p1, x0, y0, LW, LH);
+    ctx.globalAlpha = .6; ctx.drawImage(t.p2, x0, y0, LW, LH);
+    ctx.restore();
+  }
+  ctx.drawImage(t.cv, x0, y0);
+}
+function formaLisa(g, f, s){
+  const giro = vida.giro, k = Math.abs(giro), base = rgb(PALETA[f.c] || PALETA[1]);
+  const css = (c, a) => `rgba(${c[0]},${c[1]},${c[2]},${a == null ? 1 : a})`;
+  if (f.t === 'olho'){
+    const perto = (f.lado === 'L') === (giro > 0); // ao virar a cabeça, o olho do lado da virada fica mais estreito (perspectiva)
+    const cx = f.cx + giro * (perto ? 2.2 : 1), w = f.w * (perto ? 1 + .05 * k : 1 - .22 * k) * (1 - vida.esticar * .5);
+    const h = f.h * (perto ? 1 : 1 - .05 * k) * (1 + vida.esticar) * (1 + .018 * Math.sin(tempo * 1.7)); // respira bem de leve
+    const x0 = (cx - w / 2) * s, y0 = (f.cy - h / 2) * s, W = w * s, H = h * s, L = f.lado === 'L';
+    g.save(); g.beginPath(); retArred(g, x0, y0, W, H, Math.min(W, H) * (f.quadrado ? .14 : .36)); g.clip();
+    const gr = g.createLinearGradient(0, y0, 0, y0 + H);
+    gr.addColorStop(0, css(misturar(base, [255, 255, 255], .42))); gr.addColorStop(.45, css(base)); gr.addColorStop(1, css(misturar(base, [0, 0, 30], .3)));
+    g.fillStyle = gr; g.fillRect(x0, y0, W, H);
+    g.fillStyle = 'rgba(255,255,255,.55)'; g.beginPath(); retArred(g, x0 + W * .17, y0 + H * .13, W * .2, H * .14, W * .07); g.fill(); // reflexo
+    g.globalCompositeOperation = 'destination-out'; g.fillStyle = '#000';
+    const fora = L ? x0 - s : x0 + W + s, dentro = L ? x0 + W + s : x0 - s;
+    const tampa = Math.max(vida.palpebra, vida.piscada * .72), yf = y0 + Math.max(0, -f.slant) * s + tampa * H, yd = y0 + Math.max(0, f.slant) * s + tampa * H;
+    if (yf > y0 + .5 || yd > y0 + .5){ // pálpebra de cima: inclinada (bravo, triste) e baixando (sono, piscada)
+      g.beginPath(); g.moveTo(fora, y0 - s); g.lineTo(dentro, y0 - s); g.lineTo(dentro, yd);
+      g.quadraticCurveTo((fora + dentro) / 2, (yf + yd) / 2 + tampa * H * .3, fora, yf); g.closePath(); g.fill();
+    }
+    const yb = y0 + H - vida.piscada * .28 * H, alto = Math.max(0, f.happy) * h * .8 * s;
+    if (alto > .5 || vida.piscada > 0){ // pálpebra de baixo: sorriso nos olhos e o fim da piscada
+      g.beginPath(); g.moveTo(x0 - s, y0 + H + s); g.lineTo(x0 - s, yb); g.quadraticCurveTo(x0 + W / 2, yb - 2 * alto, x0 + W + s, yb); g.lineTo(x0 + W + s, y0 + H + s); g.closePath(); g.fill();
+    }
+    if (f.happy < 0){ const a = -f.happy * h * .8 * s; g.beginPath(); g.moveTo(x0 - s, y0 - s); g.lineTo(x0 - s, y0); g.quadraticCurveTo(x0 + W / 2, y0 + 2 * a, x0 + W + s, y0); g.lineTo(x0 + W + s, y0 - s); g.closePath(); g.fill(); }
+    g.restore();
+  } else if (f.t === 'boca'){
+    const cx = f.cx + giro * 1.6, w = f.w * (1 - .1 * k), N = 26, P = [];
+    for (let i = 0; i <= N; i++){ const u = -w / 2 + w * i / N, kk = Math.max(0, 1 - (2 * u / w) ** 2); P.push([(cx + u) * s, (f.cy + f.curve * kk + f.wave * 1.2 * Math.sin(u * 1.5 + tempo * 7)) * s, f.open / 2 * Math.sqrt(kk) * s]); }
+    g.strokeStyle = g.fillStyle = css(base); g.lineWidth = 1.3 * s; g.lineCap = g.lineJoin = 'round';
+    g.beginPath(); P.forEach(([x, y, m], i) => i ? g.lineTo(x, y - m) : g.moveTo(x, y - m)); for (let i = N; i >= 0; i--) g.lineTo(P[i][0], P[i][1] + P[i][2]);
+    g.closePath(); if (f.open > .2) g.fill(); g.stroke();
+  } else if (f.t === 'esp'){
+    g.save(); g.translate((f.cx + giro * 1.6) * s, f.cy * s); g.scale(s, s);
+    if (f.tipo === 'coracao'){
+      const p = 1 + .1 * Math.max(0, Math.sin(tempo * 7)); g.scale(p, p); g.fillStyle = css(rgb(PALETA[2]));
+      g.beginPath(); g.moveTo(0, 4); g.bezierCurveTo(-1, 3, -5.2, .6, -5.2, -1.8); g.bezierCurveTo(-5.2, -4.4, -2.4, -5.5, 0, -3); g.bezierCurveTo(2.4, -5.5, 5.2, -4.4, 5.2, -1.8); g.bezierCurveTo(5.2, .6, 1, 3, 0, 4); g.fill();
+      g.fillStyle = 'rgba(255,255,255,.6)'; g.beginPath(); g.ellipse(-2.6, -2.6, 1.1, .7, -.6, 0, 7); g.fill();
+    } else if (f.tipo === 'estrela'){
+      g.rotate(Math.sin(tempo * 2) * .2); const p = 1 + .08 * Math.sin(tempo * 5); g.scale(p, p); g.fillStyle = css(rgb(PALETA[5]));
+      g.beginPath(); for (let i = 0; i < 10; i++){ const a = -Math.PI / 2 + i * Math.PI / 5, r = i % 2 ? 2.4 : 5.6; g.lineTo(Math.cos(a) * r, Math.sin(a) * r); } g.closePath(); g.lineJoin = 'round'; g.lineWidth = .8; g.strokeStyle = g.fillStyle; g.fill(); g.stroke();
+    } else { // tonto: espiral girando
+      g.rotate((f.espelho ? -1 : 1) * tempo * 5); g.strokeStyle = css(base); g.lineWidth = 1.1; g.lineCap = 'round';
+      g.beginPath(); for (let a = 0; a < Math.PI * 5; a += .2){ const r = .3 + a * .27; g.lineTo(Math.cos(a) * r, Math.sin(a) * r); } g.stroke();
+    }
+    g.restore();
+  } else if (f.t === 'rubor'){
+    g.fillStyle = 'rgba(255,110,170,.5)';
+    for (const x of [f.lx - 3.5, f.rx + 3.5]){ g.beginPath(); g.ellipse((x + giro * 1.6) * s, (f.ey + 7.5) * s, 2.4 * s, 1.1 * s, 0, 0, 7); g.fill(); }
+  } else if (f.t === 'part'){
+    const e = Math.min(1, f.idade / .2), pop = 1 + 2.7 * (e - 1) ** 3 + 1.7 * (e - 1) ** 2, a = Math.min(1, f.vida / .4); // pulinho ao nascer, esmaece ao sumir
+    if (pop > .02 && a > 0){ g.save(); g.globalAlpha = a; g.translate(f.x * s, f.y * s); g.scale(pop, pop); enfeite(g, f, s, css(rgb(PALETA[f.c] || PALETA[1]))); g.restore(); }
+  } else if (f.t === 'prim'){
+    const a = f.a, dx = f.p ? 0 : giro * 1.2; // na carinha, acompanha um pouco a virada da cabeça
+    if (!f.c){ g.save(); g.globalCompositeOperation = 'destination-out'; formaLisa(g, Object.assign({}, f, {c:4}), s); g.restore(); return; } // cor zero recorta, como no desenho em pixel
+    const cor = css(rgb(PALETA[f.c] || PALETA[1]));
+    g.save(); g.fillStyle = g.strokeStyle = cor; g.lineJoin = g.lineCap = 'round';
+    if (f.k === 'bmp' || f.k === 'txt'){ g.translate((f.x + dx) * s, f.y * s); desenhoLiso(g, f, s, cor); g.restore(); return; }
+    g.translate(dx * s, 0); g.scale(s, s);
+    if (f.k === 'e'){
+      g.beginPath(); g.ellipse(a[0], a[1], a[2], a[3], 0, 0, 7);
+      if (a[4]){ const ri = Math.max(.3, a[2] - a[4]), rj = Math.max(.3, a[3] - a[4]); g.moveTo(a[0] + ri, a[1]); g.ellipse(a[0], a[1], ri, rj, 0, 0, 7, true); }
+      g.fill('evenodd');
+    } else if (f.k === 't'){ g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(a[2], a[3]); g.lineTo(a[4], a[5]); g.closePath(); g.lineWidth = .7; g.fill(); g.stroke(); }
+    else if (f.k === 'l'){ g.lineWidth = 1; g.beginPath(); g.moveTo(a[0] + .5, a[1] + .5); g.lineTo(a[2] + .5, a[3] + .5); g.stroke(); }
+    else if (f.k === 'r'){ g.beginPath(); retArred(g, a[0], a[1], a[2], a[3], Math.min(1.2, a[2] * .2, a[3] * .2)); g.fill(); }
+    else if (f.k === 'gato'){ // boquinha de gato em "w" e narizinho
+      const [x, y] = a; g.lineWidth = .9; g.beginPath(); g.moveTo(x - 3.6, y - .2); g.quadraticCurveTo(x - 1.8, y + 1.6, x, y - 1); g.quadraticCurveTo(x + 1.8, y + 1.6, x + 3.6, y - .2); g.stroke();
+      g.beginPath(); g.moveTo(x - .9, y - 2.8); g.lineTo(x + .9, y - 2.8); g.lineTo(x, y - 1.8); g.closePath(); g.lineWidth = .6; g.fill(); g.stroke();
+    }
+    g.restore();
+  } else if (f.t === 'cena'){ cenaLisa(g, f, s);
+  } else if (f.t === 'emoji'){ // figurinha dos joguinhos (bicho, veículo, comida): o emoji de verdade, liso
+    const img = emojiLiso(f.em, Math.max(4, Math.round(f.n * s)), f.sombra);
+    g.drawImage(img, Math.round(f.x * s - img.width / 2), Math.round(f.y * s - img.height / 2));
+  } else if (f.t === 'cartao'){ // menu: cartão de vidro com a figurinha do jogo
+    const {x, y, h} = f, r = 2.4 * s, w = (2 * h + .4) * s;
+    g.save(); g.translate(x * s, (y + f.dy * .5) * s);
+    if (f.conv){ g.shadowColor = 'rgba(255,225,77,.8)'; g.shadowBlur = 1.6 * s; }
+    const fundo = g.createLinearGradient(0, -w / 2, 0, w / 2); fundo.addColorStop(0, 'rgba(120,150,255,.22)'); fundo.addColorStop(1, 'rgba(60,80,170,.12)');
+    g.fillStyle = fundo; g.beginPath(); retArred(g, -w / 2, -w / 2, w, w, r); g.fill(); g.shadowBlur = 0;
+    g.lineWidth = .28 * s; g.strokeStyle = f.conv ? 'rgba(255,225,77,.95)' : 'rgba(170,190,255,.45)'; g.stroke();
+    g.font = `${Math.round(h * 1.32 * s)}px sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillText(EMOJI_JOGO[f.tipo] || '⭐', 0, (f.dy + .35) * s);
+    g.restore();
+  } else if (f.t === 'barra'){ // necessidades: barrinha arredondada que enche
+    const w = 8 * s, hh = .9 * s, x = f.x * s, y = (f.y + .05) * s;
+    g.fillStyle = 'rgba(90,95,102,.7)'; g.beginPath(); retArred(g, x, y, w, hh, hh / 2); g.fill();
+    if (f.cheio > 0){ g.fillStyle = css(rgb(PALETA[f.c])); g.beginPath(); retArred(g, x, y, Math.max(hh, w * f.cheio), hh, hh / 2); g.fill(); }
+  } else if (f.t === 'lingua'){
+    g.fillStyle = css(rgb(PALETA[2])); g.beginPath(); g.ellipse((f.x + giro * 1.6) * s, f.y * s, 2 * s, 1.7 * s, 0, 0, 7); g.fill();
+    g.strokeStyle = 'rgba(160,30,80,.55)'; g.lineWidth = .3 * s; g.lineCap = 'round'; g.beginPath(); g.moveTo((f.x + giro * 1.6) * s, (f.y - .9) * s); g.lineTo((f.x + giro * 1.6) * s, (f.y + .5) * s); g.stroke();
+  } else if (f.t === 'pontinhos'){ // pensando: três bolinhas que sobem e descem em sequência
+    g.fillStyle = css(base);
+    for (let i = 0; i < 3; i++){ const q = Math.max(0, Math.sin(tempo * 5 - i * .9)); g.beginPath(); g.arc((39.5 + i * 2.2) * s, (4.6 - q * .9) * s, (.55 + q * .15) * s, 0, 7); g.fill(); }
+  } else if (f.t === 'barras'){ // ouvindo: barrinhas arredondadas do volume
+    g.fillStyle = css(base);
+    for (let i = 0; i < 5; i++){ const hh = 1 + micNivel * 4 * (.55 + .45 * Math.sin(tempo * 12 + i * 1.3)); g.beginPath(); retArred(g, (20.05 + i * 2) * s, (5 - hh) * s, 1.1 * s, hh * s, .55 * s); g.fill(); }
+  } else if (f.t === 'ponto'){
+    g.save(); g.translate(f.x * s, f.y * s); g.scale(s, s);
+    if (f.fruta){ g.fillStyle = css(rgb(PALETA[6])); g.beginPath(); g.arc(-.45, .2, 1.2, 0, 7); g.arc(.45, .2, 1.2, 0, 7); g.fill(); g.fillStyle = css(rgb(PALETA[7])); g.beginPath(); g.ellipse(.5, -1.3, .75, .35, -.5, 0, 7); g.fill(); }
+    else { g.fillStyle = css(rgb(PALETA[5])); g.beginPath(); g.arc(0, 0, .85, 0, 7); g.fill(); }
+    g.fillStyle = 'rgba(255,255,255,.6)'; g.beginPath(); g.arc(-.5, -.3, .3, 0, 7); g.fill(); g.restore();
+  } else if (f.t === 'sujeira'){
+    g.fillStyle = 'rgba(150,100,55,.85)'; g.beginPath(); g.ellipse(f.x * s, f.y * s, .65 * s, .5 * s, .4, 0, 7); g.fill();
+  } else if (f.t === 'mosca'){ // corpinho escuro e asas batendo
+    g.save(); g.translate(f.x * s, f.y * s); g.scale(s * (f.esc || 1), s * (f.esc || 1));
+    const bate = .35 + .65 * Math.abs(Math.sin(tempo * 40));
+    g.fillStyle = 'rgba(230,240,255,.7)'; for (const lx of [-.55, .55]){ g.beginPath(); g.ellipse(lx, -.7, .55, .9 * bate, lx * .8, 0, 7); g.fill(); }
+    g.fillStyle = '#3a3f4a'; g.beginPath(); g.ellipse(0, 0, .9, .65, 0, 0, 7); g.fill(); g.restore();
+  } else if (f.t === 'pena'){ // peninha: haste curva e as barbas dos dois lados
+    g.save(); g.translate(f.x * s, f.y * s); g.rotate(f.rot); g.scale(s, s);
+    g.fillStyle = 'rgba(255,250,240,.95)'; g.beginPath(); g.moveTo(-3.2, 0); g.quadraticCurveTo(-1, -1.7, 2.8, -.4); g.quadraticCurveTo(3.3, 0, 2.8, .4); g.quadraticCurveTo(-1, 1.6, -3.2, 0); g.fill();
+    g.strokeStyle = 'rgba(200,170,140,.9)'; g.lineWidth = .22; g.beginPath(); g.moveTo(-3.8, .15); g.quadraticCurveTo(0, -.15, 3, 0); g.stroke();
+    g.strokeStyle = 'rgba(205,195,185,.6)'; g.lineWidth = .12; g.beginPath();
+    for (let i = -2.4; i < 2.6; i += .7){ g.moveTo(i, 0); g.lineTo(i + .5, -1.1 + Math.abs(i) * .25); g.moveTo(i, 0); g.lineTo(i + .5, 1.1 - Math.abs(i) * .25); }
+    g.stroke(); g.restore();
+  } else if (f.t === 'chiclete'){ // bola de chiclete: rosa transparente, brilho e contorno
+    const X = f.x * s, Y = f.y * s, R = f.r * s, gr = g.createRadialGradient(X - R * .3, Y - R * .35, R * .1, X, Y, R);
+    gr.addColorStop(0, 'rgba(255,215,235,.92)'); gr.addColorStop(.7, 'rgba(255,140,200,.84)'); gr.addColorStop(1, 'rgba(235,90,170,.92)');
+    g.fillStyle = gr; g.beginPath(); g.arc(X, Y, R, 0, 7); g.fill();
+    g.strokeStyle = 'rgba(200,60,140,.9)'; g.lineWidth = .35 * s; g.stroke();
+    g.fillStyle = 'rgba(255,255,255,.75)'; g.beginPath(); g.ellipse(X - R * .38, Y - R * .4, R * .2, R * .12, -.6, 0, 7); g.fill();
+  } else if (f.t === 'grude'){ // chiclete estourado grudado na cara: manchas rosa de bordas tortas
+    for (const [x, y, r] of f.l){
+      g.fillStyle = 'rgba(255,135,195,.94)'; g.beginPath();
+      for (let a = 0; a <= 14; a++){ const u = a / 14 * 6.2832, q = r * (1 + .2 * Math.sin(u * 3 + x) + .1 * Math.sin(u * 5 + y)), X = (x + Math.cos(u) * q) * s, Y = (y + Math.sin(u) * q * .85) * s; if (a) g.lineTo(X, Y); else g.moveTo(X, Y); }
+      g.closePath(); g.fill();
+      g.fillStyle = 'rgba(255,255,255,.5)'; g.beginPath(); g.arc((x - r * .35) * s, (y - r * .3) * s, r * .18 * s, 0, 7); g.fill();
+    }
+  } else if (f.t === 'camera'){
+    g.fillStyle = css(rgb(PALETA[6])); g.beginPath(); g.arc(.9 * s, .9 * s, .45 * s, 0, 7); g.fill();
+  } else if (f.t === 'esconde'){ // mãozinhas tapando os olhos
+    g.fillStyle = css(base);
+    for (const x of [f.lx, f.rx]){ g.beginPath(); g.ellipse(x * s, (f.ey + 1) * s, 6 * s, 5 * s, 0, 0, 7); g.fill(); }
+  }
+}
+function desenhoLiso(g, f, s, cor){ // letras, números e desenhos da carinha, centrados em 0,0, no tamanho que o desenho em pixel tinha
+  if (f.nome.startsWith('txt:')){
+    g.font = `900 ${Math.round(f.h * 1.18 * s)}px system-ui, Roboto, "Segoe UI", sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillText(f.nome.slice(4), 0, f.h * .06 * s); return;
+  }
+  const n = f.nome, w = f.w;
+  if (f.espelho) g.scale(-1, 1);
+  if (n === 'estrela'){
+    g.scale(s, s); const R = w * .55, r = R * .45; g.beginPath(); for (let i = 0; i < 10; i++){ const a = -Math.PI / 2 + i * Math.PI / 5, q = i % 2 ? r : R; g.lineTo(Math.cos(a) * q, Math.sin(a) * q); } g.closePath();
+    g.lineWidth = .7; g.fill(); g.stroke();
+  } else if (n === 'coracao' || n === 'coracaoP'){
+    g.scale(s * w / 10.4, s * w / 10.4); g.beginPath(); g.moveTo(0, 4); g.bezierCurveTo(-1, 3, -5.2, .6, -5.2, -1.8); g.bezierCurveTo(-5.2, -4.4, -2.4, -5.5, 0, -3); g.bezierCurveTo(2.4, -5.5, 5.2, -4.4, 5.2, -1.8); g.bezierCurveTo(5.2, .6, 1, 3, 0, 4); g.fill();
+    g.fillStyle = 'rgba(255,255,255,.55)'; g.beginPath(); g.ellipse(-2.6, -2.6, 1.1, .7, -.6, 0, 7); g.fill();
+  } else if (n === 'espiral'){
+    g.scale(s * w / 9, s * w / 9); g.lineWidth = 1; g.beginPath(); for (let a = 0; a < Math.PI * 5; a += .2){ const r = .3 + a * .27; g.lineTo(Math.cos(a) * r, Math.sin(a) * r); } g.stroke();
+  } else if (n === 'xis'){
+    g.scale(s * w / 5, s * w / 5); g.lineWidth = 1.1; g.beginPath(); g.moveTo(-1.8, -1.8); g.lineTo(1.8, 1.8); g.moveTo(1.8, -1.8); g.lineTo(-1.8, 1.8); g.stroke();
+  } else if (n === 'mosca' || n === 'maca' || n === 'ponto'){
+    g.scale(s, s); g.scale(1 / s, 1 / s); formaLisa(g, n === 'mosca' ? {t:'mosca', x:0, y:0} : {t:'ponto', x:0, y:0, fruta:n === 'maca'}, s);
+  } else { const k = w / 5; g.scale(k, k); enfeite(g, {b:n, x:0, idade:.5, v0:1}, s, cor); }
+}
+function enfeite(g, f, s, cor){ // enfeites lisos da carinha (cada um centrado em 0,0; 1 unidade = 1 quadradinho da grade)
+  const texto = (t, tam, ang) => { g.rotate(ang || 0); g.font = `900 ${Math.round(tam * s)}px system-ui, Roboto, "Segoe UI", sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = cor; g.fillText(t, 0, 0); };
+  const b = f.b, vidaT = Math.min(1, f.idade / Math.max(.1, f.v0));
+  if (b === 'z') return texto('Z', 3 + vidaT * 1.6, -.25);
+  if (b === 'interrog') return texto('?', 6.5, .12);
+  if (b === 'exclam') return texto('!', 6.5, 0);
+  if (b === 'ha') return texto('HA', 3.4, f.x < 24 ? -.18 : .18);
+  g.scale(s, s); g.fillStyle = g.strokeStyle = cor; g.lineCap = g.lineJoin = 'round';
+  if (b === 'gota'){
+    g.beginPath(); g.moveTo(0, -1.7); g.bezierCurveTo(.5, -.9, 1.15, -.1, 1.15, .6); g.arc(0, .6, 1.15, 0, Math.PI); g.bezierCurveTo(-1.15, -.1, -.5, -.9, 0, -1.7); g.fill();
+    g.fillStyle = 'rgba(255,255,255,.65)'; g.beginPath(); g.ellipse(-.4, .5, .25, .45, .3, 0, 7); g.fill();
+  } else if (b === 'brilho'){ // brilhinho de 4 pontas que acende e apaga
+    const k = Math.sin(Math.PI * vidaT), R = 1.8 * k, r = .4 * k;
+    g.beginPath(); for (let i = 0; i < 8; i++){ const a = i * Math.PI / 4, q = i % 2 ? r : R; g.lineTo(Math.cos(a) * q, Math.sin(a) * q); } g.closePath(); g.fill();
+  } else if (b === 'nota'){ // nota musical: bolinha, haste e bandeirinha
+    g.rotate(Math.sin(tempo * 6 + f.x) * .15);
+    g.beginPath(); g.ellipse(-.35, 1.2, 1.05, .78, -.4, 0, 7); g.fill();
+    g.fillRect(.45, -2.3, .42, 3.5);
+    g.lineWidth = .45; g.beginPath(); g.moveTo(.66, -2.3); g.bezierCurveTo(1.6, -2, 2.3, -1.3, 1.9, -.2); g.stroke();
+  } else if (b === 'miniCoracao'){
+    g.scale(.36, .36); g.beginPath(); g.moveTo(0, 4); g.bezierCurveTo(-1, 3, -5.2, .6, -5.2, -1.8); g.bezierCurveTo(-5.2, -4.4, -2.4, -5.5, 0, -3); g.bezierCurveTo(2.4, -5.5, 5.2, -4.4, 5.2, -1.8); g.bezierCurveTo(5.2, .6, 1, 3, 0, 4); g.fill();
+  } else if (b === 'vapor'){ // nuvenzinha que cresce enquanto sobe
+    const k = 1 + vidaT * .7; g.scale(k, k); g.fillStyle = 'rgba(235,240,255,.85)';
+    g.beginPath(); g.arc(-.85, .25, .85, 0, 7); g.arc(0, -.25, 1.05, 0, 7); g.arc(.85, .25, .8, 0, 7); g.fill();
+  } else if (b === 'migalha'){
+    g.beginPath(); g.ellipse(0, 0, .55, .42, f.x, 0, 7); g.fill();
+  } else if (b === 'bolha' || b === 'bolhaG'){
+    const r = b === 'bolhaG' ? 1.7 : 1; g.strokeStyle = 'rgba(220,240,255,.85)'; g.lineWidth = .28;
+    g.beginPath(); g.arc(0, 0, r, 0, 7); g.stroke(); g.fillStyle = 'rgba(255,255,255,.7)'; g.beginPath(); g.arc(-r * .4, -r * .4, r * .22, 0, 7); g.fill();
+  } else if (b === 'pata'){ // patinha: almofada e três dedinhos
+    g.beginPath(); g.ellipse(0, .8, 1.5, 1.15, 0, 0, 7); g.fill();
+    for (const [dx, dy] of [[-1.35, -.9], [0, -1.55], [1.35, -.9]]){ g.beginPath(); g.ellipse(dx, dy, .55, .65, dx * .25, 0, 7); g.fill(); }
+  } else { g.beginPath(); g.arc(0, 0, .8, 0, 7); g.fill(); } // qualquer outro: bolinha lisa
+}
+// ---------- vida: sinais miúdos de que tem alguém ali dentro ----------
+const vida = { inclina:0, giro:0, palpebra:0, piscada:0, esticar:0, micro:[0, 0], proximoMicro:0, proximaMania:6, inclinaAte:0, alvoInclina:0, pulinho:-9, dyAnt:0, v:{inclina:0, palpebra:0} };
+function atualizarVida(dt){
+  const acordado = estado === 'acordado' || estado === 'ouvindo' || estado === 'falando', nome = alvo.nome;
+  if (tempo >= vida.proximoMicro){ // olhadinhas miúdas: olho de verdade nunca fica parado
+    vida.proximoMicro = tempo + .35 + Math.random() * 1.1;
+    vida.micro = acordado && !cam.olhar ? [(Math.random() - .5) * .8, (Math.random() - .5) * .5] : [0, 0];
+  }
+  let inc = nome === 'curioso' ? .16 : nome === 'confuso' ? -.14 : nome === 'pensando' ? .1 : nome === 'triste' ? -.05 : 0; // cabeça inclinada
+  if (tempo < vida.inclinaAte) inc = vida.alvoInclina;
+  vida.giro = Math.max(-1, Math.min(1, cur.ox / 4.5)); // virar a cabeça para onde olha
+  // pálpebra pesada: sono acumulado e tédio (ninguém brinca faz tempo); some no susto e na animação
+  const sono = cfg.necessidades ? Math.min(1, (nec.sono || 0) / 100) : 0, tedio = (agora() - ultimaInteracao) > 90000 ? .12 : 0;
+  const alerta = ['surpreso', 'assustado', 'animado', 'ouvindo', 'procurando', 'encantado', 'rindo', 'gargalhada'].includes(nome);
+  const palp = !acordado || alerta ? 0 : Math.min(.4, sono * .32 + tedio);
+  const n = Math.max(1, Math.ceil(dt * 120)), h = dt / n;
+  for (let i = 0; i < n; i++){ mola(vida, vida.v, 'inclina', inc, 9, .42, h); mola(vida, vida.v, 'palpebra', palp, 7, .8, h); }
+  if (piscT >= 0){ const q = Math.min(1, piscT / .17); vida.piscada = q < .4 ? 1 - (1 - q / .4) ** 2 : (1 - (q - .4) / .6) ** 2; } else vida.piscada = 0; // piscada lisa: fecha rápido, abre macio
+  const vy = (desvioCara[1] - vida.dyAnt) / Math.max(dt, .001); vida.dyAnt = desvioCara[1];
+  vida.esticar += (Math.min(.2, Math.abs(vy) * .03) - vida.esticar) * Math.min(1, dt * 18); // estica na direção do movimento rápido
+  if (tempo >= vida.proximaMania){ // manias de quem está à toa
+    vida.proximaMania = tempo + 5 + Math.random() * 7;
+    if (estado === 'acordado' && !temp && !forcada && !jogo && !evento && !painelAberto && !toque && !contagem){
+      const op = ['espiar', 'piscadupla', 'pulinho', 'desconfiado']; if (lisa()) op.push('inclinar', 'inclinar');
+      const a = sorteio(op);
+      if (a === 'inclinar'){ vida.alvoInclina = (Math.random() < .5 ? -1 : 1) * (.09 + Math.random() * .08); vida.inclinaAte = tempo + 1.3 + Math.random() * 1.2; }
+      else if (a === 'espiar'){ olharVago = [(Math.random() < .5 ? -1 : 1) * 4, -1]; olharVolta = true; proximoOlhar = tempo + .7 + Math.random() * .4; }
+      else if (a === 'piscadupla'){ piscarJa(); proximaPiscada = tempo + .24; }
+      else if (a === 'pulinho') vida.pulinho = tempo;
+      else expressar('curioso', 1400 + Math.random() * 600);
+    }
+  }
+}
+function halos(x0, y0, d16){ // luz em volta dos olhos, em degraus de pixel, como tela acesa
+  const cor = ((d16 ? tons16 : tonsRetro)[1] || [[255, 255, 255]])[0], s = cel / 2;
+  for (const [x, y, w, h] of brilhosOlho) for (let k = 3; k >= 1; k--){
+    const e = k * 2, X = Math.round(x * 2) - e, Y = Math.round(y * 2) - e, L = Math.round(w * 2) + 2 * e, A = Math.round(h * 2) + 2 * e, c = Math.min(e, 3);
+    ctx.fillStyle = `rgba(${cor[0]},${cor[1]},${cor[2]},${[0, .16, .1, .06][k]})`;
+    ctx.fillRect(x0 + (X + c) * s, y0 + Y * s, (L - 2 * c) * s, A * s);
+    ctx.fillRect(x0 + X * s, y0 + (Y + c) * s, c * s, (A - 2 * c) * s);
+    ctx.fillRect(x0 + (X + L - c) * s, y0 + (Y + c) * s, c * s, (A - 2 * c) * s);
+  }
+}
+function vidro(){ // reflexo de vidro na diagonal da janela, em pixel
+  if (telasRetro.vidro) return telasRetro.vidro;
+  const W2 = GW * 2, H2 = GH * 2, cv = document.createElement('canvas'); cv.width = W2; cv.height = H2; const g = cv.getContext('2d');
+  for (let y = 0; y < H2; y++) for (const [x0, larg, a] of [[34, 6, .075], [44, 2, .06], [W2 + 26, 3, .045]]){
+    const x = x0 - y; if (x + larg <= 0 || x >= W2) continue;
+    g.fillStyle = `rgba(255,255,255,${a})`; g.fillRect(x, y, larg, 1);
+  }
+  return telasRetro.vidro = cv;
+}
+function fundoCara(d16){ // fundo parado da tela da carinha (xadrez no 8-bit, céu em faixas no 16 bits)
+  const chave = d16 ? 'fundo16' : 'fundo8';
+  if (telasRetro[chave]) return telasRetro[chave];
+  const W2 = GW * 2, H2 = GH * 2, cv = document.createElement('canvas'); cv.width = W2; cv.height = H2;
+  const g = cv.getContext('2d'), img = g.createImageData(W2, H2), d = img.data, tema = temaRetro(), N = CEU16.length;
+  for (let y = 0, o = 0; y < H2; y++) for (let x = 0; x < W2; x++, o += 4){
+    const cor = d16 ? CEU16[Math.max(0, Math.min(N - 1, Math.floor(y / H2 * N + (((x + y) & 1) ? .08 : -.08))))] : ((x >> 3) + (y >> 3)) % 2 ? tema.xadrez : tema.tela;
+    d[o] = cor[0]; d[o + 1] = cor[1]; d[o + 2] = cor[2]; d[o + 3] = 255;
+  }
+  g.putImageData(img, 0, 0);
+  return telasRetro[chave] = cv;
+}
+const ESTRELAS_CARA = (() => { let s = 7; const r = () => (s = (s * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff;
+  return Array.from({length:14}, () => [1 + Math.floor(r() * (GW * 2 - 4)) / 2, 1 + Math.floor(r() * GH * 1.2) / 2, r() * 6.28]); })();
+function molduraRetro(g, x, y, w, h, u, t){ // moldura de videogame em volta da área (x, y, w, h), 4 pixels de grossura
+  const bloco = (cor, a, b, c, d) => { g.fillStyle = cor; g.fillRect(a, b, c, d); };
+  bloco('#000', x - 4 * u, y - 4 * u, w + 8 * u, h + 8 * u);
+  bloco(t.moldura[1], x - 3 * u, y - 3 * u, w + 6 * u, h + 6 * u);
+  bloco(t.moldura[0], x - 3 * u, y - 3 * u, w + 6 * u, u); bloco(t.moldura[0], x - 3 * u, y - 3 * u, u, h + 6 * u);
+  bloco(t.moldura[2], x - 3 * u, y + h + 2 * u, w + 6 * u, u); bloco(t.moldura[2], x + w + 2 * u, y - 3 * u, u, h + 6 * u);
+  bloco('#000', x - u, y - u, w + 2 * u, h + 2 * u);
+  for (const [a, b] of [[x - 4 * u, y - 4 * u], [x + w + 3 * u, y - 4 * u], [x - 4 * u, y + h + 3 * u], [x + w + 3 * u, y + h + 3 * u]]) bloco(t.fundo, a, b, u, u);
+}
+function fundoRetro(g){
+  const t = temaRetro(), u = cel / 2;
+  tonsRetro = null; telasRetro = {}; tons16 = null; telas16 = {};
+  if (dezesseis()) return fundo16(g);
+  g.fillStyle = t.fundo; g.fillRect(0, 0, W, H);
+  molduraRetro(g, ox0, oy0, GW * cel, GH * cel, u, t);
+  if (PH) molduraRetro(g, oxP, oyP, PW * cel, PH * cel, u, t);
+}
+
+// ----- 16 bits: pixel nítido (ampliado 2x, como no 8-bit), cada cor com 4 tons e sombra puxada para o roxo, contorno
+// escuro na cor da forma, céu em degradê de faixas e janelas prateadas. Só o jeito da época; nenhum desenho de jogo existente.
+const CEU16 = [[12, 10, 40], [18, 14, 56], [26, 18, 74], [36, 22, 92], [48, 26, 108], [62, 30, 120], [78, 36, 130], [96, 44, 138]];
+let tons16 = null, telas16 = {}, rampas3d = null;
+function dezesseis(){ return cfg.estilo === '16bits'; }
+function prepararTons16(){ // 0 normal, 1 brilho, 2 sombra, 3 sombra funda, 4 contorno (sombras puxadas para o roxo)
+  const lista = RETRO.cores.slice(); lista[1] = RETRO.principal[cfg.cor] || corPrincipal();
+  tons16 = lista.map(h => { if (!h) return null; const c = rgb(h);
+    return [c, misturar(c, [255, 255, 255], .5), misturar(c, [52, 26, 110], .3), misturar(c, [34, 14, 76], .55), misturar(c, [14, 6, 30], .86)]; });
+  rampas3d = lista.map(h => { if (!h) return null; const c = rgb(h), esc = misturar(c, [20, 8, 52], .8), cla = misturar(c, [255, 255, 255], .85); // 12 tons, do escuro arroxeado ao quase branco
+    return Array.from({length:12}, (_, k) => { const v = k / 11; return v < .55 ? misturar(esc, c, v / .55) : misturar(c, cla, (v - .55) / .45); }); });
+}
+function tela16(nome, w, h){
+  let t = telas16[nome];
+  if (!t || t.w !== w || t.h !== h){
+    const W2 = w * 2, H2 = h * 2, cv = document.createElement('canvas'); cv.width = W2; cv.height = H2; const g = cv.getContext('2d');
+    const ceu = new Uint8Array(H2 * 6), N = CEU16.length; // cor do céu por linha, nas duas casas do pontilhado entre faixas
+    for (let y = 0; y < H2; y++) for (let p = 0; p < 2; p++) ceu.set(CEU16[Math.max(0, Math.min(N - 1, Math.floor(y / H2 * N + (p ? .08 : -.08))))], y * 6 + p * 3);
+    const estrelas = new Uint8Array(W2 * H2); // poucas estrelinhas, só na tela da carinha (no palco atrapalhariam os joguinhos)
+    if (nome === 'cara'){ let semente = 7;
+      const sorte = () => (semente = (semente * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff;
+      for (let n = 14; n-- > 0;) estrelas[Math.floor(2 + sorte() * (H2 * .6)) * W2 + Math.floor(2 + sorte() * (W2 - 4))] = 2 + Math.floor(sorte() * 250);
+    }
+    t = telas16[nome] = {cv, g, w, h, W2, H2, img:g.createImageData(W2, H2), b1:new Uint8Array(w * h), b2:new Uint8Array(W2 * H2), ceu, estrelas};
+  }
+  return t;
+}
+function sprite16(src, w, h, nome, olhos){
+  const t = tela16(nome, w, h), {W2, H2, b1, b2: b, ceu, estrelas} = t, d = t.img.data;
+  for (let y = 0, i = 0; y < h; y++) for (let x = 0; x < w; x++, i++){ // furo entre duas casas da mesma cor (gramado pontilhado): vira a sombra dessa cor
+    const e = x ? src[i - 1] : 0, dd = x < w - 1 ? src[i + 1] : 0, c = y ? src[i - w] : 0, bx = y < h - 1 ? src[i + w] : 0;
+    b1[i] = src[i] || (e && e === dd ? e | 128 : c && c === bx ? c | 128 : 0);
+  }
+  escala2x(b1, w, h, b);
+  if (nome === 'cara' && fino) sobreporFino(b, 0);
+  const brilho = (bx, by, lw, lh) => { // quadradinho branco, só se couber inteiro dentro do olho
+    for (let j = 0; j < lh; j++) for (let i = 0; i < lw; i++){ const x = bx + i, y = by + j, v = x < 0 || y < 0 || x >= W2 || y >= H2 ? 0 : b[y * W2 + x]; if (!v || v & 128) return; }
+    for (let j = 0; j < lh; j++) for (let i = 0; i < lw; i++) b[(by + j) * W2 + bx + i] = 255;
+  };
+  for (const [x, y, ow, oh] of olhos){
+    const X = Math.round(x * 2), Y = Math.round(y * 2), g = oh * 2 >= 12 && ow * 2 >= 12;
+    brilho(X + (g ? 4 : 2), Y + (g ? 4 : 2), g ? 4 : 2, g ? 4 : 2);
+    if (g) brilho(X + Math.round(ow * 2) - 6, Y + Math.round(oh * 2) - 7, 2, 2);
+  }
+  const igual = (n, v) => (n & 127) === v || n === 255, onda = tempo * 1.4;
+  for (let y = 0, i = 0, o = 0; y < H2; y++) for (let x = 0; x < W2; x++, i++, o += 4){
+    const v = b[i]; let cor;
+    if (v === 255) cor = [255, 255, 255];
+    else if (v){
+      let k = 2; // 0 normal, 1 brilho, 2 sombra, 3 sombra funda
+      if (!(v & 128)){
+        const c1 = y ? b[i - W2] : 0, c2 = y > 1 ? b[i - 2 * W2] : 0, d1 = y < H2 - 1 ? b[i + W2] : 0, d2 = y < H2 - 2 ? b[i + 2 * W2] : 0;
+        k = !igual(d1, v) ? (igual(c1, v) && igual(c2, v) ? 3 : 2) // última linha: sombra funda nas formas altas, sombra nas finas
+          : !igual(c1, v) ? (igual(d2, v) ? 1 : 0)                  // primeira linha: brilho, se a forma tiver altura
+          : !igual(d2, v) && igual(c2, v) ? 2                        // penúltima linha das formas altas
+          : x < W2 - 1 && !igual(b[i + 1], v) && x && igual(b[i - 1], v) ? 2 : 0; // beirada direita
+      }
+      cor = (tons16[v & 127] || tons16[1])[k];
+    } else {
+      const viz = (y && b[i - W2]) || (y < H2 - 1 && b[i + W2]) || (x && b[i - 1]) || (x < W2 - 1 && b[i + 1]);
+      if (viz) cor = (tons16[viz & 127] || tons16[1])[4]; // contorno escuro na cor da forma
+      else {
+        if (nome === 'cara'){ d[o + 3] = 0; continue; }
+        const base = y * 6 + ((x + y) & 1) * 3, s = estrelas[i];
+        d[o] = ceu[base]; d[o + 1] = ceu[base + 1]; d[o + 2] = ceu[base + 2]; d[o + 3] = 255;
+        if (s){ const a = .35 + .4 * Math.sin(onda + s); d[o] += (220 - d[o]) * a; d[o + 1] += (215 - d[o + 1]) * a; d[o + 2] += (255 - d[o + 2]) * a; }
+        continue;
+      }
+    }
+    d[o] = cor[0]; d[o + 1] = cor[1]; d[o + 2] = cor[2]; d[o + 3] = 255;
+  }
+  t.g.putImageData(t.img, 0, 0);
+  return t.cv;
+}
+function tela3d(w, h){
+  let t = telas16.cara3d;
+  if (!t || t.w !== w || t.h !== h){
+    const W4 = w * 4, H4 = h * 4, cv = document.createElement('canvas'); cv.width = W4; cv.height = H4; const g = cv.getContext('2d');
+    const ceu = new Uint8Array(H4 * 6), N = CEU16.length;
+    for (let y = 0; y < H4; y++) for (let p = 0; p < 2; p++) ceu.set(CEU16[Math.max(0, Math.min(N - 1, Math.floor(y / H4 * N + (p ? .05 : -.05))))], y * 6 + p * 3);
+    const estrelas = new Uint8Array(W4 * H4); let semente = 7;
+    const sorte = () => (semente = (semente * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff;
+    for (let n = 14; n-- > 0;){ const x = 4 + Math.floor(sorte() * (W4 - 8)), y = 4 + Math.floor(sorte() * (H4 * .6)), f = 2 + Math.floor(sorte() * 250); for (const j of [0, 1, W4, W4 + 1]) estrelas[y * W4 + x + j] = f; }
+    t = telas16.cara3d = {cv, g, w, h, W4, H4, img:g.createImageData(W4, H4), b1:new Uint8Array(w * h), b2:new Uint8Array(w * h * 4), b4:new Uint8Array(W4 * H4), dist:new Float32Array(W4 * H4), alt:new Float32Array(W4 * H4), ceu, estrelas};
+  }
+  return t;
+}
+function sprite3d(src, w, h, olhos){ // carinha "renderizada em 3D": olhos e boca com volume, luz do alto à esquerda e brilho; o resto em pixel nítido
+  const t = tela3d(w, h), {W4, H4, b1, b2, b4, dist, alt, ceu, estrelas} = t, d = t.img.data, total = W4 * H4;
+  for (let i = 0; i < w * h; i++) b1[i] = volBuf[i] && src[i] && src[i] < 64 ? src[i] | 64 : 0;
+  escala2x(b1, w, h, b2); if (fino) sobreporFino(b2, 64); escala2x(b2, w * 2, h * 2, b4); // contorno arredondado só nas formas grandes
+  const viz = (j, ok, peso, v, m) => !ok || b4[j] !== v ? Math.min(m, peso) : Math.min(m, dist[j] + peso), DG = 1.414;
+  for (let y = 0, i = 0; y < H4; y++) for (let x = 0; x < W4; x++, i++){ // distância até a borda (chanfro: ida...)
+    const v = b4[i]; if (!v){ dist[i] = 0; continue; }
+    let m = 1e3; m = viz(i - 1, x > 0, 1, v, m); m = viz(i - W4, y > 0, 1, v, m); m = viz(i - W4 - 1, x > 0 && y > 0, DG, v, m); m = viz(i - W4 + 1, x < W4 - 1 && y > 0, DG, v, m);
+    dist[i] = m;
+  }
+  for (let y = H4 - 1, i = total - 1; y >= 0; y--) for (let x = W4 - 1; x >= 0; x--, i--){ // ...e volta
+    const v = b4[i]; if (!v) continue;
+    let m = dist[i]; m = viz(i + 1, x < W4 - 1, 1, v, m); m = viz(i + W4, y < H4 - 1, 1, v, m); m = viz(i + W4 + 1, x < W4 - 1 && y < H4 - 1, DG, v, m); m = viz(i + W4 - 1, x > 0 && y < H4 - 1, DG, v, m);
+    dist[i] = m;
+  }
+  const R = 8, ALTURA = R * .8;
+  for (let i = 0; i < total; i++){ if (!b4[i]){ alt[i] = 0; continue; } const a = Math.min(dist[i], R) / R; alt[i] = Math.sqrt(1 - (1 - a) * (1 - a)); } // cúpula: borda curva, topo reto
+  const nitido = (xx, yy) => { if (xx < 0 || yy < 0 || xx >= W4 || yy >= H4) return 0; const j = (yy >> 2) * w + (xx >> 2); if (volBuf[j] || (!sobreBuf[j] && b4[yy * W4 + xx])) return 0; return src[j]; };
+  const LX = -.42, LY = -.72, LZ = .55, HX = -.239, HY = -.409, HZ = .881, TREMOR = [-.3, .1, .3, -.1], onda = tempo * 1.4;
+  const PERTO = [[1, 0], [-1, 0], [0, 1], [0, -1], [2, 0], [-2, 0], [0, 2], [0, -2]];
+  for (let y = 0, i = 0, o = 0; y < H4; y++) for (let x = 0; x < W4; x++, i++, o += 4){
+    let cor = null;
+    const cs = nitido(x, y), v = b4[i];
+    if (cs){ // letras, corações, partículas: pixel nítido como no 16 bits normal
+      const tn = tons16[cs] || tons16[1], sy = y & 3, baixo = nitido(x, y + 4);
+      cor = tn[sy >= 2 && baixo !== cs ? 2 : sy < 2 && nitido(x, y - 4) !== cs && baixo === cs ? 1 : 0];
+    } else if (v){ // volume: normal da superfície, luz difusa, brilho especular e sombra nas beiradas
+      const aE = x > 0 && b4[i - 1] === v ? alt[i - 1] : 0, aD = x < W4 - 1 && b4[i + 1] === v ? alt[i + 1] : 0;
+      const aC = y > 0 && b4[i - W4] === v ? alt[i - W4] : 0, aB = y < H4 - 1 && b4[i + W4] === v ? alt[i + W4] : 0;
+      let nx = (aE - aD) * ALTURA / 2, ny = (aC - aB) * ALTURA / 2, nz = 1; const ln = Math.hypot(nx, ny, nz); nx /= ln; ny /= ln; nz /= ln;
+      const dif = Math.max(0, nx * LX + ny * LY + nz * LZ), esp = Math.max(0, nx * HX + ny * HY + nz * HZ) ** 40;
+      const luz = Math.min(1, .1 + .82 * dif * (.6 + .4 * alt[i]) + .95 * esp);
+      const rampa = rampas3d[v & 63] || rampas3d[1];
+      cor = rampa[Math.max(0, Math.min(11, Math.floor(luz * 11 + .5 + TREMOR[((y & 1) << 1) | (x & 1)])))];
+    } else {
+      for (const [dx, dy] of PERTO){ const c = nitido(x + dx, y + dy); if (c){ cor = (tons16[c] || tons16[1])[4]; break; } } // contorno das coisas nítidas
+      if (!cor){
+        const vz = (x && b4[i - 1]) || (x < W4 - 1 && b4[i + 1]) || (y && b4[i - W4]) || (y < H4 - 1 && b4[i + W4]);
+        if (vz) cor = (tons16[vz & 63] || tons16[1])[4]; // filete escuro em volta do volume
+      }
+      if (!cor){ // fundo transparente; só a sombra que o volume faz no céu
+        if (y >= 6 && x >= 4 && b4[i - 6 * W4 - 4]){ d[o] = 8; d[o + 1] = 4; d[o + 2] = 26; d[o + 3] = 125; } else d[o + 3] = 0;
+        continue;
+      }
+    }
+    d[o] = cor[0]; d[o + 1] = cor[1]; d[o + 2] = cor[2]; d[o + 3] = 255;
+  }
+  for (const [x, y, ow, oh] of olhos){ // reflexo de janela no olho: branco, cantos redondos, só se couber inteiro no volume
+    const X = Math.round(x * 4), Y = Math.round(y * 4), grande = oh * 4 >= 24 && ow * 4 >= 24;
+    const caixas = grande ? [[X + 6, Y + 6, 7, 7], [X + Math.round(ow * 4) - 11, Y + Math.round(oh * 4) - 12, 4, 4]] : [[X + 3, Y + 3, 4, 4]];
+    for (const [bx, by, lw, lh] of caixas){
+      let cabe = true;
+      for (let j = 0; j < lh && cabe; j++) for (let k = 0; k < lw; k++){ const xx = bx + k, yy = by + j; if (xx < 0 || yy < 0 || xx >= W4 || yy >= H4 || !b4[yy * W4 + xx]){ cabe = false; break; } }
+      if (cabe) for (let j = 0; j < lh; j++) for (let k = 0; k < lw; k++) if ((j && j < lh - 1) || (k && k < lw - 1)){ const o = ((by + j) * W4 + bx + k) * 4; d[o] = d[o + 1] = d[o + 2] = 255; }
+    }
+  }
+  t.g.putImageData(t.img, 0, 0);
+  return t.cv;
+}
+function degraus(g, x0, y0, w0, h0, u, raio, cor){ // retângulo de cantos arredondados em degraus de pixel, pintado faixa a faixa
+  const n = Math.round(h0 / u);
+  for (let r = 0; r < n; r++){
+    const borda = Math.min(r, n - 1 - r), recuo = borda >= raio ? 0 : raio - borda;
+    g.fillStyle = typeof cor === 'function' ? cor(r / Math.max(1, n - 1)) : cor;
+    g.fillRect(x0 + recuo * u, y0 + r * u, w0 - 2 * recuo * u, u + .5);
+  }
+}
+function janela16(g, x, y, w, h, u){ // janela de jogo dos anos 90: aro prateado em degradê, cantos redondos, filete escuro dos dois lados
+  degraus(g, x - 4 * u, y - 4 * u, w + 8 * u, h + 8 * u, u, 2, '#08041a');
+  degraus(g, x - 3 * u, y - 3 * u, w + 6 * u, h + 6 * u, u, 1, p => `rgb(${misturar([248, 248, 255], [96, 88, 156], p).join()})`);
+  degraus(g, x - u, y - u, w + 2 * u, h + 2 * u, u, 0, '#08041a');
+}
+function fundo16(g){
+  const N = 16;
+  for (let k = 0; k < N; k++){ g.fillStyle = `rgb(${misturar([8, 6, 24], [40, 18, 72], k / (N - 1)).join()})`; g.fillRect(0, Math.floor(H * k / N), W, Math.ceil(H / N) + 1); }
+  const u = cel / 2;
+  janela16(g, ox0, oy0, GW * cel, GH * cel, u);
+  if (PH) janela16(g, oxP, oyP, PW * cel, PH * cel, u);
 }
 
 // ================= ESTADO DA CARINHA =================
@@ -461,12 +1249,14 @@ function bichoAtual(){
 
 function olho(lado, cx, cy, esc, c, quadrado){
   const a = alvo[lado];
-  if (a.fechado != null){ boca(cx, cy, {w:9,curve:a.fechado,open:0,wave:0}, 0, c); return; }
-  const p = cur[lado];
-  const h = Math.max(1.1, p.h * piscada * esc), w = p.w * (esc > 1 ? Math.sqrt(esc) : 1), r = quadrado ? .6 : Math.min(2.4, w / 4, h / 2);
-  for (let y = Math.floor(cy - h / 2 - 1); y <= Math.ceil(cy + h / 2 + 1); y++){
-    for (let x = Math.floor(cx - w / 2 - 1); x <= Math.ceil(cx + w / 2 + 1); x++){
-      const u = x + 0.5 - cx, v = y + 0.5 - cy;
+  if (a.fechado != null){ boca(cx, cy, {w:9 * amasso[0],curve:a.fechado,open:0,wave:0}, 0, c); return; }
+  if (liso && BUF === buf){ const q = cur[lado]; formasLisas.push({t:'olho', lado, cx, cy, w:q.w * (esc > 1 ? Math.sqrt(esc) : 1) * amasso[0], h:q.h * esc * amasso[1], slant:q.slant, happy:q.happy, c, quadrado}); return; }
+  const p = cur[lado], F = fino && BUF === buf ? 2 : 1; // F = 2: grade fina do retrô
+  const h = Math.max(1 / F, Math.round(p.h * piscada * esc * amasso[1] * F) / F), w = Math.max(1, Math.round(p.w * (esc > 1 ? Math.sqrt(esc) : 1) * amasso[0]));
+  const r = quadrado ? .6 : Math.min(2.4, w / 4, h / 2);
+  for (let y = Math.floor((cy - h / 2 - 1) * F); y <= Math.ceil((cy + h / 2 + 1) * F); y++){
+    for (let x = Math.floor((cx - w / 2 - 1) * F); x <= Math.ceil((cx + w / 2 + 1) * F); x++){
+      const u = (x + 0.5) / F - cx, v = (y + 0.5) / F - cy;
       if (Math.abs(u) >= w / 2 || Math.abs(v) >= h / 2) continue;
       const ax = Math.abs(u) - (w / 2 - r), ay = Math.abs(v) - (h / 2 - r);
       if (ax > 0 && ay > 0 && ax * ax + ay * ay > r * r) continue;
@@ -476,25 +1266,34 @@ function olho(lado, cx, cy, esc, c, quadrado){
       const k = 1 - (2 * u / w) ** 2;
       if (p.happy > 0 && v > h / 2 - p.happy * h * 0.8 * k) continue;
       if (p.happy < 0 && v < -h / 2 + (-p.happy) * h * 0.8 * k) continue;
-      px(x, y, c);
+      if (F === 2) pxf(x, y, c); else px(x, y, c);
     }
   }
+  if (BUF === buf && h >= 3 && w >= 3) brilhosOlho.push([cx - w / 2, cy - h / 2, w, h]); // o olho, para o brilho do retrô
 }
 function boca(cx, cy, m, extra, c){
-  const w = m.w, open = Math.max(0, m.open + extra);
-  for (let x = Math.floor(cx - w / 2); x <= Math.ceil(cx + w / 2); x++){
-    const u = x + 0.5 - cx; if (Math.abs(u) > w / 2) continue;
+  if (liso && BUF === buf){ formasLisas.push({t:'boca', cx, cy, w:m.w, curve:m.curve, open:Math.max(0, m.open + extra), wave:m.wave, c}); return; }
+  const w = m.w, open = Math.max(0, m.open + extra), F = fino && BUF === buf ? 2 : 1;
+  const fase = F === 2 ? Math.floor(tempo * 8) * .9 : tempo * 7; // boca ondulada: no retrô muda em quadros, sem escorrer
+  for (let x = Math.floor((cx - w / 2) * F); x <= Math.ceil((cx + w / 2) * F); x++){
+    const u = (x + 0.5) / F - cx; if (Math.abs(u) > w / 2) continue;
     const k = Math.max(0, 1 - (2 * u / w) ** 2);
-    const base = m.curve * k + m.wave * 1.2 * Math.sin(u * 1.5 + tempo * 7);
+    const base = m.curve * k + m.wave * 1.2 * Math.sin(u * 1.5 + fase);
     const incl = Math.abs(m.curve * 8 * u / (w * w)) + m.wave * 0.9;
-    const meio = open / 2 * Math.sqrt(k), esp = 0.6 + incl * 0.5;
-    const y1 = base - meio - esp, y2 = base + meio + esp;
+    const meio = open / 2 * Math.sqrt(k);
+    if (F === 2){ // grade fina: cada coluna tem a espessura certa, então o traço sai liso, sem dentes
+      const esp = .75 * Math.sqrt(1 + incl * incl), topo = Math.round((cy + base - meio - esp) * 2), fundo = Math.round((cy + base + meio + esp) * 2); // traço inclinado: um pouco mais alto, na medida certa
+      for (let y = topo, n = Math.max(topo + 3, fundo); y < n; y++) pxf(x, y, c);
+      continue;
+    }
+    const esp = 0.6 + incl * 0.5, y1 = base - meio - esp, y2 = base + meio + esp;
     for (let y = Math.floor(cy + y1 - 1); y <= Math.ceil(cy + y2 + 1); y++){
       const v = y + 0.5 - cy; if (v >= y1 && v <= y2) px(x, y, c);
     }
   }
 }
 function especial(tipo, cx, cy, espelho){
+  if (liso && BUF === buf){ formasLisas.push({t:'esp', tipo, cx, cy, espelho}); return; }
   if (tipo === 'coracao') carimbo(Math.floor(tempo * 3) % 2 === 0 ? BMP.coracao : BMP.coracaoP, cx, cy, 2);
   else if (tipo === 'estrela') carimbo(BMP.estrela, cx, cy, 5);
   else if (tipo === 'tonto'){
@@ -592,40 +1391,59 @@ function emitir(dt){
 }
 
 function desenhar(){
-  buf.fill(0);
+  const rt = retro();
+  buf.fill(0); volBuf.fill(0); bufF.fill(0); sobreBuf.fill(0); liso = lisa(); fino = rt && !liso; faseSobre = false; formasLisas.length = 0;
   const t = agora();
   let gx = alvo.balanco ? Math.sin(tempo * 7) * 1.6 * alvo.balanco : 0;
-  let gy = (alvo.pulo ? -Math.abs(Math.sin(tempo * 13)) * 1.2 * alvo.pulo : 0) + Math.sin(tempo * 1.7) * .3;
+  let gy = (alvo.pulo ? -Math.abs(Math.sin(tempo * 13)) * 1.2 * alvo.pulo : 0) + (rt ? Math.sin(tempo * 1.15) * .55 : Math.sin(tempo * 1.7) * .3); // retrô: flutua devagar, como se pairasse
+  amasso[0] = amasso[1] = 1;
+  if (alvo.pulo){ // comprime ao bater no chão e estica na subida e na descida rápidas, como desenho animado
+    const ph = (tempo * 13) % Math.PI, d = Math.min(ph, Math.PI - ph), am = d < .32 ? 1 - d / .32 : 0, es = d >= .32 && d < .95 ? Math.sin((d - .32) / .63 * Math.PI) * .6 : 0;
+    amasso[0] = 1 + (.13 * am - .06 * es) * alvo.pulo; amasso[1] = 1 - (.17 * am - .1 * es) * alvo.pulo;
+  }
+  const fp = tempo - vida.pulinho;
+  if (fp >= 0 && fp < .55){ // pulinho: agacha, sobe esticado, cai amassando
+    if (fp < .1){ const a = Math.sin(fp / .1 * Math.PI); amasso[0] = 1 + .1 * a; amasso[1] = 1 - .12 * a; }
+    else if (fp < .45){ const q = (fp - .1) / .35, e = Math.abs(Math.cos(q * Math.PI)); gy -= Math.sin(q * Math.PI) * 1.5; amasso[0] = 1 - .05 * e; amasso[1] = 1 + .08 * e; }
+    else { const a = Math.sin((fp - .45) / .1 * Math.PI); amasso[0] = 1 + .12 * a; amasso[1] = 1 - .14 * a; }
+  }
+  gx += esqCara.dx; gy += esqCara.dy; amasso[0] *= esqCara.sx; amasso[1] *= esqCara.sy; // esquetes: espirro, cochilo, soluço...
   if (alvo.tremor){ gx += (Math.random() - .5) * alvo.tremor * 1.6; gy += (Math.random() - .5) * alvo.tremor; }
   const sl = jogo && FESTAS[jogo.tipo] && jogo.fase === 'musica' ? jogo : null; // festa com música: pula e ginga na batida
   if (sl){ [gx, gy] = gingadoSapo(sl, t); }
+  if (rt){ desvioCara[0] = gx; desvioCara[1] = gy; gx = 0; gy = 0; } // retrô: o desenho fica firme e a carinha inteira desliza (sem bordas fervendo)
+  const OX = fino ? Math.round(cur.ox * 2) / 2 : cur.ox, OY = fino ? Math.round(cur.oy * 2) / 2 : cur.oy; // olhar anda de ponto em ponto da grade fina
   const bicho = bichoAtual(), B = bicho ? BICHOS[bicho] : null;
   let tinta = 1;
   if (alvo.tinta) tinta = alvo.tinta;
   else if (corTemp && t < corTemp.ate) tinta = corTemp.idx;
   else if (B && B.tinta) tinta = B.tinta;
   const h = { x:gx, y:gy, t:tinta };
-  const lx = 15 + gx + cur.ox + (alvo.vesgo ? 2.5 : 0), rx = 33 + gx + cur.ox - (alvo.vesgo ? 2.5 : 0), ey = 12.5 + gy + cur.oy;
+  const fix = v => fino ? Math.round(v * 2) / 2 : v, ax = v => fix(24 + (v - 24) * amasso[0]), ay = v => fix(29 - (29 - v) * amasso[1]);
+  const lx = ax(15 + gx + OX + (alvo.vesgo ? 2.5 : 0)), rx = ax(33 + gx + OX - (alvo.vesgo ? 2.5 : 0)), ey = ay(12.5 + gy + OY);
   let esc = estado === 'ouvindo' ? 1 + micNivel * .22 : 1;
   if (respirarDesde >= 0) esc *= 1 + .3 * Math.sin((tempo - respirarDesde) * Math.PI * 2 / 5);
 
   if (B && B.tras) B.tras(h);
   const q = !PH && quadro && t < quadro.ate ? quadro : null; // em pé, números e formas vão para o palco
   if (q) desenharQuadro(q, h);
-  else if (t < escondidoAte){ elipse(lx, ey + 1, 6, 5, tinta); elipse(rx, ey + 1, 6, 5, tinta); }
-  else if (alvo.especial && piscada > .35){ especial(alvo.especial, lx, ey, false); especial(alvo.especial, rx, ey, true); }
-  else { olho('L', lx, ey, esc, tinta, B && B.quadrado); olho('R', rx, ey, esc, tinta, B && B.quadrado); }
-  if (alvo.rubor) for (let i = 0; i < 3; i++){ px(lx - 5 + i, ey + 7, 2); px(rx + 3 + i, ey + 7, 2); }
+  else if (t < escondidoAte && liso) formasLisas.push({t:'esconde', lx, rx, ey, c:tinta});
+  else if (t < escondidoAte){ marcaVol = true; elipse(lx, ey + 1, 6, 5, tinta); elipse(rx, ey + 1, 6, 5, tinta); marcaVol = false; }
+  else if (alvo.especial && piscada > .35){ marcaVol = true; especial(alvo.especial, lx, ey, false); especial(alvo.especial, rx, ey, true); marcaVol = false; }
+  else { marcaVol = true; olho('L', lx, ey, esc, tinta, B && B.quadrado); olho('R', rx, ey, esc, tinta, B && B.quadrado); marcaVol = false; }
+  if (alvo.rubor && liso) formasLisas.push({t:'rubor', lx, rx, ey});
+  else if (alvo.rubor) for (let i = 0; i < 3; i++){ px(lx - 5 + i, ey + 7, 2); px(rx + 3 + i, ey + 7, 2); }
   if (B && B.frente) B.frente(h);
 
   // boca
-  let ab = Math.round(vozAb * 2) / 2;
+  let ab = rt ? visema() : Math.round(vozAb * 2) / 2;
   if (alvo.mastigar || t < mastigarAte) ab += 2.5 * Math.abs(Math.sin(tempo * 18));
   if (pontos.length) ab += 2.2;
   if (sl) ab += Math.max(0, 1 - faseBatida(sl, t) * 2.2) * (sl.nBat % 4 === 3 ? 3 : 1.4); // canta junto
-  const bx = 24 + gx + cur.boca.dx + cur.ox * .4, by = 22.5 + gy + cur.oy * .4 + (B && B.bocaDy || 0);
+  const bx = ax(24 + gx + (fino ? Math.round((cur.boca.dx + cur.ox * .4) * 2) / 2 : cur.boca.dx + cur.ox * .4)), by = ay(22.5 + gy + (fino ? Math.round(cur.oy * .8) / 2 : cur.oy * .4) + (B && B.bocaDy || 0));
   const tipoBoca = B && B.boca;
-  if (tipoBoca === 'gato' && ab < .6 && !alvo.lingua && cur.boca.curve > -.5){
+  if (tipoBoca === 'gato' && ab < .6 && !alvo.lingua && cur.boca.curve > -.5 && liso) formasLisas.push({t:'prim', k:'gato', a:[bx, by], c:tinta});
+  else if (tipoBoca === 'gato' && ab < .6 && !alvo.lingua && cur.boca.curve > -.5){
     const ys = [-1, 0, 0, -1, -2, -1, 0, 0, -1];
     for (let i = 0; i < 9; i++) px(bx - 4 + i, by + ys[i], tinta);
     px(bx, by - 3, tinta);
@@ -637,30 +1455,38 @@ function desenhar(){
     if (tipoBoca === 'larga') m = Object.assign({}, m, {w:Math.max(m.w, 20), curve:m.curve * .6});
     else if (tipoBoca === 'o') m = Object.assign({}, m, {w:4, curve:0, open:Math.max(m.open, 2)});
     else if (B && B.bocaW) m = Object.assign({}, m, {w:Math.max(m.w, B.bocaW)});
-    boca(bx, by, m, ab, tinta);
+    if (rt && visemaAtual === 3 && tipoBoca !== 'o') m = Object.assign({}, m, {w:Math.min(m.w, 6), curve:0}); // falando "o"
+    if (amasso[0] !== 1) m = Object.assign({}, m, {w:m.w * amasso[0]});
+    marcaVol = true; boca(bx, by, m, ab, tinta); marcaVol = false;
   }
-  if (alvo.lingua || (sl && sl.tipo === 'sapo' && sl.nBat % 8 === 7 && faseBatida(sl, t) < .7)) elipse(bx + 1, by + 3, 2.2, 1.8, 2);
+  if (alvo.lingua || (sl && sl.tipo === 'sapo' && sl.nBat % 8 === 7 && faseBatida(sl, t) < .7)){ if (liso) formasLisas.push({t:'lingua', x:bx + 1, y:by + 3}); else elipse(bx + 1, by + 3, 2.2, 1.8, 2); }
   if (B && B.cima) B.cima(h);
+  faseSobre = true; // o que vem daqui em diante fica por cima dos olhos e da boca finos
 
-  if (alvo.part === '...'){ const n = Math.floor(tempo * 3) % 4; for (let i = 0; i < n; i++) px(39 + i * 2, 4, tinta); }
-  if (estado === 'ouvindo'){
+  if (alvo.part === '...' && liso) formasLisas.push({t:'pontinhos', c:tinta});
+  else if (alvo.part === '...'){ const n = Math.floor(tempo * 3) % 4; for (let i = 0; i < n; i++) px(39 + i * 2, 4, tinta); }
+  if (estado === 'ouvindo' && liso) formasLisas.push({t:'barras', c:tinta});
+  else if (estado === 'ouvindo'){
     for (let i = 0; i < 5; i++){
       const hh = 1 + Math.round(micNivel * 4 * (.55 + .45 * Math.sin(tempo * 12 + i * 1.3)));
       for (let j = 0; j < hh; j++) px(20 + i * 2, 4 - j, tinta);
     }
   }
   if (contagem && !PH) desenharContagem(t);
-  if (evento) desenharEvento();
-  for (const p of pontos) carimbo(p.fruta ? BMP.maca : BMP.ponto, p.x, p.y, p.fruta ? 6 : 5);
+  if (evento) desenharEvento(h);
+  for (const p of pontos){ if (liso) formasLisas.push({t:'ponto', x:p.x, y:p.y, fruta:p.fruta}); else carimbo(p.fruta ? BMP.maca : BMP.ponto, p.x, p.y, p.fruta ? 6 : 5); }
   if (cfg.necessidades && nec.sujeira >= 60 && estado !== 'dormindo' && estado !== 'desligado'){
-    for (const [x, y] of [[9, 21], [38, 22], [12, 4], [42, 8], [6, 15]]) px(x + gx, y + gy, 10);
-    if (nec.sujeira >= 75) carimbo(BMP.mosca, 24 + Math.sin(tempo * 1.3) * 19 + Math.sin(tempo * 7) * 1.5, 6 + Math.sin(tempo * 2.7) * 3, 11);
+    for (const [x, y] of [[9, 21], [38, 22], [12, 4], [42, 8], [6, 15]]){ if (liso) formasLisas.push({t:'sujeira', x:x + gx + .5, y:y + gy + .5}); else px(x + gx, y + gy, 10); }
+    const mx = 24 + Math.sin(tempo * 1.3) * 19 + Math.sin(tempo * 7) * 1.5, my = 6 + Math.sin(tempo * 2.7) * 3;
+    if (nec.sujeira >= 75){ if (liso) formasLisas.push({t:'mosca', x:mx, y:my}); else carimbo(BMP.mosca, mx, my, 11); }
   }
   for (const p of particulas){
+    if (p.v0 == null) p.v0 = p.vida;
+    if (liso){ formasLisas.push({t:'part', b:p.b, x:p.x, y:p.y + (p.bob ? Math.sin(tempo * 5) * .6 : 0), c:p.cor, vida:p.vida, idade:p.v0 - p.vida, v0:p.v0}); continue; } // nasce com um pulinho e some esmaecendo
     if (p.vida < .3 && Math.floor(tempo * 20) % 2) continue;
     carimbo(BMP[p.b], p.x, p.y + (p.bob ? Math.sin(tempo * 5) * .6 : 0), p.cor);
   }
-  if (cam.stream) px(0, 0, 6); // sinal de câmera ligada
+  if (cam.stream){ if (liso) formasLisas.push({t:'camera'}); else px(0, 0, 6); } // sinal de câmera ligada
   if (t < flashAte) for (let i = 0; i < buf.length; i += 3) if (!buf[i]) buf[i] = 4;
   desenharPalco(t);
   pintar();
@@ -810,7 +1636,7 @@ function pintarConfete(m, s){
   for (const p of confetes){
     if (p.y < -1) continue;
     const g = Math.sin(tempo * p.giro + p.fase), x = ox0 + Math.floor(p.x) * cel + m, y = oy0 + Math.floor(p.y) * cel + m;
-    ctx.fillStyle = PALETA[p.cor];
+    ctx.fillStyle = retro() && tonsRetro && tonsRetro[p.cor] ? `rgb(${tonsRetro[p.cor][0]})` : PALETA[p.cor];
     if (g > .45) ctx.fillRect(x, y, s + cel, s);      // papelzinho deitado
     else if (g < -.45) ctx.fillRect(x, y, s, s + cel); // em pé
     else ctx.fillRect(x, y, s, s);                     // de lado, girando
@@ -871,7 +1697,7 @@ function pixelarEmoji(em, n){
     for (const [idx, R, G, B] of fixas){ const dd = (r - R) ** 2 * .3 + (gg - G) ** 2 * .59 + (b - B) ** 2 * .11; if (dd < md){ md = dd; melhor = idx; } }
     out[i] = melhor; pintados++;
   }
-  const res = pintados > n ? out : null; cacheFig.set(k, res); return res;
+  const res = pintados > n ? out : null; if (res) res.em = em; cacheFig.set(k, res); return res; // .em: na tela lisa sai o emoji de verdade
 }
 function mostrarFigura(v){
   if (!PH) return;
@@ -886,7 +1712,7 @@ function mostrarFigura(v){
 
 function desenharPalco(t){
   if (!PH) return;
-  bufP.fill(0);
+  bufP.fill(0); formasPalco.length = 0;
   if (estado === 'dormindo' || estado === 'desligado'){ partP = []; return; }
   const dt = Math.min(.1, (t - (ultimoPalco || t)) / 1000); ultimoPalco = t;
   noPalco(() => {
@@ -895,7 +1721,7 @@ function desenharPalco(t){
     const cor = corTemp && corTemp.nome && t < corTemp.ate ? corTemp : null;
     if (jogo) desenharJogo(t, dt, cx, cy);
     else if (trofeu && t < trofeu.ate) desenharTrofeu(cx, cy);
-    else if (figura && t < figura.ate){ const {mapa, n} = figura, bob = Math.round(Math.sin(tempo * 2.4)); for (let i = 0; i < n * n; i++) if (mapa[i]) px(cx - n / 2 + (i % n), cy - n / 2 + ((i / n) | 0) + bob, mapa[i]); }
+    else if (figura && t < figura.ate){ const {mapa, n} = figura; desenharMapa(mapa, cx, cy + (liso ? Math.sin(tempo * 2.4) : Math.round(Math.sin(tempo * 2.4))), n); }
     else if (q){
       const c = cor ? cor.idx : 0;
       if (q.tipo === 'numero'){
@@ -1007,7 +1833,8 @@ function desenharJogo(t, dt, cx, cy){
       if (j.erro && j.erro.k === k && t < j.erro.ate) dx = Math.round(Math.sin(tempo * 40) * 1.5);
       if (j.certo && j.certo.k === k && t < j.certo.ate){
         dy = -Math.round(Math.abs(Math.sin(tempo * 9)) * 2);
-        for (let q = -11; q <= 11; q++){ px(x + q, y - 11 + dy, 4); px(x + q, y + 11 + dy, 4); px(x - 11, y + q + dy, 4); px(x + 11, y + q + dy, 4); }
+        if (noPalcoLiso()) formasPalco.push({t:'cena', k:'moldura', x:x + .5, y:y + .5 + dy, h:11, c:4, grossa:true});
+        else for (let q = -11; q <= 11; q++){ px(x + q, y - 11 + dy, 4); px(x + q, y + 11 + dy, 4); px(x - 11, y + q + dy, 4); px(x + 11, y + q + dy, 4); }
       }
       retangulo(x - 9 + dx, y - 9 + dy, 19, 19, c);
     });
@@ -1019,7 +1846,7 @@ function desenharJogo(t, dt, cx, cy){
   } else if (j.tipo === 'bolhas'){
     if (t > j.fim){ const n = j.n; if (n) terminarComFesta(`Uhuuul! Você estourou ${qtd(n, true, 'bolha', 'bolhas')}!`); else { fimJogo(); dizer('[curioso] As bolhas fugiram! Vamos de novo?'); } return; }
     if (t > j.prox){ j.prox = t + 450 + Math.random() * 500; j.itens.push({x:5 + Math.random() * 38, y:PH + 4, r:2.5 + Math.random() * 2.5, vy:-(5 + Math.random() * 5), f:Math.random() * 6}); }
-    for (const b of j.itens){ b.y += b.vy * dt; b.cx = b.x + Math.sin(tempo * 2 + b.f) * 1.5; elipse(b.cx, b.y, b.r, b.r, 3, 1); px(b.cx - b.r * .45, b.y - b.r * .45, 4); }
+    for (const b of j.itens){ b.y += b.vy * dt; b.cx = b.x + Math.sin(tempo * 2 + b.f) * 1.5; elipse(b.cx, b.y, b.r, b.r, 3, 1); if (noPalcoLiso()){ const r = Math.max(.4, b.r * .18); elipse(b.cx - b.r * .42, b.y - b.r * .42, r, r, 4); } else px(b.cx - b.r * .45, b.y - b.r * .45, 4); }
     j.itens = j.itens.filter(b => b.y > -6);
   } else if (j.tipo === 'comida'){
     if (t > j.fim){ if (j.n) terminarComFesta('Hum, que lanchinho gostoso! Obrigado!', 'satisfeito'); else { fimJogo(); dizer('[curioso] Ué, as frutinhas caíram! Vamos de novo?'); } return; }
@@ -1078,7 +1905,7 @@ function desenharJogo(t, dt, cx, cy){
       if (j.erro && j.erro.k === k && t < j.erro.ate) dx = Math.round(Math.sin(tempo * 40) * 1.5);
       if (j.certo && j.certo.k === k && t < j.certo.ate) dy = -Math.round(Math.abs(Math.sin(tempo * 9)) * 3);
       const m = j.mapas[k], n = j.tam;
-      if (m){ for (let i = 0; i < n * n; i++) if (m[i]) px(x - n / 2 + (i % n) + dx, y - n / 2 + ((i / n) | 0) + dy, m[i]); }
+      if (m) desenharMapa(m, x + dx, y + dy, n);
       else { elipse(x + dx, y + dy, n / 2 - 1, n / 2 - 1, 8); textoPixel(op[0][0], x + dx, y + dy, 4); }
     });
     for (let k = 0; k < j.acertos; k++) carimbo(BMP.estrela, 5 + k * 10, Math.min(PH - 5, cy + 22), 5);
@@ -1136,7 +1963,9 @@ function desenharJogo(t, dt, cx, cy){
     for (let i = 0; i < PW * PH; i++) if (j.tela[i]) px(i % PW, (i / PW) | 0, j.tela[i]);
     if (vassoura >= 0) for (let x = 0; x < PW; x++) if ((x + vassoura) % 3) px(x, vassoura, 4);
     if (j.fase === 'fim'){
-      const c = sorteio([2, 5, 7, 3]); for (let x = 0; x < PW; x++){ px(x, 0, c); px(x, PH - alturaLapis() - 2, c); }
+      const c = sorteio([2, 5, 7, 3]);
+      if (noPalcoLiso()){ retangulo(0, 0, PW, 1, c); retangulo(0, PH - alturaLapis() - 2, PW, 1, c); }
+      else for (let x = 0; x < PW; x++){ px(x, 0, c); px(x, PH - alturaLapis() - 2, c); }
       if (t > j.ate) fimJogo();
     } else desenharLapis(j);
   } else if (j.tipo === 'nanar'){
@@ -1255,16 +2084,18 @@ function resumoPlacar(){ return Object.entries(placar).filter(([t]) => NOME_JOGO
 
 // ---------- menu de joguinhos: grade que se ajusta à quantidade escolhida no painel ----------
 function jogosNoMenu(){ const l = Array.isArray(cfg.jogosMenu) ? JOGOS.filter(j => cfg.jogosMenu.includes(j)) : JOGOS.slice(); return l.length ? l : ['bolhas']; }
+const EMOJI_JOGO = { gatos:'🐱', sapo:'🐸', futebol:'⚽', bichos:'🐮', popit:'🟣', baloes:'🎈', ovo:'🥚', bolhas:'🧼', pintar:'🎨', piano:'🎹', pianobicho:'🐥',
+  encaixe:'🧩', veiculos:'🚗', bateria:'🥁', cores:'🌈', contar:'🖐️', numeros:'🔢', comida:'🍓', fogos:'🎆', danca:'💃', imitar:'🎤', historia:'📖', nanar:'🌙' }; // menu da tela lisa: figurinhas do próprio celular
 const PV_MENU = 15; let paginaMenu = 0, trocaMenu = null;
 function gradeMenu(){ // 3 colunas com folga entre os quadradinhos; o que não cabe vai para outra página
   const todos = jogosNoMenu(), total = todos.length, cols = total <= 4 ? 2 : 3, passo = Math.floor(PW / cols), h = 6, pv = PV_MENU, y0 = 1 + h;
-  const fundo = l => y0 + (l - 1) * pv + h, extra = nav => (nav ? 6 : 0) + (cfg.necessidades ? 6 : 0) + 1;
+  const fundo = l => y0 + (l - 1) * pv + h, extra = nav => (nav ? 10 : 0) + (cfg.necessidades ? 6 : 0) + 1; // setinhas com 2 casas de folga em cima e embaixo
   let lins = 1; while (fundo(lins + 1) + extra(false) <= PH) lins++;
   let paginas = 1;
   if (total > lins * cols){ lins = 1; while (fundo(lins + 1) + extra(true) <= PH) lins++; paginas = Math.ceil(total / (lins * cols)); }
   const porPag = lins * cols; if (paginaMenu >= paginas) paginaMenu = 0;
   const lista = todos.slice(paginaMenu * porPag, (paginaMenu + 1) * porPag), usadas = Math.max(1, Math.ceil(lista.length / cols));
-  return {n:lista.length, lista, cols, lins:usadas, passo, pv, h, y0, paginas, porPag, yNav:fundo(lins) + 4, yBarras:paginas > 1 ? fundo(lins) + 10 : fundo(usadas) + 4};
+  return {n:lista.length, lista, cols, lins:usadas, passo, pv, h, y0, paginas, porPag, yNav:fundo(lins) + 6, yBarras:paginas > 1 ? fundo(lins) + 14 : fundo(usadas) + 5};
 }
 function caixaGrade(i, g){
   g = g || gradeMenu();
@@ -1286,7 +2117,7 @@ function desenharIcone(m, cx, cy, esc){
   for (let j = 0; j < m.length; j++) for (let i = 0; i < m[j].length; i++){
     const ch = m[j][i]; if (ch === '.') continue;
     const c = parseInt(ch, 16);
-    for (let a = 0; a < esc; a++) for (let b = 0; b < esc; b++) px(x0 + i * esc + b, y0 + j * esc + a, c);
+    carimbando++; for (let a = 0; a < esc; a++) for (let b = 0; b < esc; b++) px(x0 + i * esc + b, y0 + j * esc + a, c); carimbando--;
   }
 }
 function desenharMenu(){
@@ -1295,13 +2126,18 @@ function desenharMenu(){
   lista.forEach((tipo, i) => {
     const [x0, y] = caixaGrade(i, g), x = x0 + desl, conv = convite && convite.tipo === tipo && t < convite.ate;
     const cb = conv ? (Math.floor(tempo * 6) % 2 ? 5 : 4) : 12;
+    if (liso){ // tela lisa: cartão arredondado com figurinha, flutuando de leve
+      const dy = conv ? -Math.abs(Math.sin(tempo * 7)) * 1.5 : Math.sin(tempo * 2 + i * 1.9) * .4;
+      formasPalco.push({t:'cartao', x:x + .5, y:y + .5, h:g.h, conv, tipo, dy}); return;
+    }
     for (let k = -g.h; k <= g.h; k++){ px(x + k, y - g.h, cb); px(x + k, y + g.h, cb); px(x - g.h, y + k, cb); px(x + g.h, y + k, cb); }
     const dy = conv ? -Math.round(Math.abs(Math.sin(tempo * 7)) * 1.5) : Math.round(Math.sin(tempo * 2 + i * 1.9) * .5);
     desenharIcone(ICONES[tipo], x, y + dy, esc);
   });
   if (g.paginas > 1){ // setinhas e bolinhas das páginas
     const y = g.yNav;
-    for (let k = 0; k < 4; k++){ linha(3 + k, y - k, 3 + k, y + k, 1); linha(PW - 4 - k, y - k, PW - 4 - k, y + k, 1); }
+    if (liso){ triangulo(3, y + .5, 7, y - 3.2, 7, y + 4.2, 1); triangulo(PW - 3, y + .5, PW - 7, y - 3.2, PW - 7, y + 4.2, 1); }
+    else for (let k = 0; k < 4; k++){ linha(3 + k, y - k, 3 + k, y + k, 1); linha(PW - 4 - k, y - k, PW - 4 - k, y + k, 1); }
     for (let p = 0; p < g.paginas; p++){ const x = Math.round(PW / 2 + (p - (g.paginas - 1) / 2) * 5); retangulo(x - 1, y - 1, 2, 2, p === paginaMenu ? 4 : 12); }
   }
   if (cfg.necessidades){ // barrinhas: barriga, limpeza, energia
@@ -1309,7 +2145,8 @@ function desenharMenu(){
     [[BMP.maca, 6, 100 - nec.fome], [BMP.bolhaG, 3, 100 - nec.sujeira], [BMP.z, 9, 100 - nec.sono]].forEach(([b, c, v], k) => {
       const x0 = 3 + k * 15, cheio = Math.round(Math.max(0, Math.min(100, v)) / 100 * 8), cb = v > 50 ? 7 : v > 25 ? 5 : 6;
       carimbo(b, x0 + 2, yb, c);
-      for (let q = 0; q < 8; q++) px(x0 + 6 + q, yb, q < cheio ? cb : 12);
+      if (liso) formasPalco.push({t:'barra', x:x0 + 6, y:yb, cheio:cheio / 8, c:cb});
+      else for (let q = 0; q < 8; q++) px(x0 + 6 + q, yb, q < cheio ? cb : 12);
     });
   }
 }
@@ -1559,7 +2396,8 @@ function sapinho(x, y, braco, bocaAberta, e){ // e: tamanho (1 = pequenininho)
 function desenharLagoa(j, t, dt){
   const p = faseBatida(j, t), mus = j.fase === 'musica', agua = PH - 11, cores = [6, 8, 5, 7, 3, 9, 2];
   for (let k = 0; k < 7; k++) elipse(4 + k * 6.6, 3, 1.6, 1.6, mus && p < .3 && (k + j.nBat) % 2 ? 4 : cores[(k + j.nBat) % 7]); // luzinhas de festa
-  for (let y = agua; y < PH; y++) for (let x = 0; x < PW; x++) px(x, y, (x + y * 3 + Math.floor(tempo * 5)) % 11 ? 3 : 4); // água com ondinhas
+  if (noPalcoLiso()) formasPalco.push({t:'cena', k:'agua', y:agua, c:3});
+  else for (let y = agua; y < PH; y++) for (let x = 0; x < PW; x++) px(x, y, (x + y * 3 + Math.floor(tempo * 5)) % 11 ? 3 : 4); // água com ondinhas
   [7, 24, 41].forEach((x, k) => elipse(x, agua + Math.round(Math.sin(tempo * 3 + k) * .6), k === 1 ? 12 : 6, 2.2, 7)); // folhas de vitória-régia
   let h = mus ? Math.sin(Math.min(1, p * 1.6) * Math.PI) * 3 : 0;
   if (t < j.pulo) h = Math.sin((1 - (j.pulo - t) / 500) * Math.PI) * 9;
@@ -1576,7 +2414,7 @@ function desenharLagoa(j, t, dt){
 }
 
 // ---------- festa do futebol: torcida, gramado, gol e um craque fazendo embaixadinha na batida ----------
-function bola(x, y, r){ elipse(x, y, r, r, 4); px(x, y, 12); if (r > 1.8){ px(x - 1, y - 1, 12); px(x + 1, y + 1, 12); } }
+function bola(x, y, r){ if (noPalcoLiso()){ formasPalco.push({t:'emoji', em:'⚽', x, y, n:Math.round(r * 2.6 * 4) / 4, sombra:0}); return; } elipse(x, y, r, r, 4); px(x, y, 12); if (r > 1.8){ px(x - 1, y - 1, 12); px(x + 1, y + 1, 12); } }
 function jogador(x, y, chutando, comemora){ // camisa amarela e calção azul
   x = Math.round(x); y = Math.round(y);
   linha(x - 1.5, y - 2, x - 2, y + 3, 13); px(x - 2, y + 4, 12);                                   // perna de apoio
@@ -1592,14 +2430,19 @@ function desenharCampo(j, t, dt){
   const p = faseBatida(j, t), mus = j.fase === 'musica', gol = t < j.golAte, topo = 7, cores = [5, 7, 4, 3];
   for (let x = 1; x < PW - 1; x += 2){ // torcida: pula na batida e enlouquece no gol
     const pula = gol ? Math.round(Math.abs(Math.sin(tempo * 14 + x)) * 2) : (mus && p < .35 && ((x >> 1) + j.nBat) % 2 ? 1 : 0), c = cores[(x >> 1) % 4];
-    px(x, 3 - pula, c); px(x, 4 - pula, c); px(x + 1, 4 - pula, 13);
+    if (noPalcoLiso()){ elipse(x + .5, 4.4 - pula, .8, 1, c); elipse(x + .5, 2.8 - pula, .62, .62, 13); } // torcedor: corpinho e cabeça
+    else { px(x, 3 - pula, c); px(x, 4 - pula, c); px(x + 1, 4 - pula, 13); }
   }
-  for (let y = topo; y < PH; y++){ const faixaG = ((y - topo) >> 3) % 2; for (let x = 0; x < PW; x++) if (!faixaG || (x + y) % 2) px(x, y, 7); } // gramado listrado
-  for (let x = 1; x < PW - 1; x++) px(x, topo, 4);
-  for (let y = topo; y < PH; y++){ px(1, y, 4); px(PW - 2, y, 4); }
-  for (let x = 10; x <= PW - 10; x++) px(x, topo + 13, 4); for (let y = topo; y <= topo + 13; y++){ px(10, y, 4); px(PW - 10, y, 4); } // grande área
+  const lisoP = noPalcoLiso();
+  if (lisoP) formasPalco.push({t:'cena', k:'campo', topo}); // tela lisa: gramado, linhas e gol de verdade
+  else {
+    for (let y = topo; y < PH; y++){ const faixaG = ((y - topo) >> 3) % 2; for (let x = 0; x < PW; x++) if (!faixaG || (x + y) % 2) px(x, y, 7); } // gramado listrado
+    for (let x = 1; x < PW - 1; x++) px(x, topo, 4);
+    for (let y = topo; y < PH; y++){ px(1, y, 4); px(PW - 2, y, 4); }
+    for (let x = 10; x <= PW - 10; x++) px(x, topo + 13, 4); for (let y = topo; y <= topo + 13; y++){ px(10, y, 4); px(PW - 10, y, 4); } // grande área
+  }
   elipse(PW / 2, PH + 2, 9, 9, 4, 1); // círculo do meio
-  for (let y = topo + 1; y <= topo + 6; y++) for (let x = 15; x <= 33; x++) px(x, y, y === topo + 1 || x === 15 || x === 33 ? 4 : (x + y) % 2 ? 12 : 0); // gol com rede
+  if (!lisoP) for (let y = topo + 1; y <= topo + 6; y++) for (let x = 15; x <= 33; x++) px(x, y, y === topo + 1 || x === 15 || x === 33 ? 4 : (x + y) % 2 ? 12 : 0); // gol com rede
   const jx = 24 + (mus ? gingadoSapo(j, t)[0] * 1.2 : 0), jy = PH - 8;
   let bx, by, r = 2.6, chutando = false;
   if (j.chute){
@@ -1752,8 +2595,15 @@ function desenharBateria(j, t){
 }
 
 // ---------- ajudantes dos joguinhos de surpresa ----------
-function atrasoVoz(){ return (ESTILOS[cfg.estiloVoz] || {}).celular ? 1100 : 0; } // a voz do Google no celular demora para começar
-function desenharMapa(m, cx, cy, n, sombra){ const x0 = Math.round(cx - n / 2), y0 = Math.round(cy - n / 2); for (let i = 0; i < n * n; i++) if (m[i]) px(x0 + (i % n), y0 + ((i / n) | 0), sombra || m[i]); }
+function marcarVozesLivres(){ // sem a Kokoro instalada (o Moto G20 não aguenta), Santa, Alex e Dora ficam apagadas no painel
+  for (const o of $('f-estilo').options){ const e = ESTILOS[o.value] || {}; if (e.motor !== 'kokoro' || e.voz === 'faber') continue;
+    const falta = srv.ok && !srv.kokoro; o.disabled = falta; o.textContent = o.textContent.replace(/ \(não cabe neste celular\)$/, '') + (falta ? ' (não cabe neste celular)' : ''); }
+}
+function vozGoogle(){ const e = ESTILOS[cfg.estiloVoz] || {}; return !!e.celular || (e.motor === 'kokoro' && !srv.kokoro && !srv.piper); } // sem Kokoro nem Piper instalados, só sobra a voz do Google
+function atrasoVoz(){ return vozGoogle() ? 1100 : 0; } // a voz do Google no celular demora para começar
+function desenharMapa(m, cx, cy, n, sombra){ const x0 = Math.round(cx - n / 2), y0 = Math.round(cy - n / 2);
+  const L = m && m.em ? listaLisa() : null; if (L){ L.push({t:'emoji', em:m.em, x:cx, y:cy, n, sombra:sombra || 0}); return; } // tela lisa: figura lisa, não pixel
+  for (let i = 0; i < n * n; i++) if (m[i]) px(x0 + (i % n), y0 + ((i / n) | 0), sombra || m[i]); }
 let fonteCurta = null;
 function somCurto(b, dur){ // um som gravado por vez, cortado em dur segundos (o piano dos bichos não vira bagunça)
   const buf = amostras[b];
@@ -1811,15 +2661,18 @@ function desenharPopit(j, t){
   let s = 1;
   if (j.virando){ const p = Math.min(1, (t - j.virando) / 900); s = Math.max(.08, Math.abs(Math.cos(p * Math.PI))); }
   const cx = PW / 2, meia = 22.5 * s, xa = Math.round(cx - meia), larg = Math.round(meia * 2) + 1;
-  for (let l = 0; l < j.lins; l++) retangulo(xa, j.y0 + l * 9 - 4, larg, 9, CORES_POPIT[l % CORES_POPIT.length]);
   const ya = j.y0 - 4, yb = j.y0 + (j.lins - 1) * 9 + 4;
-  for (const [x, y] of [[xa, ya], [xa + larg - 1, ya], [xa, yb], [xa + larg - 1, yb]]) px(x, y, 0); // cantos arredondados
+  if (noPalcoLiso()) formasPalco.push({t:'cena', k:'popit', x:xa, y:ya, w:larg, h:yb + 1 - ya, y0:j.y0, faixas:Array.from({length:j.lins}, (_, l) => CORES_POPIT[l % CORES_POPIT.length])});
+  else {
+    for (let l = 0; l < j.lins; l++) retangulo(xa, j.y0 + l * 9 - 4, larg, 9, CORES_POPIT[l % CORES_POPIT.length]);
+    for (const [x, y] of [[xa, ya], [xa + larg - 1, ya], [xa, yb], [xa + larg - 1, yb]]) px(x, y, 0); // cantos arredondados
+  }
   for (const b of j.bolinhas){
     const c = CORES_POPIT[b.l % CORES_POPIT.length], x = cx + (b.x - cx) * s, rx = Math.max(.6, 3.3 * s);
-    if (b.cheia){ elipse(x, b.y, rx + .6, 3.9, 12, 1); elipse(x, b.y, rx, 3.3, c); if (s > .5){ px(x - 1.4, b.y - 1.6, 4); px(x - .4, b.y - 2.2, 4); } }
+    if (b.cheia){ elipse(x, b.y, rx + .6, 3.9, 12, 1); elipse(x, b.y, rx, 3.3, c); if (s > .5){ if (noPalcoLiso()) elipse(x - 1.1, b.y - 1.6, .9, .65, 4); else { px(x - 1.4, b.y - 1.6, 4); px(x - .4, b.y - 2.2, 4); } } }
     else { // afundada: buraquinho escuro com um brilho da cor no fundo
       elipse(x, b.y, rx + .6, 3.9, t - b.t < 160 ? 4 : 12, 1); elipse(x, b.y, Math.max(.5, rx - .4), 2.9, 0);
-      if (s > .5) px(x + .6, b.y + 1, c);
+      if (s > .5){ if (noPalcoLiso()) elipse(x + .5, b.y + 1.1, 1.1, .55, c); else px(x + .6, b.y + 1, c); }
     }
   }
 }
@@ -1829,6 +2682,14 @@ function desenharBaloes(j, t, dt){
   for (const b of j.itens){
     b.y += b.vy * dt; b.cx = b.x + Math.sin(tempo * 1.6 + b.f) * 1.5;
     const x = b.cx, y = b.y;
+    if (noPalcoLiso()){ // tela lisa: barbante fino, nó e brilho redondos
+      const fio = []; for (let k = 0; k <= 7; k++) fio.push(x + Math.sin(tempo * 3 + b.f + k * .9) * .7, y + 5.6 + k);
+      formasPalco.push({t:'cena', k:'fio', pts:fio, c:11, w:.3});
+      triangulo(x - 1.1, y + 6.5, x + 1.1, y + 6.5, x, y + 4.6, b.c);
+      elipse(x, y, 4.2, 5.2, b.c); elipse(x - 1.7, y - 2.3, .8, 1.3, 4);
+      if (b.surpresa){ const e = b.c === 5 ? 4 : 5, pisca = Math.floor(tempo * 4 + b.f) % 2, r = pisca ? 1.3 : .7; elipse(x + 1.2, y + .3, r, r, e); }
+      continue;
+    }
     for (let k = 0; k < 7; k++) px(x + Math.round(Math.sin(tempo * 3 + b.f + k * .9) * .7), y + 6 + k, 11); // barbante
     px(x, y + 5, b.c); px(x - 1, y + 6, b.c); px(x + 1, y + 6, b.c); // nozinho
     elipse(x, y, 4.2, 5.2, b.c); px(x - 2, y - 3, 4); px(x - 2, y - 2, 4); px(x - 1, y - 3, 4);
@@ -1868,6 +2729,7 @@ function desenharOvo(j, t){
   const o = j.ovo, [x, y] = posOvo(j, t), rx = 10, ry = 13;
   const zig = xx => [0, -1, 0, 1][(((Math.round(xx - x) % 4) + 4) % 4)] - 1; // linha da rachadura
   const casca = (parte, dy) => { // parte: 'cima', 'baixo' ou 'toda'
+    if (noPalcoLiso()){ formasPalco.push({t:'cena', k:'ovo', x, y, rx, ry, c:o.c, pinta:o.pinta, parte, dy, racha:0}); return; }
     for (let yy = Math.floor(y - ry); yy <= Math.ceil(y + ry); yy++) for (let xx = Math.floor(x - rx); xx <= Math.ceil(x + rx); xx++){
       const u = (xx + .5 - x) / rx, v0 = (yy + .5 - y) / ry, v = v0 < 0 ? v0 * 1.1 : v0 * .96; // mais fino em cima
       if (u * u + v * v > 1) continue;
@@ -1879,13 +2741,14 @@ function desenharOvo(j, t){
     if (parte !== 'baixo'){ px(x - 5, y - 7 + dy, 4); px(x - 5, y - 6 + dy, 4); px(x - 4, y - 8 + dy, 4); } // brilho
   };
   if (!o.aberto){
-    casca('toda', 0);
     const meio = Math.round(rx * Math.min(3, o.batidas) / 3);
+    if (noPalcoLiso()){ formasPalco.push({t:'cena', k:'ovo', x, y, rx, ry, c:o.c, pinta:o.pinta, parte:'toda', dy:0, racha:meio}); return; }
+    casca('toda', 0);
     for (let xx = x - meio; xx <= x + meio; xx++) if (Math.abs(xx - x) < rx - 1) px(xx, y + zig(xx), 0);
     return;
   }
   const p = (t - o.aberto) / 600;
-  if (p < 1) casca('cima', -Math.round(p * 22));
+  if (p < 1) casca('cima', -(liso ? p * 22 : Math.round(p * 22)));
   desenharSurpresas(j, t);
   casca('baixo', 0);
 }
@@ -2087,7 +2950,21 @@ function desenharLapis(j){
   const larg = PW / N_FERR, base = PH - 2, alto = alturaLapis() - 3, w = Math.max(3, Math.floor(larg) - 1), t = agora();
   for (let k = 0; k < N_FERR; k++){
     const x0 = Math.round(k * larg), sobe = k === j.lapis ? 2 : 0, topo = base - alto - sobe, meio = x0 + 1 + ((w - 1) >> 1);
-    if (k < LAPIS.length){
+    const lisoL = noPalcoLiso(), cxL = x0 + 1 + w / 2;
+    if (k < LAPIS.length && lisoL){ // tela lisa: giz de cera de verdade, com corpo redondinho, madeira e ponta da cor
+      const c = LAPIS[k][0];
+      retangulo(x0 + 1, topo + 2, w, base - sobe - topo - 1, c);
+      triangulo(x0 + 1, topo + 2.3, x0 + 1 + w, topo + 2.3, cxL, topo - .2, 10);
+      triangulo(cxL - w * .24, topo + 1, cxL + w * .24, topo + 1, cxL, topo - .2, c);
+    } else if (k === BORRACHA && lisoL){ // borracha rosa e branca
+      const h = base - sobe - topo - 2;
+      retangulo(x0 + 1, topo + 3, w, h, 4); retangulo(x0 + 1, topo + 3, w, Math.max(1, h / 2 + .6), 2);
+    } else if (lisoL){ // lixeira: alça, tampa e corpo com risquinhos
+      const c = t < (j.lixoAte || 0) && Math.floor(t / 180) % 2 ? 6 : 11;
+      retangulo(cxL - 1, topo + 1.8, 2, 1.5, c); retangulo(x0, topo + 3, w + 2, 1.1, c);
+      retangulo(x0 + 1.2, topo + 4.6, w - .4, base - topo - 3.6, c);
+      if (w > 2) for (const f of [.32, .68]) retangulo(x0 + 1 + w * f - .25, topo + 6, .5, Math.max(1, base - topo - 6.6), 12);
+    } else if (k < LAPIS.length){
       const c = LAPIS[k][0];
       px(meio, topo, c); if (!(w & 1)) px(meio + 1, topo, c);                     // ponta colorida
       for (let x = x0 + 1; x <= x0 + w; x++) px(x, topo + 1, 10);                 // madeira
@@ -2099,7 +2976,7 @@ function desenharLapis(j){
       px(meio, topo + 2, c); for (let x = x0; x <= x0 + w + 1; x++) px(x, topo + 3, c);
       for (let y = topo + 5; y <= base; y++){ px(x0 + 1, y, c); px(x0 + w, y, c); if (y === base) for (let x = x0 + 1; x <= x0 + w; x++) px(x, y, c); else if (w > 2 && (y & 1)) px(meio, y, c); }
     }
-    if (k === j.lapis) for (let x = x0; x <= x0 + w + 1; x++) px(x, base + 1, 4); // marquinha do que está na mão
+    if (k === j.lapis){ if (lisoL) retangulo(x0 + .5, base + 1.1, w + 1, .8, 4); else for (let x = x0; x <= x0 + w + 1; x++) px(x, base + 1, 4); } // marquinha do que está na mão
   }
 }
 function pintarEm(j, qx, qy, novo){
@@ -2255,8 +3132,9 @@ function desenharVozes(j, g, t){
   VOZES.forEach(([id, em, cor], k) => {
     const [x, y0] = posVoz(k, g), f = j.pulo && j.pulo.k === k ? (t - j.pulo.t) / 300 : 1, y = y0 - (f < 1 ? Math.round(Math.sin(f * Math.PI) * 2) : 0);
     const liga = id === ativa, c = liga ? cor : 12, h = g.h;
-    for (let d = -h + 1; d < h; d++){ px(x + d, y - h, c); px(x + d, y + h, c); px(x - h, y + d, c); px(x + h, y + d, c); }
-    if (liga && j.tocando === id) for (let d = -h + 2; d < h - 1; d++){ px(x + d, y - h + 1, c); px(x + d, y + h - 1, c); px(x - h + 1, y + d, c); px(x + h - 1, y + d, c); }
+    if (noPalcoLiso()) formasPalco.push({t:'cena', k:'moldura', x:x + .5, y:y + .5, h, c, grossa:liga && j.tocando === id});
+    else { for (let d = -h + 1; d < h; d++){ px(x + d, y - h, c); px(x + d, y + h, c); px(x - h, y + d, c); px(x + h, y + d, c); } }
+    if (liga && j.tocando === id && !noPalcoLiso()) for (let d = -h + 2; d < h - 1; d++){ px(x + d, y - h + 1, c); px(x + d, y + h - 1, c); px(x - h + 1, y + d, c); px(x + h - 1, y + d, c); }
     const m = j.mapasVoz && j.mapasVoz[k];
     if (m) desenharMapa(m, x, y, 11); else textoPixel(id[0].toUpperCase(), x, y, cor);
   });
@@ -2278,15 +3156,15 @@ function contarHistoria(){
 }
 
 // ---------- escuta de mãos livres: toca uma vez e ele conversa até alguém tocar na tela ----------
-let escutaLigada = false, escutaUltimaVoz = 0, escutaTentativa = 0, fimFalaEm = 0;
+let escutaLigada = false, escutaUltimaVoz = 0, escutaTentativa = 0, fimFalaEm = 0, escutaInicio = 0;
 function atualizarMic(){
   const b = $('mic'); if (!b) return;
-  b.hidden = cfg.modo !== 'maoLivre'; b.classList.toggle('on', escutaLigada);
+  b.hidden = cfg.modo !== 'maoLivre' && cfg.modo !== 'apertar'; b.classList.toggle('on', escutaLigada);
   const bj = $('bjogos'); if (bj){ bj.hidden = !(H > W * 1.15); bj.classList.toggle('on', cfg.palco !== false); }
 }
 function ligarEscuta(){
   if (bloqueado){ SOM.ronco(); expressar('sono', 1400); return; }
-  escutaLigada = true; escutaUltimaVoz = agora(); contato(); atualizarMic();
+  escutaLigada = true; escutaUltimaVoz = escutaInicio = agora(); contato(); atualizarMic();
   if (estado === 'falando' || estado === 'pensando'){ cancelarPensamento(); pararFala(); estado = 'acordado'; }
   if (jogo && jogo.tipo !== 'numeros') fimJogo();
   comecarOuvir(true);
@@ -2297,6 +3175,7 @@ function desligarEscuta(fala){
   if (fala) dizer(fala);
 }
 function vigiarEscuta(t){
+  if (escutaLigada && cfg.modo === 'apertar' && estado !== 'ouvindo' && t - escutaInicio > 800){ desligarEscuta(); return; } // só quando apertar: ouviu uma vez, fecha a orelha
   if (!escutaLigada || estado !== 'acordado' || jogo || toque || painelAberto || bloqueado || aoTerminarFala || jogoPendente || dormirDepoisDeFalar || pedidoOlhar) return;
   if (t - fimFalaEm < 500 || t - escutaTentativa < 900) return;
   if (t - escutaUltimaVoz > 90000){ desligarEscuta('[sono] Vou fechar minha orelhinha. Toca no microfone pra falar comigo!'); return; }
@@ -2355,16 +3234,21 @@ function aplicar(nome){
 function piscarJa(){ if (piscT < 0) piscT = 0; }
 function atualizarPiscada(dt){
   if (piscT >= 0){
-    piscT += dt; const d = .16;
-    if (piscT >= d){ piscT = -1; piscada = 1; } else piscada = Math.abs(Math.cos(Math.PI * piscT / d));
+    piscT += dt; const d = .17;
+    if (piscT >= d){ piscT = -1; piscada = 1; } else { const p = piscT / d; piscada = p < .3 ? .45 : p < .65 ? 0 : .45; } // 3 quadros: meio, fechado, meio
   } else if (tempo >= proximaPiscada && estado !== 'dormindo' && estado !== 'desligado'){
     piscarJa(); proximaPiscada = tempo + (Math.random() < .15 ? .25 : 2 + Math.random() * 4.5);
   }
 }
+let olharVolta = false;
 function atualizarOlhar(dt){
   if (tempo >= proximoOlhar){
     proximoOlhar = tempo + 1.8 + Math.random() * 3.5;
-    olharVago = Math.random() < .4 ? [0, 0] : [Math.round(Math.random() * 6 - 3), Math.round(Math.random() * 4 - 2)];
+    if (olharVolta){ olharVolta = false; olharVago = [0, 0]; }
+    else {
+      olharVago = Math.random() < .4 ? [0, 0] : [Math.round(Math.random() * 6 - 3), Math.round(Math.random() * 4 - 2)];
+      if ((olharVago[0] || olharVago[1]) && Math.random() < .3){ olharVolta = true; proximoOlhar = tempo + .4 + Math.random() * .3; } // olhadinha rápida e volta
+    }
   }
   const t = agora();
   let o = alvo.olhar || olharVago;
@@ -2374,18 +3258,42 @@ function atualizarOlhar(dt){
   if (cam.olhar && t < cam.olhar.ate) o = [cam.olhar.x, cam.olhar.y];
   if (olharInc && t < olharInc.ate) o = [olharInc.x, olharInc.y];
   if (estado === 'dormindo' || estado === 'desligado') o = [0, 0];
-  const k = 1 - Math.exp(-dt * 9);
-  cur.ox += (o[0] - cur.ox) * k; cur.oy += (o[1] - cur.oy) * k;
+  if (estado !== 'dormindo' && estado !== 'desligado') o = [o[0] + vida.micro[0], o[1] + vida.micro[1]];
+  const n = Math.max(1, Math.ceil(dt * 120)), h = dt / n;
+  for (let s = 0; s < n; s++){ mola(cur, velo, 'ox', o[0], 22, .65, h); mola(cur, velo, 'oy', o[1], 22, .65, h); }
 }
+// mola de desenho animado: arranca rápido, passa um tiquinho do ponto e assenta (sem ficar balançando)
+const velo = { L:{w:0,h:0,slant:0,happy:0}, R:{w:0,h:0,slant:0,happy:0}, boca:{w:0,curve:0,open:0,wave:0,dx:0}, ox:0, oy:0 };
+const PARTES = [['L', 'w'], ['L', 'h'], ['L', 'slant'], ['L', 'happy'], ['R', 'w'], ['R', 'h'], ['R', 'slant'], ['R', 'happy'], ['boca', 'w'], ['boca', 'curve'], ['boca', 'open'], ['boca', 'wave'], ['boca', 'dx']];
+const alvoAntes = new Float32Array(PARTES.length); let ultimoChute = -9;
+function mola(o, v, c, destino, w0, z, dt){ v[c] += (w0 * w0 * (destino - o[c]) - 2 * z * w0 * v[c]) * dt; o[c] += v[c] * dt; }
 function suavizar(dt){
-  const k = 1 - Math.exp(-dt * 14);
-  for (const l of ['L', 'R']) for (const c of ['w', 'h', 'slant', 'happy']) cur[l][c] += (alvo[l][c] - cur[l][c]) * k;
-  for (const c of ['w', 'curve', 'open', 'wave', 'dx']) cur.boca[c] += (alvo.boca[c] - cur.boca[c]) * k;
+  let mudou = 0;
+  PARTES.forEach(([a, c], i) => { mudou += Math.abs(alvo[a][c] - alvoAntes[i]); });
+  if (mudou > 2 && tempo - ultimoChute > .3){ // expressão nova: antecipação, recua um pouco antes de ir
+    ultimoChute = tempo;
+    for (const [a, c] of PARTES) velo[a][c] -= (alvo[a][c] - cur[a][c]) * 9;
+  }
+  PARTES.forEach(([a, c], i) => { alvoAntes[i] = alvo[a][c]; });
+  const n = Math.max(1, Math.ceil(dt * 120)), h = dt / n;
+  for (let s = 0; s < n; s++) for (const [a, c] of PARTES) mola(cur[a], velo[a], c, alvo[a][c], 30, .55, h);
+}
+// ---------- 4) boca falando em 4 formatos fixos ----------
+let visemaAtual = 0, visemaDesde = 0; // 0 fechada, 1 meio aberta, 2 aberta, 3 "o"
+function visema(){ // cada formato segura pelo menos 70 ms, como nos desenhos animados
+  const n = vozAb < .6 ? 0 : vozAb < 1.8 ? 1 : 2;
+  if (tempo - visemaDesde >= .07){
+    const novo = n === 2 ? (visemaAtual === 3 || (visemaAtual !== 2 && Math.random() < .35) ? 3 : 2) : n;
+    if (novo !== visemaAtual){ visemaAtual = novo; visemaDesde = tempo; }
+  }
+  return [0, 1.2, 2.6, 3][visemaAtual];
 }
 // eventos que o robô acompanha com os olhos: uma mosca que ele tenta pegar, uma estrela cadente
 let evento = null;
 function moverEvento(dt){
+  esqCara.dx = esqCara.dy = 0; esqCara.sx = esqCara.sy = 1;
   const e = evento; if (!e) return;
+  if (ESQUETES.includes(e.tipo) || e.pousa){ moverEsquete(e, dt); return; }
   const t = tempo - e.t0;
   if (e.tipo === 'mosca'){
     if (t < e.dur){ e.x = 24 + Math.sin(t * 1.9 + e.f) * 19 + Math.sin(t * 7.3) * 1.5; e.y = 7 + Math.sin(t * 2.7 + e.f) * 4.5; if (t - (e.som ?? -9) > 1.1){ e.som = t; SOM.bzz(); } }
@@ -2400,10 +3308,233 @@ function moverEvento(dt){
     if (e.x > 54) evento = null;
   }
 }
-function desenharEvento(){
-  const e = evento; if (!e || e.x == null) return;
-  if (e.tipo === 'mosca') carimbo(BMP.mosca, e.x, e.y, 11);
-  else { carimbo(BMP.brilho, e.x, e.y, 5); for (let i = 1; i < 6; i++) px(e.x - i * 1.6, e.y - i * .2, i < 3 ? 5 : 4); }
+function desenharEvento(h){
+  const e = evento; if (!e) return;
+  const ox = h ? h.x : 0, oy = h ? h.y : 0;
+  if (e.tipo === 'pena' || e.tipo === 'chiclete'){ desenharEsquete(e, ox, oy); return; }
+  if (e.x == null) return;
+  if (e.tipo === 'mosca'){ if (liso && e.pousa) formasLisas.push({t:'mosca', x:e.x + ox, y:e.y + oy, esc:1.8}); else carimbo(BMP.mosca, e.x + ox, e.y + oy, 11, false, e.pousa ? 1.8 : 1); } // a atrevida vem maior
+  else if (e.tipo === 'estrela'){ carimbo(BMP.brilho, e.x, e.y, 5); for (let i = 1; i < 6; i++) px(e.x - i * 1.6, e.y - i * .2, i < 3 ? 5 : 4); }
+}
+// ---------- esquetes atrapalhadas (09/12/2026): soluço, espirro com pena, cochilo pescando, cócegas, chiclete e mosca atrevida ----------
+// Cada uma é um evento com fases no tempo. A carinha inteira pode ser empurrada, amassada e inclinada (esqCara, vida.inclina)
+// e a criança entra na brincadeira tocando: o susto cura o soluço, o toque adianta o espirro, acorda quem cochila, estoura a bola
+// de chiclete e espanta a mosca; vários toques seguidos são cócegas.
+const esqCara = { dx:0, dy:0, sx:1, sy:1 };
+const ESQUETES = ['soluco', 'pena', 'cochilo', 'cocegas', 'chiclete'];
+function suave(u){ u = Math.max(0, Math.min(1, u)); return u * u * (3 - 2 * u); }
+function esqSegura(nome){ if (estado !== 'falando') temp = {nome, ate: agora() + 250}; } // renovada a cada quadro; na fala manda a fala
+function esqInclina(v){ vida.alvoInclina = v; vida.inclinaAte = tempo + .15; }
+function esqOlha(x, y){ olharInc = { x:Math.max(-5, Math.min(5, (x - 24) / 4)), y:Math.max(-3, Math.min(3, (y - 12.5) / 3)), ate:agora() + 200 }; }
+function esqFala(texto){ if (estado === 'acordado') dizer(texto); }
+function esqFim(expr, ms){ evento = null; temp = null; esqCara.dx = esqCara.dy = 0; esqCara.sx = esqCara.sy = 1; if (expr) expressar(expr, ms || 1500); }
+function comecarEsquete(tipo){
+  temp = null;
+  if (tipo === 'mosca'){ evento = {tipo:'mosca', t0:tempo, dur:2.6 + Math.random() * 1.4, pousa:true, f:Math.random() * 6, lado:Math.random() < .5 ? 'L' : 'R', vez:0, fase:'voa'}; return; }
+  evento = {tipo, t0:tempo, lado:Math.random() < .5 ? -1 : 1, prox:.4, n:0, nivel:1, ultimo:tempo};
+  if (tipo === 'cocegas'){ SOM.risada(); vibrar([12, 20, 12]); }
+}
+function moverEsquete(e, dt){
+  if ((estado !== 'acordado' && estado !== 'falando') || jogo || painelAberto){ esqFim(); return; } // alguém foi conversar ou abriu jogo: a cena para
+  const t = tempo - e.t0;
+  if (e.tipo === 'soluco') esqSoluco(e, t);
+  else if (e.tipo === 'pena') esqPena(e, t, dt);
+  else if (e.tipo === 'cochilo') esqCochilo(e, t);
+  else if (e.tipo === 'cocegas') esqCocegas(e);
+  else if (e.tipo === 'chiclete') esqChiclete(e, t);
+  else if (e.tipo === 'mosca') esqMosca(e, t, dt);
+}
+function esqSoluco(e, t){ // hic! com pulinho; no terceiro prende o fôlego, estufa e escapa mesmo assim; um susto (toque) faz passar
+  if (e.curou != null){
+    const c = tempo - e.curou;
+    if (c < .9){ esqSegura('assustado'); esqCara.dy = c < .45 ? -2.6 * Math.sin(c / .45 * Math.PI) : 0; if (c < .07){ esqCara.sy = .9; esqCara.sx = 1.06; } return; }
+    esqFim('rindo', 1800); SOM.risada(); esqFala('[rindo] Passou! Seu susto espantou o soluço!'); return;
+  }
+  if (estado === 'falando') e.prox = Math.max(e.prox, t + .6); // não soluça por cima da própria fala
+  if (e.prende != null && tempo >= e.prende){
+    const c = tempo - e.prende;
+    if (c < 2.2){ esqSegura('bochechas'); const k = suave(c / 1.6); esqCara.sx = 1 + .09 * k; esqCara.sy = 1 + .05 * k; esqCara.dx = (Math.random() - .5) * k * .6; return; }
+    e.prende = null; e.prox = t; e.forte = 1.7; // escapou!
+  }
+  if (t >= e.prox){
+    e.n++; e.hicEm = tempo; e.f = e.forte || 1; e.forte = 0; SOM.hic(); vibrar(12); if (e.f > 1) soltar('!');
+    if (e.n === 3){ e.prox = 1e9; e.prende = tempo + .45; }
+    else if (e.n === 4){ e.prox = t + 3.4; setTimeout(() => { if (evento === e && e.curou == null) esqFala('[confuso] Ai, soluço! Me dá um susto?'); }, 700); }
+    else if (e.n >= 8){ e.prox = 1e9; e.fimEm = tempo + .7; }
+    else e.prox = t + .9 + Math.random() * .6;
+  }
+  if (e.fimEm && tempo >= e.fimEm){ esqFim('feliz', 1400); SOM.chirp(); return; }
+  const c = tempo - (e.hicEm ?? -9);
+  if (c < .38){ esqSegura('hic'); esqCara.dy = -1.9 * e.f * Math.sin(c / .38 * Math.PI); if (c < .07){ esqCara.sy = .88; esqCara.sx = 1.08; } }
+  else esqSegura('incomodado');
+}
+function esqPena(e, t, dt){ // a peninha cai flutuando até o nariz; a... a... (alarme falso) a... ATCHIM! e a carinha voa para o canto
+  const NX = 24, NY = 17.5, AT = e.at ?? 6.6;
+  if (t < 3.2){
+    const u = t / 3.2, k = suave(u);
+    e.x = NX + e.lado * 22 * (1 - k) + Math.sin(u * Math.PI * 3) * 4 * (1 - u); e.y = -3 + (NY + 3) * k; e.rot = Math.sin(u * Math.PI * 4) * .6;
+    esqOlha(e.x, e.y); esqSegura(u > .65 ? 'vesguinho' : 'olhando'); return;
+  }
+  if (t < AT){
+    e.x = NX + Math.sin(tempo * 3) * .3; e.y = NY; e.rot = .35 + Math.sin(tempo * 5) * .15; esqOlha(NX, NY + 2);
+    const b1 = (t - 3.4) / 1.1, b2 = (t - (AT - 1.2)) / 1.2;
+    if (b2 >= 0){ const k = suave(b2); esqSegura('aah'); esqCara.dy = -2 * k; esqInclina(-.12 * k); esqCara.sy = 1 + .06 * k; esqCara.dx = (Math.random() - .5) * k * .6; if (!e.s2){ e.s2 = 1; SOM.aah(2); } }
+    else if (b1 >= 0 && b1 < 1){ const k = suave(b1); esqSegura('aah'); esqCara.dy = -1.2 * k; esqInclina(-.07 * k); if (!e.s1){ e.s1 = 1; SOM.aah(1); } }
+    else if (b1 >= 1){ esqSegura('incomodado'); esqCara.dy = -1.2 * Math.max(0, 1 - (b1 - 1) * 4); } // alarme falso: passou... ou não?
+    else esqSegura('vesguinho');
+    return;
+  }
+  if (!e.espirrou){ e.espirrou = true; SOM.atchim(); vibrar(60); e.vx = -e.lado * 40; e.vy = -14; }
+  if (e.x != null){ e.x += e.vx * dt; e.y += e.vy * dt; e.rot += dt * 9; if (e.x < -8 || e.x > 56) e.x = null; } // a pena sai voando
+  const c = t - AT, ax = e.lado * 13, ay = -4;
+  if (c < .3){ const k = suave(c / .3); esqSegura('espirro'); esqCara.dx = ax * k; esqCara.dy = ay * k; esqInclina(e.lado * .3 * k); }
+  else if (c < 1.7){ esqSegura('tonto'); esqCara.dx = ax; esqCara.dy = ay; esqInclina(e.lado * .3); }
+  else if (c < 3){ const k = 1 - suave((c - 1.7) / 1.3); esqSegura('envergonhado'); esqCara.dx = ax * k; esqCara.dy = ay * k; esqInclina(e.lado * .3 * k); }
+  else { esqFim('envergonhado', 1500); esqFala('[envergonhado] Ops! Saúde pra mim!'); }
+}
+function esqCochilo(e, t){ // pescando: a cabeça cai devagar e levanta num tranco; na terceira despenca, acorda assustado e disfarça
+  const W = e.acordou ?? 9.95;
+  if (t < W){
+    if (t < 1.4){ esqSegura(t < 1.1 ? 'bocejo' : 'sono'); if (!e.b){ e.b = 1; SOM.bocejo(); } e.dy = 0; e.inc = 0; return; }
+    if (t >= 9.6){ // despenca
+      const k = suave((t - 9.6) / .2); e.dy = 4.6 + 3.6 * k; e.inc = .2 + .16 * k;
+      if (t >= 9.8 && !e.bonk){ e.bonk = 1; SOM.bonk(); vibrar(40); }
+      esqCara.dy = e.dy; esqInclina(e.inc); if (t >= 9.8){ esqCara.sy = .9; esqCara.sx = 1.06; } esqSegura('cochilando'); return;
+    }
+    const C = [[1.4, 3.9, 2.6, .1], [4.2, 7, 3.6, .15], [7.3, 9.6, 4.6, .2]]; // começa, termina, quanto cai, quanto inclina
+    for (let i = 0; i < 3; i++){
+      const [a, b, q, inc] = C[i], prox = i < 2 ? C[i + 1][0] : 99;
+      if (t >= a && t < b){ const u = (t - a) / (b - a); e.dy = q * u * u; e.inc = inc * u * u; esqSegura(u < .12 ? 'sono' : 'cochilando');
+        if (u > .55 && !e['r' + i]){ e['r' + i] = 1; SOM.ronquinho(); soltar('z'); } break; }
+      if (t >= b && t < prox){ const k = 1 - suave((t - b) / .18); e.dy = q * k; e.inc = inc * k; esqSegura('sono'); if (!e['j' + i]){ e['j' + i] = 1; SOM.clique(); } break; }
+    }
+    esqCara.dy = e.dy; esqInclina(e.inc); return;
+  }
+  const c = t - W;
+  if (!e.acordado){ e.acordado = 1; e.dy0 = e.dy || 0; e.inc0 = e.inc || 0; SOM.susto(); soltar('!'); vibrar(25); }
+  if (c < .5){ esqSegura('assustado'); esqCara.dy = c < .22 ? e.dy0 + (-2.6 - e.dy0) * suave(c / .22) : -2.6 * (1 - suave((c - .22) / .28)); esqInclina(e.inc0 * (1 - suave(c / .2))); return; }
+  if (c < 1.9){ esqSegura('olhando'); esqOlha(c < 1 ? 4 : c < 1.5 ? 44 : 4, 12); return; } // disfarça: olha para os lados
+  if (c < 3.3){ esqSegura('cantarolando'); if (!e.ass){ e.ass = 1; SOM.assobio(); } return; }
+  esqFim(); esqFala('[envergonhado] Eu não tava dormindo, tá?');
+}
+function esqCocegas(e){ // quanto mais toques, mais ele ri e se contorce; quando param, fica ofegante e sem graça
+  const parado = tempo - e.ultimo;
+  if (parado > 1.3){
+    const c = parado - 1.3;
+    if (!e.ufa){ e.ufa = 1; SOM.ufa(); }
+    if (c < 2){ esqSegura('ofegante'); esqCara.sy = 1 + .05 * Math.sin(c * 10); esqCara.sx = 1 - .025 * Math.sin(c * 10); return; }
+    esqFim('envergonhado', 1300); return;
+  }
+  const n = e.nivel, forca = n < 3 ? .6 : n < 6 ? 1.4 : 2.3;
+  esqSegura(n < 3 ? 'rindo' : 'gargalhada');
+  esqCara.dx = Math.sin(tempo * (n < 6 ? 26 : 19)) * forca;
+  if (n >= 6){ esqInclina(Math.sin(tempo * 9) * .14); esqCara.dy = -Math.abs(Math.sin(tempo * 11)) * 1.2; }
+}
+function cocegar(){ // conta os toques rápidos na carinha: do terceiro em diante é cócega
+  const t = agora();
+  toquesRapidos = toquesRapidos.filter(v => t - v < 1500); toquesRapidos.push(t);
+  const e = evento;
+  if (e && e.tipo === 'cocegas'){
+    e.nivel++; e.ultimo = tempo; e.ufa = 0; vibrar([12, 20, 12]);
+    if (tempo - (e.som ?? -9) > .35){ e.som = tempo; if (e.nivel < 3) SOM.risada(); else SOM.gargalhada(); }
+    if (e.nivel >= 3 && Math.random() < .5) soltar('haha');
+    if (e.nivel >= 6 && !e.falou){ e.falou = 1; esqFala('[gargalhada] Para, para! Cócegas não!'); }
+    return true;
+  }
+  if (e || toquesRapidos.length < 3) return false;
+  toquesRapidos = []; comecarEsquete('cocegas'); return true;
+}
+function esqChiclete(e, t){ // masca, sopra uma bola que cresce (murcha um tiquinho e cresce mais) e estoura na cara; fica grudado e se limpa
+  const BX = 24 + cur.ox * .4, BY = 22.5 + cur.oy * .4, POP = e.pop ?? 5.6;
+  if (t < 1.4){ esqSegura('mascando'); if (t - (e.som ?? -9) > .3){ e.som = t; SOM.nhoc(e.n++ % 8); } return; }
+  if (t < POP){
+    const u = (t - 1.4) / 4.2, murcha = Math.max(0, Math.sin(Math.min(1, Math.max(0, (u - .42) / .22)) * Math.PI));
+    e.r = .8 + 9.2 * suave(u) - 1.8 * murcha + Math.sin(tempo * 9) * .15; e.bx = BX; e.by = BY + e.r * .2;
+    esqSegura(e.r > 5.5 ? 'vesguinho' : 'soprando'); esqOlha(24, BY + 4); esqCara.sx = 1 + .05 * Math.min(1, e.r / 4);
+    if (!e.s){ e.s = 1; SOM.encherBola(4.2); }
+    return;
+  }
+  if (!e.grude){
+    e.r = 0; SOM.estouro(); vibrar(45);
+    e.grude = [[14, 12, 3.4], [34, 13.5, 3.8], [24, 22, 4.4], [18, 26, 2.4], [30, 6.5, 2.3], [8, 18, 2.1], [40, 22, 2.5]]
+      .map(([x, y, r]) => [x + (Math.random() - .5) * 2, y + (Math.random() - .5) * 2, r * (.85 + Math.random() * .3)]);
+  }
+  const c = t - POP, N = e.grude.length;
+  if (c < .4){ esqSegura('surpreso'); esqCara.dy = 1.3 * Math.sin(c / .4 * Math.PI); if (c < .08) esqCara.sy = .9; return; }
+  if (c < 2.6){ esqSegura('grudado'); if (c - (e.pisc ?? 0) > .65){ e.pisc = c; piscarJa(); } return; }
+  if (c < 3.9){ const vis = Math.max(0, Math.ceil(N * (1 - (c - 2.6) / 1.2))); if (vis !== (e.vis ?? N)){ e.vis = vis; SOM.limpar(); } esqSegura('incomodado'); esqCara.dx = Math.sin(tempo * 24) * 1.3; return; }
+  esqFim('rindo', 1500); SOM.risada(); esqFala('[rindo] Que meleca! Grudou tudo!');
+}
+function esqMosca(e, t, dt){ // voa em volta e pousa no olho; ele fica vesgo e sopra; ela volta no outro olho (atrevida!) e só sai no chacoalhão ou com um toque
+  const olhoX = l => (l === 'L' ? 15 : 33) + cur.ox + (alvo.vesgo ? (l === 'L' ? 2.5 : -2.5) : 0), olhoY = 12.5 + cur.oy - 2;
+  if (e.foge != null){
+    const c = tempo - e.foge; e.x += 60 * dt * (e.x < 24 ? -1 : 1); e.y -= 30 * dt;
+    if (c < .25) esqSegura(e.tocou ? 'surpreso' : 'bravinho'); else esqSegura('feliz');
+    if (c > .75){ esqFim('rindo', 1600); SOM.risada(); if (e.tocou) esqFala('[rindo] Valeu! Mosquinha atrevida!'); }
+    return;
+  }
+  if (e.fase === 'voa'){
+    e.x = 24 + Math.sin(t * 1.9 + e.f) * 19 + Math.sin(t * 7.3) * 1.5; e.y = 7 + Math.sin(t * 2.7 + e.f) * 4.5;
+    if (t - (e.som ?? -9) > 1.1){ e.som = t; SOM.bzz(); }
+    esqOlha(e.x, e.y); esqSegura('olhando');
+    if (t >= e.dur){ e.fase = 'desce'; e.tf = tempo; e.x0 = e.x; e.y0 = e.y; }
+    return;
+  }
+  const c = tempo - e.tf;
+  if (e.fase === 'desce'){
+    const k = suave(c / .6); e.x = e.x0 + (olhoX(e.lado) - e.x0) * k; e.y = e.y0 + (olhoY - e.y0) * k - Math.sin(k * Math.PI) * 3;
+    esqOlha(e.x, e.y); esqSegura('olhando');
+    if (c >= .6){ e.fase = 'pousada'; e.tf = tempo; e.vez++; SOM.clique(); }
+    return;
+  }
+  if (e.fase === 'pousada'){ // passeando em cima do olho; ele fica vesgo tentando ver
+    e.x = olhoX(e.lado) + Math.sin(c * 2.3) * 1.2; e.y = olhoY + Math.sin(c * 3.1) * .4;
+    esqOlha(e.x, e.y + 2); esqSegura('vesguinho');
+    if (c >= (e.vez === 1 ? 1.8 : 1.3)){ e.fase = e.vez === 1 ? 'sopra' : 'sacode'; e.tf = tempo; }
+    return;
+  }
+  if (e.fase === 'sopra'){ // estufa as bochechas e sopra: ela sai rodopiando e pousa no outro olho
+    esqSegura(c < .35 ? 'bochechas' : 'soprando'); if (c < .35) esqCara.sx = 1 + .08 * suave(c / .35);
+    if (c >= .35 && !e.soprou){ e.soprou = 1; SOM.sopro(); for (let i = 0; i < 3; i++) particulas.push({b:'vapor', x:24 + cur.ox * .4, y:20, vx:(e.x - 24) * 1.4 + (Math.random() - .5) * 4, vy:-9 - Math.random() * 4, vida:.7, cor:4}); }
+    if (c >= .45){ const k = (c - .45) / 1.3; e.x = 24 + Math.cos(k * 7 + (e.lado === 'L' ? Math.PI : 0)) * 16 * (1 - k * .4); e.y = 6 + Math.sin(k * 7) * 5; if (tempo - (e.som ?? -9) > .8){ e.som = tempo; SOM.bzz(); } esqOlha(e.x, e.y); }
+    if (c >= 1.75){ e.lado = e.lado === 'L' ? 'R' : 'L'; e.fase = 'desce'; e.tf = tempo; e.x0 = e.x; e.y0 = e.y; e.soprou = 0; }
+    return;
+  }
+  if (e.fase === 'sacode'){ // de novo?! ele chacoalha a cabeça e ela desiste
+    if (!e.grr){ e.grr = 1; SOM.grr(); }
+    esqSegura('bravinho'); esqCara.dx = Math.sin(c * 34) * 2.2; esqInclina(Math.sin(c * 17) * .1);
+    e.x = olhoX(e.lado) + esqCara.dx * .5; e.y = olhoY - c * 2;
+    if (c >= .9) e.foge = tempo;
+  }
+}
+function tocarEsquete(e, gx, gy){ // o toque da criança entra na brincadeira; devolve true quando a cena usou o toque
+  const t = tempo - e.t0;
+  if (e.tipo === 'soluco'){ if (e.curou == null){ e.curou = tempo; SOM.susto(); vibrar(30); } return true; }
+  if (e.tipo === 'pena'){ if (t >= 3.2 && !e.espirrou && e.at == null) e.at = t + .45; return true; }
+  if (e.tipo === 'cochilo'){ if (e.acordou == null && t < 9.6) e.acordou = t; return true; }
+  if (e.tipo === 'chiclete'){ if (t >= 1.4 && e.pop == null && !e.grude) e.pop = t + .05; return true; }
+  if (e.tipo === 'mosca' && e.x != null && Math.hypot(gx - e.x, gy - e.y) < 7){
+    if (e.pousa){ if (e.foge == null){ e.foge = tempo; e.tocou = true; SOM.bzz(); } }
+    else if (tempo - e.t0 < e.dur){ e.pega = false; e.t0 = tempo - e.dur; } // a mosca de sempre: o toque espanta
+    return true;
+  }
+  return false;
+}
+function desenharEsquete(e, ox, oy){
+  if (e.tipo === 'pena'){
+    if (e.x == null) return;
+    if (liso) formasLisas.push({t:'pena', x:e.x + ox, y:e.y + oy, rot:e.rot || 0});
+    else for (let i = -2; i <= 2; i++) px(e.x + ox + i * Math.cos(e.rot || 0), e.y + oy + i * Math.sin(e.rot || 0), 4);
+  } else if (e.tipo === 'chiclete'){
+    if (e.r > .5){
+      if (liso) formasLisas.push({t:'chiclete', x:e.bx + ox, y:e.by + oy, r:e.r});
+      else { elipse(e.bx + ox, e.by + oy, e.r, e.r, 13); const b = Math.max(.7, e.r * .18); elipse(e.bx + ox - e.r * .38, e.by + oy - e.r * .38, b, b, 4); }
+    }
+    if (e.grude){
+      const l = e.grude.slice(0, e.vis ?? e.grude.length);
+      if (liso) formasLisas.push({t:'grude', l}); else for (const [x, y, r] of l) elipse(x + ox, y + oy, r, r * .8, 13);
+    }
+  }
 }
 function acaoOciosa(){
   // com alguém por perto (a câmera vê movimento), ele apronta mais vezes
@@ -2411,7 +3542,7 @@ function acaoOciosa(){
   proximaAcao = tempo + (perto ? 6 + Math.random() * 8 : 14 + Math.random() * 20);
   if (estado !== 'acordado' || temp || forcada || contagem || jogo || evento || painelAberto || toque) return;
   humor = Math.random() < .5 ? 'neutro' : 'feliz';
-  const op = ['olharLados', 'cantarolar', 'dancar', 'piscadinha', 'mosca', 'mosca', 'espirro', 'soluco', 'pulo', 'estrela', 'careta', 'assobio', 'cochilo'];
+  const op = ['olharLados', 'cantarolar', 'dancar', 'piscadinha', 'mosca', 'mosca', 'espirro', 'soluco', 'pulo', 'estrela', 'careta', 'assobio', 'cochilo', 'chiclete'];
   if (perto) op.push('esconde', 'esconde', 'careta', 'pulo');
   if (PH && agora() - ultimoConvite > 60000) op.push('convite', perto ? 'convite' : 'pulo');
   if ((agora() - ultimaInteracao) / 1000 > 30) op.push('bocejo');
@@ -2427,18 +3558,17 @@ function acaoOciosa(){
   else if (a === 'lamber'){ expressar('piscadinha', 1800); particulas.push({b:'pata',x:30,y:24,vx:0,vy:0,vida:1.6,cor:1,bob:1}); }
   else if (a === 'ronronar'){ expressar('satisfeito', 1800); SOM.ronrom(); }
   else if (a === 'pontinhos') soltarPontos(5 + Math.floor(Math.random() * 5), Math.random() < .35);
+  else if (a === 'mosca' && Math.random() < .5) comecarEsquete('mosca'); // mosca atrevida: pousa no olho
   else if (a === 'mosca'){ evento = {tipo:'mosca', t0:tempo, dur:3 + Math.random() * 2.5, pega:Math.random() < .6, f:Math.random() * 6}; expressar('curioso', 6500); }
   else if (a === 'estrela'){ evento = {tipo:'estrela', t0:tempo}; expressar('encantado', 1600); glide([[0, 1800], [1.1, 600]], {tipo:'sine', vol:.6}); }
-  else if (a === 'espirro'){ expressar('espirro', 1300); SOM.espirro(); }
-  else if (a === 'soluco'){
-    [0, 1, 2].forEach(i => setTimeout(() => { if (estado === 'acordado'){ expressar('surpreso', 380); SOM.hic(); vibrar(10); } }, i * 1100));
-    setTimeout(() => { if (estado === 'acordado'){ expressar('rindo', 1300); SOM.risada(); } }, 3500);
-  }
+  else if (a === 'espirro') comecarEsquete('pena');
+  else if (a === 'chiclete') comecarEsquete('chiclete');
+  else if (a === 'soluco') comecarEsquete('soluco');
   else if (a === 'convite') convidar(perto);
   else if (a === 'pulo'){ expressar('animado', 1400); SOM.boing(); }
   else if (a === 'careta'){ expressar(sorteio(['careta', 'vesgo', 'bochechas']), 1600); SOM.boing(); }
   else if (a === 'assobio'){ expressar('cantarolando', 2400); SOM.assobio(); }
-  else if (a === 'cochilo'){ expressar('sono', 2600); setTimeout(() => { if (estado === 'acordado'){ expressar('surpreso', 900); SOM.boing(); soltar('!'); } }, 2600); }
+  else if (a === 'cochilo') comecarEsquete('cochilo');
   else if (a === 'esconde'){ escondidoAte = agora() + 2200; SOM.clique(); setTimeout(() => { if (estado === 'acordado'){ expressar('gargalhada', 1400); SOM.gargalhada(); } }, 2300); }
 }
 function soltarPontos(n, fruta){
@@ -2459,17 +3589,39 @@ function moverPontos(dt){
 }
 
 // ================= SONS DE 8 BITS =================
-let actx = null;
+let actx = null, eco16 = null, onda16Cache = null;
+function saida(){ // 16 bits: os sons passam por um filtro macio e um eco, como no chip de som dos videogames dos anos 90
+  if (!dezesseis()) return actx.destination;
+  if (!eco16 || eco16.ctx !== actx){
+    const ent = actx.createBiquadFilter(), atraso = actx.createDelay(1), volta = actx.createGain(), abafa = actx.createBiquadFilter(), molhado = actx.createGain();
+    ent.type = 'lowpass'; ent.frequency.value = 7000;
+    atraso.delayTime.value = .2; volta.gain.value = .38; abafa.type = 'lowpass'; abafa.frequency.value = 2200; molhado.gain.value = .32;
+    ent.connect(actx.destination); ent.connect(atraso); atraso.connect(abafa); abafa.connect(volta); volta.connect(atraso); abafa.connect(molhado); molhado.connect(actx.destination);
+    eco16 = {ctx:actx, ent};
+  }
+  return eco16.ent;
+}
+function onda16(){ // timbre de instrumento no lugar da onda quadrada crua: poucos harmônicos, mais macio
+  if (!onda16Cache || onda16Cache.ctx !== actx){ const im = new Float32Array([0, 1, .5, .32, .2, .12, .07, .04]); onda16Cache = {ctx:actx, w:actx.createPeriodicWave(new Float32Array(im.length), im)}; }
+  return onda16Cache.w;
+}
 function bip(f, d, o = {}){
   if (!actx || cfg.volume <= 0) return;
   const t = actx.currentTime + (o.atraso || 0);
   const osc = actx.createOscillator(), g = actx.createGain();
-  osc.type = o.tipo || 'square';
+  const d16 = dezesseis(), tipo = o.tipo || 'square', voz = x => { if (d16 && tipo === 'square') x.setPeriodicWave(onda16()); else x.type = tipo; };
+  voz(osc);
   osc.frequency.setValueAtTime(f, t);
   if (o.ate) osc.frequency.exponentialRampToValueAtTime(o.ate, t + d);
-  const v = 0.1 * cfg.volume * (o.vol || 1);
-  g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(v, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + d);
-  osc.connect(g).connect(actx.destination); osc.start(t); osc.stop(t + d + 0.03);
+  const v = 0.1 * cfg.volume * (o.vol || 1) * (d16 ? .7 : 1);
+  g.gain.setValueAtTime(0.0001, t);
+  if (d16){ // ataque rápido, queda até a metade e soltura: soa como nota de instrumento, não como bipe
+    g.gain.exponentialRampToValueAtTime(v, t + 0.006); g.gain.exponentialRampToValueAtTime(v * .5, t + Math.min(.09, d * .45)); g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+    const o2 = actx.createOscillator(), g2 = actx.createGain(); voz(o2); o2.detune.value = 9; g2.gain.value = .55; // segunda voz levemente desafinada (coro)
+    o2.frequency.setValueAtTime(f, t); if (o.ate) o2.frequency.exponentialRampToValueAtTime(o.ate, t + d);
+    o2.connect(g2).connect(g); o2.start(t); o2.stop(t + d + 0.03);
+  } else { g.gain.exponentialRampToValueAtTime(v, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + d); }
+  osc.connect(g).connect(saida()); osc.start(t); osc.stop(t + d + 0.03);
 }
 function glide(pts, o = {}){
   if (!actx || cfg.volume <= 0) return;
@@ -2482,7 +3634,7 @@ function glide(pts, o = {}){
   let no = osc;
   if (o.filtro){ const f = actx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = o.filtro; osc.connect(f); no = f; }
   if (o.vibrato){ const lfo = actx.createOscillator(), lg = actx.createGain(); lfo.frequency.value = o.vibrato; lg.gain.value = o.prof || 12; lfo.connect(lg).connect(osc.frequency); lfo.start(t0); lfo.stop(t0 + fim + .05); }
-  no.connect(g).connect(actx.destination); osc.start(t0); osc.stop(t0 + fim + .05);
+  no.connect(g).connect(saida()); osc.start(t0); osc.stop(t0 + fim + .05);
 }
 function ruido(d, o = {}){
   if (!actx || cfg.volume <= 0) return;
@@ -2497,8 +3649,8 @@ function ruido(d, o = {}){
   if (o.am){
     const am = actx.createGain(); am.gain.value = 0;
     const lfo = actx.createOscillator(); lfo.frequency.value = o.am; lfo.connect(am.gain); lfo.start(t0); lfo.stop(t0 + d + .02);
-    g.connect(am).connect(actx.destination);
-  } else g.connect(actx.destination);
+    g.connect(am).connect(saida());
+  } else g.connect(saida());
   s.start(t0); s.stop(t0 + d + .02);
 }
 const SOM = {
@@ -2570,6 +3722,16 @@ const SOM = {
   croac(){ [0, .25].forEach(a => glide([[0, 180], [.12, 140]], {tipo:'square', filtro:600, atraso:a, vol:1.3})); },
   sss(){ ruido(.8, {filtro:'highpass', freq:4000, vol:1}); },
   bzz(){ glide([[0, 220], [.8, 230]], {tipo:'sawtooth', filtro:900, vibrato:40, prof:15}); },
+  // esquetes atrapalhadas
+  susto(){ glide([[0, 300], [.07, 1500], [.16, 1100]], {tipo:'square', vol:.7}); ruido(.1, {filtro:'highpass', freq:2500, vol:1}); },
+  aah(n){ const f = n > 1 ? 1.2 : 1, k = n > 1 ? 3 : 2; for (let i = 0; i < k; i++) glide([[0, 360 * f * (1 + i * .14)], [.2, 440 * f * (1 + i * .14)]], {tipo:'triangle', atraso:i * .3, vol:.9 + i * .25}); },
+  atchim(){ glide([[0, 950], [.14, 480]], {tipo:'triangle', vol:1.5}); ruido(.5, {filtro:'highpass', freq:1300, atraso:.04, vol:3.4, ataque:.003}); ruido(.22, {filtro:'bandpass', freq:3600, atraso:.07, vol:1.8, ataque:.002}); },
+  ronquinho(){ glide([[0, 92], [.75, 118]], {tipo:'sawtooth', filtro:320, vol:1.2, vibrato:24, prof:8}); },
+  bonk(){ glide([[0, 280], [.14, 85]], {tipo:'sine', vol:2.8}); ruido(.07, {filtro:'lowpass', freq:900, vol:2.6, ataque:.001}); },
+  ufa(){ ruido(.32, {filtro:'bandpass', freq:950, vol:1.4, ataque:.04}); ruido(.38, {filtro:'bandpass', freq:720, atraso:.45, vol:1.1, ataque:.05}); },
+  sopro(){ ruido(.6, {filtro:'bandpass', freq:1300, vol:2.2, ataque:.06}); },
+  encherBola(d){ glide([[0, 260], [d * .45, 520], [d * .6, 470], [d, 760]], {tipo:'sine', vol:.45, vibrato:5, prof:8}); },
+  limpar(){ ruido(.1, {filtro:'bandpass', freq:2400, vol:1.3, ataque:.01}); },
 };
 const SOM_BICHO = { gato:'miau', cachorro:'latido', vaca:'muu', pato:'quack', passarinho:'piu', galinha:'piu', porco:'oinc', leao:'rugido',
   dinossauro:'rugido', sapo:'croac', cobra:'sss', abelha:'bzz', peixe:'bolha', coruja:'piu' };
@@ -2689,7 +3851,15 @@ function medirVoz(){
   return Math.sqrt(s / dadosAn.length);
 }
 async function prepararAudio(texto){
-  const e = ESTILOS[cfg.estiloVoz] || ESTILOS.fofo;
+  const e = ESTILOS[cfg.estiloVoz] || ESTILOS.kFaber;
+  if (e.motor === 'kokoro'){ // a voz é gerada mais devagar e tocada mais rápido: o tom sobe e o ritmo fica no ponto
+    if (!(srv.kokoro || srv.piper) || !actx) return null; // sem a Kokoro, o servidor usa o Piper
+    const ppm = Math.round(215 * (palavrasMin() / 159) / taxaVoz(e)); // ~215 palavras por minuto depois do efeito, no ritmo padrão
+    const r = await api('/api/falar', {method:'POST', body:JSON.stringify({texto, motor:'livre', voz:e.voz, ppm})});
+    if (!r.ok) return null;
+    const ab = await r.arrayBuffer();
+    return await new Promise((ok, falha) => actx.decodeAudioData(ab, ok, falha));
+  }
   if (e.celular || !srv.voz || !actx) return null;
   const tom = Math.round(Math.max(0, Math.min(99, e.tom + (cfg.finura - .6) * 50)));
   const {vel, pausa} = ritmoVoz(e);
@@ -2711,7 +3881,7 @@ function ritmoVoz(e){
 function tocarBuffer(b){
   return new Promise(ok => {
     if (!actx){ ok(); return; }
-    const e = ESTILOS[cfg.estiloVoz] || ESTILOS.fofo;
+    const e = ESTILOS[cfg.estiloVoz] || ESTILOS.kFaber;
     const src = actx.createBufferSource(); src.buffer = b; src.playbackRate.value = taxaVoz(e);
     const saida = actx.createGain(); saida.gain.value = cfg.volVoz;
     let osc = null;
@@ -2744,7 +3914,7 @@ function falarCelular(texto, extras){
     if (!window.speechSynthesis){ setTimeout(() => { for (const x of [...pend]) rodar(x); ok(); }, Math.min(5000, 400 + texto.length * 55)); return; }
     const u = new SpeechSynthesisUtterance(texto); u.lang = 'pt-BR';
     const v = vozCelular(); if (v) u.voice = v;
-    const e = (ESTILOS[cfg.estiloVoz] || {}).celular ? ESTILOS[cfg.estiloVoz] : ESTILOS.celHelio;
+    const e = (ESTILOS[cfg.estiloVoz] || {}).celular ? ESTILOS[cfg.estiloVoz] : ESTILOS.celular;
     u.pitch = Math.max(.5, Math.min(2, e.pitch + (cfg.finura - .6) * 1.2)); u.rate = e.rate * palavrasMin() / 140; u.volume = Math.min(1, cfg.volVoz);
     // a voz acabou antes da estimativa: o que ficou para o fim da fala (como [dormir]) roda agora, não se perde
     let feito = false; const fim = () => { if (!feito){ feito = true; falandoCelular = false; for (const x of [...pend]) rodar(x); ok(); } };
@@ -2773,7 +3943,7 @@ async function tocarProxima(){
     return;
   }
   tocando = f; estado = 'falando'; temp = null; marcar();
-  if (f.texto && (ESTILOS[cfg.estiloVoz] || {}).celular){
+  if (f.texto && vozGoogle()){
     for (let i = 0; i < 14 && falaAberta && !fila.length; i++){ await esperar(50); if (tocando !== f) return; } // dá tempo da próxima frase chegar
     while (fila.length && f.texto.length + (fila[0].texto || '').length < 420 && !fila[0].acoes.some(([n]) => /^(animal|bicho|gato|sombicho|veiculo)$/i.test(n))){
       const g = fila.shift(); (f.extras = f.extras || []).push({pos:f.texto.length, acoes:g.acoes});
@@ -2784,7 +3954,7 @@ async function tocarProxima(){
   const somBicho = executar(f.acoes);
   if (!f.acoes.some(([n]) => EXP_FALA[semAcento(n.toLowerCase())])){ const n = emocaoPorPalavras(f.texto); if (n) trocarExprFala(n); }
   if (f.texto && cfg.legenda) legenda(f.texto, 0);
-  if (somBicho) await esperar(Math.max(300, somBichoAte - agora() - ((ESTILOS[cfg.estiloVoz] || {}).celular ? latVoz : 0))); // a voz volta quando a gravação acaba
+  if (somBicho) await esperar(Math.max(300, somBichoAte - agora() - (vozGoogle() ? latVoz : 0))); // a voz volta quando a gravação acaba
   if (tocando !== f) return;
   if (f.texto){
     let b = null; try { b = await f.audio; } catch(_){}
@@ -2852,6 +4022,7 @@ function limparFala(t){
     .replace(/(?:…|\.{2,})\s*$/, '.').replace(/…|\.{2,}/g, ',').replace(/\s[—–-]\s/g, ', ').replace(/[—–]/g, ', ').replace(/:/g, ',')
     .replace(/(?<=(?<!\p{L})\p{L}{1,3})-(?=\p{L}{1,3}(?!\p{L}))/gu, '') // "Ga-to" vira "Gato"
     .replace(/(\p{L})\1{2,}/gu, '$1$1') // "Gaaaato" vira "Gaato"
+    .replace(/\p{Lu}{2,}/gu, w => w.toLowerCase()) // palavra toda em maiúscula a voz soletra como sigla ("VOCÊ" virava "vê ó cê e com acento circunflexo")
     .replace(/\s+([!?.,])/g, '$1').replace(/([!?.,])[!?.,]+/g, '$1').replace(/^[\s!?.,]+/, '').replace(/\s+/g, ' ').trim();
 }
 function emitirFrase(trecho){
@@ -3019,7 +4190,7 @@ ${PH ? `Palco (embaixo da carinha): números, letras, formas, cores e contagens 
 Joguinhos do palco (o joguinho fala sozinho, então só convide e ponha a marcação no fim da resposta): [jogo:cores] tocar na cor que você pedir; [jogo:contar] tocar nas frutinhas contando até dez; [jogo:numeros] aparece um número grande e a criança fala qual é (treina a fala); [jogo:gatos] sons de gatinhos (fotos de verdade de filhote, ninhada, siamês, gato preto, gato ronronando, comendo, dormindo, gato bravo, gatos brigando e gato conversando; cada foto toca o som daquele gato e o robô vira um gatinho); [jogo:bolhas] estourar bolhas; [jogo:popit] pop it (apertar as bolhinhas de silicone); [jogo:baloes] estourar balões (o de estrela tem um bichinho dentro); [jogo:ovo] ovo surpresa (bate no ovo até abrir e sai um bichinho ou veículo); [jogo:encaixe] quebra-cabeça de encaixe (arrastar bichos e veículos até a sombra deles); [jogo:pianobicho] piano dos bichos (cada tecla é um bicho que canta); [jogo:comida] dar frutinhas para você comer; [jogo:fogos] tocar no céu e soltar fogos; [jogo:danca] dança da estátua (mexe o corpo de verdade); [jogo:bichos] achar o bicho pelo som; [jogo:piano] piano de cores; [jogo:bateria] tocar bateria (tambores e pratos); [jogo:sapo] dança do sapo (você vira um sapinho verde e dança com uma música animada, bom quando pedem música do sapo ou para dançar); [jogo:futebol] festa do futebol (música de futebol, a criança toca na bola e faz gol); [jogo:veiculos] ouve o barulho e acha o veículo certo entre dois; [jogo:imitar] imitador de vozes: repete o que a criança fala com voz de gás hélio, esquilo, ET, robô, tartaruga ou eco, e ela troca a voz tocando nos desenhos (ótimo para ela falar mais); [jogo:pintar] desenhar com lápis de cor; [jogo:nanar] hora de dormir com música de ninar; [jogo:fim] termina o joguinho. Joguinhos que mais jogaram: ${resumoPlacar() || 'nenhum ainda'}.${jogo ? ' Agora está rolando: ' + NOME_JOGO[jogo.tipo] + '.' : ''}${ultimoJogo ? ' Último joguinho: ' + ultimoJogo + '.' : ''}
 ` : ''}Brincadeiras: [festa] (solta confete, fanfarra e palmas; use toda vez que a criança acertar, conseguir ou fizer algo legal) [careta] [espirro] [dancar] [cantar] [respirar] (exercício de calma, puxa o ar e solta o ar) [esconder] e depois [achou] (cadê-achou) [comer] (come algo de mentirinha) [banho] [dormir] (você dorme depois de falar; use só quando alguém der boa noite ou pedir para você dormir) [olhar] (pede para ver pela câmera; só se ela estiver ligada).
 Exemplo: "[animal:gato] [piscadinha] Eu sou um gatinho robô. E você, sabe miar?"
-Escreva só palavras de verdade, do jeito que se fala: sem sílabas separadas por hífen, sem letras esticadas ("Gaaato"), sem reticências, sem emoji fora da marcação [figura:].
+Escreva só palavras de verdade, do jeito que se fala: nunca palavras inteiras em maiúsculas (a voz soletra), sem sílabas separadas por hífen, sem letras esticadas ("Gaaato"), sem reticências, sem emoji fora da marcação [figura:].
 
 SEU CORPINHO DE ROBÔ
 Agora: ${sente.length ? sente.join(', ') : 'tudo bem, de barriga cheia e limpinho'}. Hora: ${hora}. Câmera: ${cam.stream ? 'ligada' : 'desligada'}. Visual: ${avatar}.
@@ -3505,16 +4676,16 @@ function fecharCanto(){ if (toque) toque.canto = false; const c = $('canto'); c.
 function toqueRapido(x, y){
   const [gx, gy] = paraGrade(x, y), ey = 12.5 + cur.oy;
   if (ocupado() && estado !== 'falando') return;
-  if (Math.abs(gx - (24 + cur.ox * .4)) < 7 && Math.abs(gy - (22.5 + cur.oy * .4)) < 4.5){ alimentar(); return; }
+  if (evento && tocarEsquete(evento, gx - desvioCara[0], gy - desvioCara[1])) return;
+  if (evento && evento.tipo === 'cocegas'){ cocegar(); return; } // no meio das cócegas todo toque é cócega, até na boca
+  if (Math.abs(gx - (24 + cur.ox * .4)) < 7 && Math.abs(gy - (22.5 + cur.oy * .4)) < 4.5){ alimentar(); return; } // a boca continua sendo para dar comida
+  if (cocegar()) return;
   if (bichoAtual() === 'gato' && Math.abs(gx - 24) < 3 && Math.abs(gy - 18.5) < 2.5){ expressar('piscadinha', 1200); somDoBicho('gato'); return; }
   if (Math.abs(gy - ey) < 8){
     if (Math.abs(gx - (15 + cur.ox)) < 7){ expressar('aiL', 1100); SOM.ai(); vibrar(40); return; }
     if (Math.abs(gx - (33 + cur.ox)) < 7){ expressar('aiR', 1100); SOM.ai(); vibrar(40); return; }
   }
-  const t = agora();
-  toquesRapidos = toquesRapidos.filter(v => t - v < 1500); toquesRapidos.push(t);
-  if (toquesRapidos.length >= 3){ toquesRapidos = []; expressar('gargalhada', 2200); SOM.gargalhada(); vibrar([20, 40, 20]); }
-  else if (cfg.avatar === 'comilao' && !pontos.length){ expressar('animado', 900); soltarPontos(5, Math.random() < .3); }
+  if (cfg.avatar === 'comilao' && !pontos.length){ expressar('animado', 900); soltarPontos(5, Math.random() < .3); }
   else { expressar(Math.random() < .5 ? 'feliz' : 'animado', 1300); SOM.chirp(); vibrar(15); }
 }
 
@@ -3601,7 +4772,7 @@ async function abrirPainel(){
   }
   painelAberto = true;
   cancelarOuvir();
-  $('f-nome').value = cfg.nomeRobo; $('f-cor').value = cfg.cor; $('f-avatar').value = cfg.avatar; $('f-estilo').value = cfg.estiloVoz; $('f-finura').value = cfg.finura; $('f-ritmo').value = cfg.ritmo;
+  $('f-nome').value = cfg.nomeRobo; $('f-cor').value = cfg.cor; $('f-desenho').value = cfg.estilo || 'neon'; $('f-fps').value = String(cfg.fps === 30 ? 30 : 60); $('f-avatar').value = cfg.avatar; marcarVozesLivres(); $('f-estilo').value = cfg.estiloVoz; $('f-finura').value = cfg.finura; $('f-ritmo').value = cfg.ritmo;
   $('f-volvoz').value = cfg.volVoz; $('f-volume').value = cfg.volume; $('f-familia').value = cfg.familia; $('f-principal').value = cfg.principal;
   $('f-modo').value = cfg.modo; $('f-camera').checked = !!cfg.camera; $('f-necessidades').checked = !!cfg.necessidades; $('f-legenda').checked = !!cfg.legenda;
   $('f-limite').value = cfg.limite; $('f-dormir').value = cfg.dormir; $('f-regras').value = cfg.regras; $('f-pin').value = cfg.pin;
@@ -3618,7 +4789,7 @@ async function abrirPainel(){
 function lerPainel(){
   const num = (id, min, max, pad) => { const v = parseInt($(id).value, 10); return isNaN(v) ? pad : Math.max(min, Math.min(max, v)); };
   cfg.nomeRobo = $('f-nome').value.trim() || 'Bip';
-  cfg.cor = $('f-cor').value; cfg.avatar = $('f-avatar').value; cfg.estiloVoz = $('f-estilo').value;
+  cfg.cor = $('f-cor').value; cfg.estilo = $('f-desenho').value; cfg.fps = +$('f-fps').value; cfg.avatar = $('f-avatar').value; cfg.estiloVoz = $('f-estilo').value;
   cfg.finura = parseFloat($('f-finura').value); if (isNaN(cfg.finura)) cfg.finura = .6;
   cfg.ritmo = parseFloat($('f-ritmo').value); if (isNaN(cfg.ritmo)) cfg.ritmo = .85;
   cfg.volVoz = parseFloat($('f-volvoz').value); if (isNaN(cfg.volVoz)) cfg.volVoz = .9;
@@ -3675,10 +4846,10 @@ $('b-voz').onclick = () => {
 };
 
 // ================= LAÇO PRINCIPAL =================
-let ultimoT = performance.now(), ultimoDesenho = 0, dicaTxt = '';
+let ultimoT = performance.now(), ultimoDesenho = 0, dicaTxt = '', fpsMedio = 30, fpsLentoDesde = 0, fpsEconomico = false;
 function passo(dt){
   const nome = exprEfetiva(); if (nome !== nomeAplicado) aplicar(nome);
-  atualizarPiscada(dt); atualizarOlhar(dt); suavizar(dt); emitir(dt); moverPontos(dt); moverEvento(dt); moverConfete(dt);
+  atualizarPiscada(dt); atualizarOlhar(dt); suavizar(dt); atualizarVida(dt); emitir(dt); moverPontos(dt); moverEvento(dt); moverConfete(dt);
   for (const p of particulas){ p.x += p.vx * dt; p.y += p.vy * dt; p.vida -= dt; }
   particulas = particulas.filter(p => p.vida > 0 && p.y > -6 && p.y < GH + 6);
   if (particulas.length > 120) particulas.splice(0, particulas.length - 120);
@@ -3720,8 +4891,13 @@ function vigiarLentidao(dt){
 }
 function quadroAnimacao(t){
   requestAnimationFrame(quadroAnimacao);
-  if (t - ultimoDesenho < 30) return; // ~30 quadros por segundo, poupa bateria
+  if (t - ultimoDesenho < (cfg.fps === 30 || fpsEconomico ? 30 : 12.5)) return; // 30 por segundo (econômico) ou o máximo regular até 60: 60 em tela de 60 Hz, 45 em tela de 90 Hz
   const dt = Math.min(.1, (t - ultimoT) / 1000); ultimoT = t; ultimoDesenho = t; tempo += dt;
+  fpsMedio += (1 / Math.max(dt, .001) - fpsMedio) * .05;
+  if (cfg.fps !== 30 && !fpsEconomico && tempo > 8 && document.visibilityState === 'visible' && dt < .09){ // celular não aguenta o suave: fica no econômico até reabrir o app
+    if (fpsMedio < 33){ if (!fpsLentoDesde) fpsLentoDesde = tempo; if (tempo - fpsLentoDesde > 10){ fpsEconomico = true; anotarFalha(`movimento suave lento (${fpsMedio.toFixed(0)} quadros por segundo): 30 por segundo até reabrir`); } }
+    else fpsLentoDesde = 0;
+  }
   vigiarLentidao(dt);
   passo(dt); desenhar(); atualizarGatos();
 }
@@ -3758,8 +4934,9 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
     localStorage.setItem('robozinho.boasVindas', '1'); $('f-boas-vindas').hidden = false; abrirPainel();
   }
 })();
-window.__robo = { get falhas(){ return FALHAS; }, carregarAmostras, escolherVoz, vozEm, tocarImitacao, vozEngracada, gradeVozes, tocarGatinho, mudarPaginaMenu, get paginaMenu(){ return paginaMenu; }, tique(n){ for (let i = 0; i < n; i++){ tempo += .033; passo(.033); desenhar(); } }, apertarPopit, estourarBalao, baterOvo, pegarPeca, arrastarPeca, soltarPeca, tocarTeclaBicho, gradeMenu, temDesenho, BORRACHA, LIXEIRA, armarVoltar, camQuieta, get camQuietaAte(){ return camQuietaAte; }, MUS_SAPO, get faixaCache(){ return faixaCache; }, get ultimaInteracao(){ return ultimaInteracao; }, faseBatida, get latVoz(){ return latVoz; }, somDoBicho, get amostras(){ return amostras; }, limparFala, partirOnomatopeias, pecaEm, posPeca, contarHistoria, ligarEscuta, desligarEscuta, get escutaLigada(){ return escutaLigada; }, jogosNoMenu, gradeMenu, caixaGrade, numeroNaFrase, respostaNumero, lembrar, get caderno(){ return caderno; }, get placar(){ return placar; }, get imit(){ return imit; }, get musica(){ return musica; }, get convite(){ return convite; }, comemorar, confete, terminarComFesta, SOM, get actx(){ return actx; }, set actx(v){ actx = v; }, get confetes(){ return confetes; }, iniciarJogo, fimJogo, mostrarFigura, tocarPalco, acaoOciosa, movimento, acenaram, get jogo(){ return jogo; }, get PH(){ return PH; }, get evento(){ return evento; }, set evento(v){ evento = v; }, expressar, acao, dizer, perguntar, ouvirTexto, comandoLocal, montarInstrucoes, cortarFrases, EXP, nec,
+window.__robo = { get falhas(){ return FALHAS; }, get cara3d(){ return cara3d; }, soltar, contaPx, get vida(){ return vida; }, get tempo(){ return tempo; }, get fps(){ return Math.round(fpsMedio); }, set cara3d(v){ cara3d = v; }, get media3d(){ return media3d; }, carregarAmostras, escolherVoz, vozEm, tocarImitacao, vozEngracada, gradeVozes, tocarGatinho, mudarPaginaMenu, get paginaMenu(){ return paginaMenu; }, tique(n){ for (let i = 0; i < n; i++){ tempo += .033; passo(.033); desenhar(); } }, apertarPopit, estourarBalao, baterOvo, pegarPeca, arrastarPeca, soltarPeca, tocarTeclaBicho, gradeMenu, temDesenho, BORRACHA, LIXEIRA, armarVoltar, camQuieta, get camQuietaAte(){ return camQuietaAte; }, MUS_SAPO, get faixaCache(){ return faixaCache; }, get ultimaInteracao(){ return ultimaInteracao; }, faseBatida, get latVoz(){ return latVoz; }, somDoBicho, get amostras(){ return amostras; }, limparFala, partirOnomatopeias, pecaEm, posPeca, contarHistoria, ligarEscuta, desligarEscuta, get escutaLigada(){ return escutaLigada; }, jogosNoMenu, gradeMenu, caixaGrade, numeroNaFrase, respostaNumero, lembrar, get caderno(){ return caderno; }, get placar(){ return placar; }, get imit(){ return imit; }, get musica(){ return musica; }, get convite(){ return convite; }, comemorar, confete, terminarComFesta, SOM, get actx(){ return actx; }, set actx(v){ actx = v; }, get confetes(){ return confetes; }, iniciarJogo, fimJogo, mostrarFigura, tocarPalco, acaoOciosa, movimento, acenaram, get jogo(){ return jogo; }, get PH(){ return PH; }, get evento(){ return evento; }, set evento(v){ evento = v; }, expressar, acao, dizer, perguntar, ouvirTexto, comandoLocal, montarInstrucoes, cortarFrases, EXP, nec,
   get estado(){ return estado; }, get srv(){ return srv; }, get cfg(){ return cfg; }, get historico(){ return historico; }, get falandoCom(){ return quemFala(); } };
+window.__robo.esquete = comecarEsquete; window.__robo.esqCara = esqCara; Object.defineProperty(window.__robo, 'expr', {get: () => nomeAplicado}); // teste: __robo.esquete('soluco' | 'pena' | 'cochilo' | 'cocegas' | 'chiclete' | 'mosca')
 })();
 </script>
 </body>

@@ -30,6 +30,9 @@ else
   avisa pacotes-ok
 fi
 if espeak-ng --voices=variant 2>/dev/null | grep -qi anika; then avisa voz-ok; else avisa voz-sem-anika; fi
+# voz Faber (grátis, gerada no próprio celular): o motor precisa do onnxruntime e do numpy do repositório do Termux.
+# Os arquivos da voz (modelo e dados de pronúncia) ficam em ~/.robozinho/voz-piper; sem eles o robô usa a voz do Google.
+python -c "import onnxruntime, numpy" 2>/dev/null || apt-get $OPC install python-onnxruntime python-numpy || avisa voz-livre-sem-pacote
 
 passo "2/3 Baixando o LeviBot"
 mkdir -p "$PASTA" "$HOME/.termux/boot"
