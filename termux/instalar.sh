@@ -19,10 +19,10 @@ avisa comecou
 export DEBIAN_FRONTEND=noninteractive
 OPC='-y -o Dpkg::Options::=--force-confnew -o Dpkg::Options::=--force-confdef'
 if command -v python > /dev/null && command -v espeak-ng > /dev/null && [ -z "$COMPLETO" ]; then
-  passo "1/3 Python e a voz já estão instalados: atualizando só o robô"
+  passo "1/4 Python e a voz já estão instalados: atualizando só o robô"
   avisa pacotes-ja-instalados
 else
-  passo "1/3 Atualizando o Termux e instalando Python e a voz (na primeira vez leva alguns minutos)"
+  passo "1/4 Atualizando o Termux e instalando Python e a voz (na primeira vez leva alguns minutos)"
   apt-get update || falhou "atualizar a lista de pacotes. Se o Termux veio da Play Store, ele não funciona mais: instale o Termux do F-Droid ou do GitHub" atualizar-lista
   apt-get $OPC full-upgrade || falhou "atualizar o Termux" atualizar-termux
   avisa termux-atualizado
@@ -31,10 +31,11 @@ else
 fi
 if espeak-ng --voices=variant 2>/dev/null | grep -qi anika; then avisa voz-ok; else avisa voz-sem-anika; fi
 # voz Faber (grátis, gerada no próprio celular): o motor precisa do onnxruntime e do numpy do repositório do Termux.
-# Os arquivos da voz (modelo e dados de pronúncia) ficam em ~/.robozinho/voz-piper; sem eles o robô usa a voz do Google.
-python -c "import onnxruntime, numpy" 2>/dev/null || apt-get $OPC install python-onnxruntime python-numpy || avisa voz-livre-sem-pacote
+# Se não der para instalar, o robô funciona do mesmo jeito, com a voz do Google.
+tem_motor(){ python -c "import onnxruntime, numpy" 2>/dev/null; }
+tem_motor || { apt-get update; apt-get $OPC install python-onnxruntime python-numpy; } || avisa voz-livre-sem-pacote
 
-passo "2/3 Baixando o LeviBot"
+passo "2/4 Baixando o LeviBot"
 mkdir -p "$PASTA" "$HOME/.termux/boot"
 if [ -n "$ORIGEM" ]; then
   curl -fsS "$ORIGEM/robozinho.tar.gz" | tar -xz -C "$PASTA" || falhou "copiar o robô" copiar-robo
@@ -48,7 +49,19 @@ printf '#!/data/data/com.termux/files/usr/bin/bash\nbash "$HOME/robozinho/termux
 chmod +x "$HOME/.termux/boot/robozinho"
 avisa copiou
 
-passo "3/3 Ligando o robô"
+passo "3/4 Preparando a voz do robô"
+# Os arquivos da voz (modelo e pronúncia) vêm das fontes oficiais e ficam em ~/.robozinho/voz-piper. Depois da primeira
+# vez este passo só confere. Se algo der errado aqui, a instalação segue.
+if ! tem_motor; then
+  VOZ=falta; avisa voz-faber-sem-motor
+  echo "   Este celular não aceitou o motor da voz Faber."
+elif python "$PASTA/termux/baixar_voz.py" < /dev/null; then
+  VOZ=ok; avisa voz-faber-ok
+else
+  VOZ=falta; avisa voz-faber-falhou
+fi
+
+passo "4/4 Ligando o robô"
 pkill -f 'robozinho/termux/iniciar.sh' 2>/dev/null
 pkill -f 'robozinho/servidor.py' 2>/dev/null
 sleep 1
@@ -63,6 +76,10 @@ if curl -fsS -o /dev/null "http://127.0.0.1:$PORTA/" 2>/dev/null; then
   echo "Pronto! Abra no Chrome do celular:  http://127.0.0.1:$PORTA"
   echo "Na primeira vez, o painel dos pais abre sozinho e mostra os três passos para configurar."
   echo "Pode fechar o Termux; o robô continua ligado."
+  if [ "$VOZ" != ok ]; then
+    echo
+    echo "Por enquanto ele fala com a voz do Google. Para tentar a voz Faber outra vez, cole a mesma linha de novo."
+  fi
   [ -z "$ORIGEM" ] && { termux-open-url "http://127.0.0.1:$PORTA" 2>/dev/null || true; }
 else
   avisa falhou-servidor

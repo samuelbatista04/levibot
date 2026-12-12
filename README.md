@@ -110,18 +110,15 @@ Sozinho, de vez em quando, ele apronta uma, e a criança pode entrar na brincade
 No painel dá para escolher o desenho da carinha: tela lisa (o padrão, com movimento suave a 60 quadros),
 retrô 8-bit (escuro ou claro) e 16 bits.
 
-A voz pode ser a do Google do celular ou uma voz gerada no próprio celular, sem internet e sem pagar. A
-mais leve é a **Faber** (Piper, português do Brasil): num Moto G20 ela gera cada frase em menos de 1
-segundo. Para ligar, ponha dentro do Termux, em `~/.robozinho/voz-piper/`:
+A voz é a **Faber** (Piper, português do Brasil), gerada no próprio celular, de graça e sem internet: num
+Moto G20 cada frase nova sai em menos de 1 segundo. Não precisa fazer nada. A linha de instalação baixa a
+voz sozinha na primeira vez (63 MB; prefira o Wi-Fi) e, se a internet cair no meio, continua de onde parou
+quando você colar a linha de novo. Se não der certo, a instalação termina do mesmo jeito e ele fala com a
+voz do Google até a próxima tentativa.
 
-- `pt_BR-faber-medium.onnx` e `pt_BR-faber-medium.onnx.json`, do projeto
-  [rhasspy/piper-voices](https://huggingface.co/rhasspy/piper-voices) (pasta `pt/pt_BR/faber/medium`);
-- a pasta `espeak-ng-data` com os dados de pronúncia. A cópia que vem no Termux também funciona:
-  `cp -r $PREFIX/share/espeak-ng-data ~/.robozinho/voz-piper/` (os dados que vêm com o pacote piper-tts
-  pronunciam um pouco melhor).
-
-Depois, cole a linha de instalação de novo e escolha a voz no painel. Sem esses arquivos, ele fala com a
-voz do Google.
+Os arquivos não fazem parte deste repositório. Eles vêm das fontes oficiais, na hora de instalar: o modelo
+de [rhasspy/piper-voices](https://huggingface.co/rhasspy/piper-voices) e a pronúncia do português do pacote
+[piper-tts](https://pypi.org/project/piper-tts/) (GPL-3.0). Ficam em `~/.robozinho/voz-piper/`.
 
 ## Privacidade
 
@@ -141,6 +138,7 @@ voz do Google.
 | A instalação para em "atualizar a lista de pacotes" | O Termux veio da Play Store. Desinstale e instale o do F-Droid ou do GitHub. |
 | A página não abre ou diz que o servidorzinho não está ligado | Abra o Termux e cole a linha de instalação de novo. |
 | Depois de reiniciar o celular o robô não liga sozinho | Instale o Termux:Boot e abra ele uma vez. |
+| Ele fala com a voz do Google em vez da Faber | Confira o Wi-Fi e cole a linha de instalação de novo: ela baixa só o que falta. |
 | Ele não escuta | Permita o microfone: no Chrome, toque no cadeado da barra de endereço, Permissões. |
 | Não sei onde fica o painel | Segure o canto de cima, à direita, por 3 segundos. |
 
@@ -154,11 +152,12 @@ o robô acorda, e funcionam até se o Termux fechar. Se algo não carregar, a p�
 ## Arquivos
 
 - `index.html`: a carinha inteira (desenhos, toques, sons, voz, joguinhos, conversa e painel).
-- `servidor.py`: login do ChatGPT, conversa e voz (eSpeak e, com os arquivos no celular, a Faber).
+- `servidor.py`: login do ChatGPT, conversa e voz (Faber e eSpeak).
 - `sons/`: gravações dos bichos, dos veículos e dos gatinhos. Autor e licença de cada uma em
   `sons/SONS-ORIGEM.md`.
 - `fotos/`: as fotos dos gatinhos (Pixabay), com autor em `sons/SONS-ORIGEM.md`.
 - `termux/instalar.sh` e `termux/iniciar.sh`: instalação e partida automática no celular.
+- `termux/baixar_voz.py`: baixa a voz Faber das fontes oficiais e confere cada arquivo (o instalador chama).
 - `fonte-pixel.ttf`: a letra pixelada do visual retrô, desenhada para o robô.
 - `manifest.webmanifest`, `sw.js` e os ícones: o que faz virar app.
 
